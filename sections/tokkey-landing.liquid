@@ -31,7 +31,7 @@
       {%- comment -%} The mobile hero image has no button drawn in, so mobile gets a real one {%- endcomment -%}
       <a class="tk-hero-cta" href="/products/tokkey-deposit-reservation">Deposit Now <span aria-hidden="true">→</span></a>
     </section>
-    <section class="sec" id="deposit">
+    {% comment %} <section class="sec" id="deposit">
       <picture>
         <source media="(max-width: 768px)" srcset="{{ 'tk17-m-02.jpg' | file_url }}" width="1080" height="1315">
         <img src="{{ 'tk17-pc-02.jpg' | file_url }}" width="1920" height="762" alt="Pay $5 Deposit, Lock the VIP Exclusive $129">
@@ -59,7 +59,7 @@
         <span style="left:37.083%;top:86.844%;width:20.278%;font-size:2.7778cqw;line-height:1.210;text-align:left">Pay $5 Deposit</span>
       </div>
       <a class="hot hot-pay" href="/products/tokkey-deposit-reservation" aria-label="Pay $5 Deposit"></a>
-    </section>
+    </section> {% endcomment %}
     {% render 'tokkey-plug-hero' %}
     {% render 'tokkey-bigger-models' %}
     {% render 'tokkey-local-build' %}
