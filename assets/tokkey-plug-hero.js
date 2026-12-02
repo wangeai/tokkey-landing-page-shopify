@@ -1,7 +1,7 @@
 /**
  * Plug hero ("Plug in. Run bigger AI."), ported from the prototype homepage Hero 10.
  * Layered device renders sit at different depths on a 1920×1080 stage inside a sticky pin.
- * The first time the hero is mostly in view the whole sequence plays on a timer: the layers fly in,
+ * As soon as the hero images have loaded (no scroll needed) the whole sequence plays on a timer: the layers fly in,
  * the fanned copies unfold, the headline words rise, "AI" flicks through typefaces and the three
  * Tokkey keys light one after another. Nothing is tied to scroll position.
  * The animation loop only runs while the hero is on screen.
@@ -17,9 +17,6 @@ class TokkeyPlugHero extends HTMLElement {
   /** When the first key lights after the intro starts, and the gap between keys, in ms */
   static KEYS_ON = 2000;
   static KEYS_STAGGER = 350;
-
-  /** Share of the hero that must be visible before the sequence starts */
-  static START_THRESHOLD = 0.5;
 
   /** Depth the headline is pulled to so it sits in front of the devices */
   static HEADLINE_Z = 470;
@@ -77,7 +74,6 @@ class TokkeyPlugHero extends HTMLElement {
     this.t0 = 0;
     this.lastT = 0;
     this.unfoldDone = false;
-    this.started = false;
     this.visible = false;
     this.rafId = 0;
 
@@ -102,6 +98,8 @@ class TokkeyPlugHero extends HTMLElement {
     }
 
     this.observeVisibility();
+    // Play the intro on load instead of waiting for the hero to scroll into view
+    this.whenImagesLoaded().then(() => this.start());
   }
 
   disconnectedCallback() {
@@ -128,20 +126,12 @@ class TokkeyPlugHero extends HTMLElement {
     this.stage.style.transform = `translate(calc(-50% + ${fx}px), -50%) scale(${this.scale})`;
   }
 
-  /** Runs the loop only while on screen; the intro starts on first view once images have loaded */
+  /** Runs the render loop only while on screen; the timeline is clock-based so it catches up on scroll-in */
   observeVisibility() {
     this.observer = new IntersectionObserver((entries) => {
-      const entry = entries[0];
-      this.visible = entry.isIntersecting;
-      if (!this.visible) return;
-      // Wait until the hero is mostly on screen so the intro isn't spent while it is still scrolling in
-      if (!this.started && entry.intersectionRatio >= TokkeyPlugHero.START_THRESHOLD) {
-        this.started = true;
-        this.whenImagesLoaded().then(() => this.start());
-      } else if (this.t0) {
-        this.requestFrame();
-      }
-    }, { threshold: [0, TokkeyPlugHero.START_THRESHOLD] });
+      this.visible = entries[0].isIntersecting;
+      if (this.visible && this.t0) this.requestFrame();
+    });
     this.observer.observe(this);
   }
 
