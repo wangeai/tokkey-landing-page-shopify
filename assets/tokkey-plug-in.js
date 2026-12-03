@@ -232,20 +232,74 @@ class TokkeyPlugIn extends HTMLElement {
     g.stroke();
     g.setLineDash([]);
 
+    g.lineCap = 'round';
+    // Signal colour drifts from grey to red as requests pile up at the jam
+    const jam = this.dots.filter((d) => d.mode === 'jam');
+    const heat = Math.min(1, jam.length / 32);
+    const mix = (from, to) => Math.round(from + (to - from) * heat);
+    const heatColor = (alpha) => `rgba(${mix(200, 248)},${mix(200, 56)},${mix(196, 48)},${alpha})`;
+
+    // Packets: short streaks that stutter along the route
     for (const d of this.dots) {
       const a = d.fade !== undefined ? Math.max(0, d.fade) : 1;
-      let col;
-      if (d.mode === 'jam' || d.mode === 'fail') col = `rgba(255,${90 + Math.round(d.hue * 40)},80,${0.9 * a})`;
-      else if (d.mode === 'pass') col = `rgba(170,170,170,${0.8 * a})`;
-      else col = `rgba(242,${150 + Math.round(d.hue * 50)},90,${0.85 * a})`;
-      g.fillStyle = col;
-      g.shadowColor = col;
-      g.shadowBlur = d.mode === 'jam' ? 10 : 6;
-      g.beginPath();
-      g.arc(d.x, d.y, d.mode === 'jam' ? 2.6 : 2.2, 0, Math.PI * 2);
-      g.fill();
+      if (d.mode === 'flow') {
+        const flicker = 0.45 + 0.55 * Math.abs(Math.sin(d.s / 23 + d.hue * 9));
+        let prev = this.along(Math.max(0, d.s - 26));
+        for (let k = 1; k <= 4; k++) {
+          const p = this.along(Math.max(0, d.s - 26 + k * 6.5));
+          g.strokeStyle = `rgba(242,242,240,${(k / 4) * 0.75 * flicker})`;
+          g.lineWidth = 1.6;
+          g.beginPath();
+          g.moveTo(prev.x, prev.y);
+          g.lineTo(p.x, p.y);
+          g.stroke();
+          prev = p;
+        }
+      } else if (d.mode === 'fail') {
+        g.strokeStyle = `rgba(248,56,48,${0.85 * a})`;
+        g.lineWidth = 1.6;
+        g.beginPath();
+        g.moveTo(d.x - d.vx * 0.035, d.y - d.vy * 0.035);
+        g.lineTo(d.x, d.y);
+        g.stroke();
+      } else if (d.mode === 'pass') {
+        g.strokeStyle = `rgba(176,176,172,${0.7 * a})`;
+        g.lineWidth = 1.4;
+        g.beginPath();
+        g.moveTo(d.x - 6, d.y);
+        g.lineTo(d.x, d.y);
+        g.stroke();
+      }
     }
-    g.shadowBlur = 0;
+
+    // The jam: queued packets pile up as dashes and the signal above the box turns to noise
+    if (this.jamAt) {
+      const pick = this.pts[3];
+      const x0 = pick.x - pick.w * 0.46;
+      const x1 = pick.x + pick.w * 0.46;
+      const y = this.jamAt.y - 2;
+      const amp = 2 + heat * 6;
+      g.strokeStyle = heatColor(0.35 + 0.5 * heat);
+      g.lineWidth = 1.3;
+      g.shadowColor = heatColor(0.6);
+      g.shadowBlur = 6 * heat;
+      g.beginPath();
+      for (let x = x0; x <= x1; x += 5) {
+        const noise = (Math.random() - 0.5) * amp * (Math.random() < 0.18 ? 2.2 : 1);
+        if (x === x0) g.moveTo(x, y + noise);
+        else g.lineTo(x, y + noise);
+      }
+      g.stroke();
+      g.shadowBlur = 0;
+      g.strokeStyle = heatColor(0.55);
+      g.lineWidth = 1.4;
+      for (const d of jam) {
+        g.beginPath();
+        g.moveTo(d.x - 3, d.y);
+        g.lineTo(d.x + 3, d.y);
+        g.stroke();
+      }
+    }
   }
 
   /** With Tokkey: steps light in sequence, checks ping, cable goes live; holds, then repeats */
