@@ -2039,6 +2039,13 @@ html.about-intro {
     .tile.wide .art {
       aspect-ratio: 4 / 3.4;
     }
+    /* Phones load the 960px copies of the background images */
+    .tile .art {
+      background-image: var(--img-m, var(--img));
+    }
+    .tile .art.photo {
+      background-image: var(--tk-about-photo-m, var(--tk-about-photo));
+    }
     .mac {
       width: 100%;
     }

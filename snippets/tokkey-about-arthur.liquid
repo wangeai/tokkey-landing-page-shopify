@@ -6,10 +6,10 @@
   @example
   {% render 'tokkey-about-arthur' %}
 {% enddoc %}
-<div class="chapter" id="ch3" style="--img: url({{ 'tk-about-king-sketch.jpg' | asset_url }})">
+<div class="chapter" id="ch3" style="--img: url({{ 'tk-about-king-sketch.jpg' | asset_url }}); --img-m: url({{ 'tk-about-king-sketch-m.webp' | asset_url }})">
   <section class="scene" data-fx="sword">
-    <img class="color" src="{{ 'tk-about-king.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
-    <img class="charcoal" src="{{ 'tk-about-king-sketch.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-king-m.webp' | asset_url }}"><img class="color" src="{{ 'tk-about-king.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" /></picture>
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-king-sketch-m.webp' | asset_url }}"><img class="charcoal" src="{{ 'tk-about-king-sketch.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" /></picture>
     <div class="veil"></div>
     <canvas class="fx-canvas"></canvas>
     <div class="spot"></div>

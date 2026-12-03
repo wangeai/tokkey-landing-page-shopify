@@ -6,10 +6,10 @@
   @example
   {% render 'tokkey-about-prometheus' %}
 {% enddoc %}
-<div class="chapter" id="ch1" style="--img: url({{ 'tk-about-sketch.jpg' | asset_url }})">
+<div class="chapter" id="ch1" style="--img: url({{ 'tk-about-sketch.jpg' | asset_url }}); --img-m: url({{ 'tk-about-sketch-m.webp' | asset_url }})">
   <section class="scene hero" id="hero">
     <div class="stage" data-ref="stage">
-      <img class="color" id="bg" src="{{ 'tk-about-bg.jpg' | asset_url }}" alt="" draggable="false" />
+      <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-bg-m.webp' | asset_url }}"><img class="color" id="bg" src="{{ 'tk-about-bg.jpg' | asset_url }}" alt="" draggable="false" /></picture>
       <canvas id="fog"></canvas>
       <picture><source media="(max-width: 768px)" srcset="{{ 'tk-about-figure-m.webp' | asset_url }}"><img id="fig" src="{{ 'tk-about-figure.webp' | asset_url }}" alt="Prometheus reaching for the Tokkey cube" draggable="false" /></picture>
       <canvas id="fire"></canvas>
@@ -28,7 +28,7 @@
         ></path></svg
       >
     </div>
-    <img class="charcoal" src="{{ 'tk-about-sketch.jpg' | asset_url }}" alt="" draggable="false" />
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-sketch-m.webp' | asset_url }}"><img class="charcoal" src="{{ 'tk-about-sketch.jpg' | asset_url }}" alt="" draggable="false" /></picture>
     <div class="veil"></div>
     {% render 'tokkey-about-focus-box', first: true, label: 'Local AI, in your hand' %}
     <div class="vignette"></div>

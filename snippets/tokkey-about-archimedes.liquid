@@ -5,10 +5,10 @@
   @example
   {% render 'tokkey-about-archimedes' %}
 {% enddoc %}
-<div class="chapter" id="ch2" style="--img: url({{ 'tk-about-archimedes-sketch.jpg' | asset_url }})">
+<div class="chapter" id="ch2" style="--img: url({{ 'tk-about-archimedes-sketch.jpg' | asset_url }}); --img-m: url({{ 'tk-about-archimedes-sketch-m.webp' | asset_url }})">
   <section class="scene" data-fx="lever">
-    <img class="color" src="{{ 'tk-about-archimedes.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
-    <img class="charcoal" src="{{ 'tk-about-archimedes-sketch.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-archimedes-m.webp' | asset_url }}"><img class="color" src="{{ 'tk-about-archimedes.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" /></picture>
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-about-archimedes-sketch-m.webp' | asset_url }}"><img class="charcoal" src="{{ 'tk-about-archimedes-sketch.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" /></picture>
     <div class="veil"></div>
     <canvas class="fx-canvas"></canvas>
     <div class="spot"></div>
@@ -110,7 +110,7 @@
       <p class="intro">Engineering notes from OneToken. Every claim has a workload and a reproducible setup behind it.</p>
       <div class="tiles">
         <article class="tile wide">
-          <div class="art photo" style="--pos:30% 55%; --tk-about-photo: url({{ 'tk-about-archimedes.jpg' | asset_url }})">
+          <div class="art photo" style="--pos:30% 55%; --tk-about-photo: url({{ 'tk-about-archimedes.jpg' | asset_url }}); --tk-about-photo-m: url({{ 'tk-about-archimedes-m.webp' | asset_url }})">
             <div class="slot" data-ui="essay">
               <div class="mk essay"><span class="meta">Featured · Perspective</span><b>The fulcrum is the point</b><small>8 min read</small></div>
             </div>
