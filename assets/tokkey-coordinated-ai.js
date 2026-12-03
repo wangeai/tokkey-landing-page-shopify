@@ -26,7 +26,7 @@ class TokkeyCoordinatedAi extends HTMLElement {
           this.section.classList.toggle('paused', !entry.isIntersecting);
         }
       },
-      { threshold: 0.35 }
+      { threshold: 0.6 }
     );
     this.observer.observe(this.section);
 
