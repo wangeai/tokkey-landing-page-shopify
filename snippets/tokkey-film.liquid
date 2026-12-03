@@ -11,9 +11,9 @@
 <tokkey-film>
 <section class="fm-sec" id="mtsec" aria-label="Meet Tokkey — the film">
 <div class="fm-c">
-  <div class="fm-rip"><img width="1440" height="900" loading="lazy" src="{{ 'tk-mt-ripple.jpg' | asset_url }}" alt=""></div>
+  <div class="fm-rip"><picture><source media="(max-width: 767px)" srcset="{{ 'tk-mt-ripple-m.webp' | asset_url }}"><img width="1440" height="900" loading="lazy" src="{{ 'tk-mt-ripple.jpg' | asset_url }}" alt=""></picture></div>
   <button class="fm-card" id="fmCard" type="button" aria-label="Play the Tokkey film">
-    <img width="2560" height="1440" loading="lazy" class="fm-img" src="{{ 'tk-mt-film-cover.jpg' | asset_url }}" alt="Tokkey plugged into a MacBook. Concept render"><span class="fm-cv" id="fmCv" aria-hidden="true"></span>
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-mt-film-cover-m.webp' | asset_url }}"><img width="2560" height="1440" loading="lazy" class="fm-img" src="{{ 'tk-mt-film-cover.jpg' | asset_url }}" alt="Tokkey plugged into a MacBook. Concept render"></picture><span class="fm-cv" id="fmCv" aria-hidden="true"></span>
     <span class="fm-tr"></span><span class="fm-vg"></span><span class="fm-hv"></span>
     <span class="fm-play" aria-hidden="true"><img width="96" height="96" loading="lazy" class="r" src="{{ 'tk-mt-play-ring.svg' | asset_url }}" alt=""><img width="36" height="43" loading="lazy" class="t" src="{{ 'tk-mt-play-tri.svg' | asset_url }}" alt=""></span>
   </button>
@@ -23,7 +23,7 @@
 </section>
 <div class="fm-fs" id="fmFs" role="dialog" aria-modal="true" aria-label="Tokkey film" hidden>
   <div class="fm-yt" id="fmYt" data-yt="7RuqfsluFnU"></div>
-  <img width="2560" height="1440" loading="lazy" class="fm-img" src="{{ 'tk-mt-film-cover.jpg' | asset_url }}" alt="">
+  <picture><source media="(max-width: 767px)" srcset="{{ 'tk-mt-film-cover-m.webp' | asset_url }}"><img width="2560" height="1440" loading="lazy" class="fm-img" src="{{ 'tk-mt-film-cover.jpg' | asset_url }}" alt=""></picture>
   <span class="fm-tr"></span><span class="fm-vg"></span>
   <button class="fm-close" id="fmClose" type="button">CLOSE</button>
 </div>
@@ -283,7 +283,7 @@
     opacity: 1;
   }
 
-  .fm-fs.has-yt>.fm-img {
+  .fm-fs.has-yt .fm-img {
     opacity: 0;
   }
 
@@ -301,11 +301,11 @@
     transition: opacity .5s;
   }
 
-  .fm-fs>.fm-img {
+  .fm-fs .fm-img {
     filter: blur(3px);
   }
 
-  .fm-fs.play>.fm-img {
+  .fm-fs.play .fm-img {
     filter: none;
   }
 

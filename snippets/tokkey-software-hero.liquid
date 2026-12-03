@@ -11,14 +11,14 @@
 <tokkey-software-hero>
   <section class="tk-swh">
     {% render 'tokkey-topnav' %}
-    <img
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tk-sw-hero-bg-m.webp' | asset_url }}"><img
       class="tk-swh__bg"
       src="{{ 'tk-sw-hero-bg.jpg' | asset_url }}"
       width="1920"
       height="1080"
       alt=""
       fetchpriority="high"
-    >
+    ></picture>
     <canvas class="tk-swh__ambient" data-ref="ambient" aria-hidden="true"></canvas>
     {%- comment -%} Fade to paper (#fafaf7), 160 tall {%- endcomment -%}
     <div class="tk-swh__fade" aria-hidden="true"></div>

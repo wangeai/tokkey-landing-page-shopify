@@ -10,6 +10,7 @@
 {% enddoc %}
 
 {%- assign compare_url = 'tk-plug-compare.webp' | asset_url -%}
+{%- assign compare_url_m = 'tk-plug-compare-m.webp' | asset_url -%}
 
 <section class="nx-sec" id="plsec" aria-label="Local AI, just plug in">
   <div class="nx-c">
@@ -65,7 +66,7 @@
 
       <div class="pi-wi" data-tk-reveal>
         <div class="pi-crop">
-          <img src="{{ compare_url }}" width="1702" height="747" loading="lazy" decoding="async" alt="With Tokkey: plug in, automatic detection, recommended setup, ready to run. Model, runtime and tools are ready.">
+          <picture><source media="(max-width: 767px)" srcset="{{ compare_url_m }}"><img src="{{ compare_url }}" width="1702" height="747" loading="lazy" decoding="async" alt="With Tokkey: plug in, automatic detection, recommended setup, ready to run. Model, runtime and tools are ready."></picture>
         </div>
         {%- comment -%} Overlays sit on the 977 × 747 crop; positions are percentages of it {%- endcomment -%}
         <i class="pi-step" style="--i:0;left:6.5%;top:25%;width:13.8%;height:12%"></i>
