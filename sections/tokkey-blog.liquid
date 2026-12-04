@@ -13,9 +13,8 @@
 
 {%- liquid
   # The featured article lives on its own page (templates/page.running-large-moe-models-faster-on-mac.json).
-  # Link disabled for now; swap the two assigns to make the card and its post clickable
-  # assign article_url = '/pages/running-large-moe-models-faster-on-mac'
-  assign article_url = ''
+  # Setting it links the featured card and its post to that page
+  assign article_url = '/pages/running-large-moe-models-faster-on-mac'
   # Docs page: the merchant-set link, else /pages/docs. Quickstart links always show and jump to its #quickstart heading
   assign docs_url = section.settings.quickstart_url | default: '/pages/docs'
   assign quickstart_url = docs_url | append: '#quickstart'

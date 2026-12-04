@@ -14,10 +14,8 @@
   assign blog_url = '/pages/blog'
   assign docs_url = '/pages/docs'
   assign drawer_id = 'tk-docs-drawer-' | append: section.id
-  # The MoE article page is not linked yet (as on the Blog page); until then the related item is plain text.
-  # Swap the two assigns to link the article
-  # assign article_url = '/pages/running-large-moe-models-faster-on-mac'
-  assign article_url = ''
+  # Links the related MoE article item to its own page, matching the Blog page
+  assign article_url = '/pages/running-large-moe-models-faster-on-mac'
 -%}
 
 {% render 'tokkey-mono-font' %}

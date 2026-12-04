@@ -16,7 +16,7 @@ class TokkeyPost extends HTMLElement {
   /** Figure 1: memory allocations (% of nominal RAM) at each context length */
   static CONTEXT_PRESETS = {
     1: { label: '1×', weights: 50, kv: 7, scratch: 10, os: 14, headroom: 19, overflow: 0, note: 'At short context (1×), all four allocations fit comfortably inside nominal unified memory.' },
-    2: { label: '2×', weights: 50, kv: 14, scratch: 10, os: 14, headroom: 12, overflow: 0, note: 'Doubling context (2×) doubles the KV cache linearly, narrowing the remaining memory headroom.' },
+    2: { label: '2×', weights: 50, kv: 14, scratch: 10, os: 14, headroom: 12, overflow: 0, note: 'Doubling context (2×) doubles the KV cache linearly, narrowing the free RAM left over.' },
     3: { label: '4×', weights: 48, kv: 28, scratch: 10, os: 14, headroom: 0, overflow: 2, note: 'At 4× context, linear KV growth pushes total demand past nominal RAM—forcing eviction or paging.' },
     4: { label: '6×', weights: 34, kv: 42, scratch: 10, os: 14, headroom: 0, overflow: 16, note: 'At 6× context, static full residency cannot fit; TokenFlow budgets expert residency and prefetches ahead.' },
   };
@@ -61,9 +61,9 @@ class TokkeyPost extends HTMLElement {
   static BENCHMARKS = {
     runtime: {
       title: '4.1 Runtime Comparison (Full Residency)',
-      labels: ['TokenFlow', 'Lily', 'mlx-vlm'],
-      prefill: [2828.12, 2241.2, 2556.9],
-      decode: [114.03, 108.0, 92.064],
+      labels: ['TokenFlow', 'Perplexity lily', 'mlx-vlm', 'Ollama (GGUF)'],
+      prefill: [2828.12, 2241.2, 2556.9, 1529.79],
+      decode: [114.03, 108.0, 92.064, 58.38],
     },
     gguf: {
       title: '4.2 GGUF Execution Path',
@@ -72,8 +72,8 @@ class TokkeyPost extends HTMLElement {
       decode: [67.29, 73.8],
     },
     rge: {
-      title: '4.3 Graceful Degradation Under Constrained Memory (RGE=0.5)',
-      labels: ['Full Residency', 'Low Memory (RGE=0.5)'],
+      title: '4.3 Performance with Half the Model-Weight Memory Budget',
+      labels: ['Full Residency', '50% Memory Budget'],
       prefill: [2828.12, 2716.86],
       decode: [114.03, 82.19],
     },
@@ -197,7 +197,7 @@ class TokkeyPost extends HTMLElement {
     headroom.style.display = p.headroom > 0 ? 'flex' : 'none';
     if (p.headroom > 0) {
       headroom.style.width = `${p.headroom}%`;
-      headroom.textContent = p.headroom >= 10 ? 'Headroom' : '';
+      headroom.textContent = p.headroom >= 10 ? 'Free RAM' : '';
     }
     overflowRow?.classList.toggle('hidden', p.overflow === 0);
     if (overflowFill) overflowFill.style.width = `${Math.min(100, p.overflow * 4.5)}%`;
@@ -298,7 +298,7 @@ class TokkeyPost extends HTMLElement {
     grid.innerHTML = TokkeyPost.EXPERTS.map((e, i) => {
       const divider =
         !full && i === 8
-          ? '<div class="col-span-4 flex items-center gap-2 py-0.5 text-[10.5px] text-[#7E7F7A]"><span class="h-px flex-1 bg-[#E6E5E0]"></span><span>RGE=0.5 cutoff</span><span class="h-px flex-1 bg-[#E6E5E0]"></span></div>'
+          ? '<div class="col-span-4 flex items-center gap-2 py-0.5 text-[10.5px] text-[#7E7F7A]"><span class="h-px flex-1 bg-[#E6E5E0]"></span><span>50% weight-budget cutoff</span><span class="h-px flex-1 bg-[#E6E5E0]"></span></div>'
           : '';
       const cell =
         full || e.hot
@@ -357,7 +357,7 @@ class TokkeyPost extends HTMLElement {
       return;
     }
 
-    const colors = key === 'rge' ? [pal.fullBar, pal.primary] : key === 'gguf' ? [pal.primary, pal.secondary] : [pal.primary, pal.secondary, pal.tertiary];
+    const colors = key === 'rge' ? [pal.fullBar, pal.primary] : key === 'gguf' ? [pal.primary, pal.secondary] : [pal.primary, pal.secondary, pal.tertiary, pal.fullBar];
     this.charts.push(new Chart(this.byId('prefill-chart'), this.barConfig(d.labels, d.prefill, colors, 3250)));
     this.charts.push(new Chart(this.byId('decode-chart'), this.barConfig(d.labels, d.decode, colors, 132)));
   }
@@ -459,7 +459,7 @@ class TokkeyPost extends HTMLElement {
             label: 'TokenFlow',
             data: [
               { x: 2828.12, y: 114.03, label: 'TokenFlow (Full)', align: 'right', dx: -10, dy: -2 },
-              { x: 2716.86, y: 82.19, label: 'TokenFlow (RGE=0.5)', align: 'right', dx: -10, dy: 2 },
+              { x: 2716.86, y: 82.19, label: 'TokenFlow (50% weight budget)', align: 'right', dx: -10, dy: 2 },
               { x: 2313.56, y: 67.29, label: 'TokenFlow (GGUF)', align: 'center', dx: 0, dy: 14 },
             ],
             backgroundColor: pal.primary,
@@ -470,9 +470,10 @@ class TokkeyPost extends HTMLElement {
           {
             label: 'Other runtimes',
             data: [
-              { x: 2241.2, y: 108.0, label: 'Lily', align: 'right', dx: -10, dy: 0 },
+              { x: 2241.2, y: 108.0, label: 'Perplexity lily', align: 'right', dx: -10, dy: 0 },
               { x: 2556.9, y: 92.064, label: 'mlx-vlm', align: 'right', dx: -10, dy: 0 },
               { x: 1031.0, y: 73.8, label: 'Kapitsa (GGUF)', align: 'left', dx: 10, dy: 0 },
+              { x: 1529.79, y: 58.38, label: 'Ollama (GGUF)', align: 'center', dx: 0, dy: 16 },
             ],
             backgroundColor: pal.secondary,
             pointRadius: 6,

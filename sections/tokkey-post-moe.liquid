@@ -39,15 +39,13 @@
     <!-- Editorial Hero Header -->
     <section class="max-w-4xl mb-10">
       <h1 class="text-3xl sm:text-5xl lg:text-[3.25rem] font-semibold tracking-[-0.035em] leading-[1.1] text-[#1C1D1B] mb-5">
-        Running Large MoE Models Faster on Mac: TokenFlow’s End-to-End Inference Architecture<span class="text-[#3A8F12]">.</span>
+        TokenFlow’s Design Philosophy: Running Large MoE Models Faster on Mac<span class="text-[#3A8F12]">.</span>
       </h1>
 
       <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[13.5px] text-[#7E7F7A]">
         <span class="font-medium text-[#1C1D1B]">Tokkey Engineering</span>
         <span>·</span>
         <span>Apple Silicon &amp; Metal</span>
-        <span>·</span>
-        <span>M5 Pro (48 GB Unified Memory)</span>
         <span>·</span>
         <span>8 min read</span>
       </div>
@@ -87,11 +85,11 @@
             <div class="text-2xl font-semibold tracking-[-0.02em] text-[#1C1D1B] tabular mt-1">114.03 <span class="text-xs font-normal text-[#7E7F7A]">tok/s</span></div>
           </div>
           <div>
-            <div class="text-xs text-[#7E7F7A]">Prefill · RGE=0.5</div>
+            <div class="text-xs text-[#7E7F7A]">Prefill · 50% memory budget</div>
             <div class="text-2xl font-semibold tracking-[-0.02em] text-[#3A8F12] tabular mt-1">96.1% <span class="text-xs font-normal text-[#7E7F7A]">retained</span></div>
           </div>
           <div>
-            <div class="text-xs text-[#7E7F7A]">Decode · RGE=0.5</div>
+            <div class="text-xs text-[#7E7F7A]">Decode · 50% memory budget</div>
             <div class="text-2xl font-semibold tracking-[-0.02em] text-[#3A8F12] tabular mt-1">72.1% <span class="text-xs font-normal text-[#7E7F7A]">retained</span></div>
           </div>
         </div>
@@ -105,7 +103,7 @@
       <aside class="hidden lg:block lg:col-span-3 sticky top-24">
         <div class="text-xs font-medium text-[#7E7F7A] mb-3.5">Contents</div>
         <nav id="toc-nav" class="space-y-1 border-l border-[#E6E5E0] text-[13px]">
-          <a href="#section-1" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">1. Why “Downloadable” ≠ “Runnable”</a>
+          <a href="#section-1" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">1. “Downloadable” Doesn’t Mean “Runnable”</a>
           <a href="#co-design" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">2. Co-Design for Apple Silicon</a>
           <a href="#mechanisms" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">3. Three Interlocking Mechanisms</a>
           <a href="#mech-kernels" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">3.1 Phase-Aware Kernels</a>
@@ -129,7 +127,7 @@
         <!-- SECTION 1 -->
         <section id="section-1" class="scroll-mt-24 space-y-6">
           <h2 class="text-2xl sm:text-[1.85rem] font-semibold tracking-[-0.025em] text-[#1C1D1B]">
-            <span class="text-[#9A9B95] font-normal mr-2.5">1</span>Why “Downloadable” Still Doesn’t Mean “Runnable”
+            <span class="text-[#9A9B95] font-normal mr-2.5">1</span>“Downloadable” Doesn’t Mean “Runnable”
           </h2>
 
           <p class="text-[#4E4F4B]">
@@ -168,7 +166,7 @@
               <div id="bar-kv" class="h-full rounded-[5px] bg-[#3A8F12] text-white flex items-center justify-center text-xs font-medium transition-all duration-300 overflow-hidden whitespace-nowrap px-2" style="width: 14%">KV cache</div>
               <div id="bar-scratch" class="h-full rounded-[5px] bg-[#9A9B95] text-white flex items-center justify-center text-[11px] font-medium transition-all duration-300 overflow-hidden whitespace-nowrap px-1.5" style="width: 10%">Scratchpads</div>
               <div id="bar-os" class="h-full rounded-[5px] bg-[#D9D8D2] text-[#4E4F4B] flex items-center justify-center text-[11px] font-medium transition-all duration-300 overflow-hidden whitespace-nowrap px-1.5" style="width: 14%">OS &amp; apps</div>
-              <div id="bar-headroom" class="h-full rounded-[5px] bg-[#EEF7E8] border border-dashed border-[#3A8F12]/40 flex items-center justify-center text-[11px] text-[#3A8F12] font-medium transition-all duration-300 overflow-hidden whitespace-nowrap px-1.5" style="width: 12%">Headroom</div>
+              <div id="bar-headroom" class="h-full rounded-[5px] bg-[#EEF7E8] border border-dashed border-[#3A8F12]/40 flex items-center justify-center text-[11px] text-[#3A8F12] font-medium transition-all duration-300 overflow-hidden whitespace-nowrap px-1.5" style="width: 12%">Free RAM</div>
             </div>
 
             <div id="bar-overflow-row" class="hidden mt-3 flex items-center gap-3 text-xs">
@@ -191,25 +189,19 @@
             Existing open-source approaches generally rely on three strategies, each with a hard ceiling:
           </p>
 
-          <!-- Flat Hairline 3-Column Editorial Grid (Zero Card Bloat) -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-5 border-t border-[#E6E5E0]">
-            <div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Aggressive low-bit quantization</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                Shrinks model size by a constant factor, which cannot bridge order-of-magnitude parameter gaps and introduces dequantization overhead.
-              </p>
+          <!-- Flat hairline three-column strategy grid -->
+          <div class="tk-post__cols">
+            <div class="tk-post__col">
+              <h3 class="tk-post__col-title">Aggressive low-bit quantization</h3>
+              <p>Shrinks model size by a constant factor, which cannot bridge order-of-magnitude parameter gaps and introduces dequantization overhead.</p>
             </div>
-            <div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Memory-mapped (<span class="inline-token">mmap</span>) lazy loading</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                Collapses into page-by-page disk reads the moment the working set exceeds available RAM, exposing storage latency and causing a cliff-edge drop in speed.
-              </p>
+            <div class="tk-post__col">
+              <h3 class="tk-post__col-title">Memory-mapped lazy loading</h3>
+              <p><span class="inline-token">mmap</span> collapses into page-by-page disk reads the moment the working set exceeds available RAM, exposing storage latency and causing a cliff-edge drop in speed.</p>
             </div>
-            <div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Full-residency loading</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                Locks usability behind top-tier hardware specs, pricing out most existing machines.
-              </p>
+            <div class="tk-post__col">
+              <h3 class="tk-post__col-title">Full-residency loading</h3>
+              <p>Locks usability behind top-tier hardware specs, pricing out most existing machines.</p>
             </div>
           </div>
 
@@ -226,7 +218,7 @@
           </div>
 
           <p class="text-[#4E4F4B]">
-            The headline numbers from an <strong class="text-[#1C1D1B] font-semibold">M5 Pro (48 GB unified memory)</strong>: under full residency, TokenFlow achieves <span class="inline-token tabular">2,828.12 tok/s</span> in Prefill and <span class="inline-token tabular">114.03 tok/s</span> in Decode. Even when the memory budget is cut in half (<span class="inline-token">RGE=0.5</span>), Prefill retains <strong class="text-[#1C1D1B] font-semibold">96.1%</strong> of its throughput and Decode retains <strong class="text-[#1C1D1B] font-semibold">72.1%</strong>—with no cliff-edge degradation.
+            The headline numbers from an <strong class="text-[#1C1D1B] font-semibold">M5 Pro (48 GB unified memory)</strong>: under full residency, TokenFlow achieves <span class="inline-token tabular">2,828.12 tok/s</span> in Prefill and <span class="inline-token tabular">114.03 tok/s</span> in Decode. Even when the model-weight residency budget is reduced to 50% of the memory required for full residency, Prefill retains <strong class="text-[#1C1D1B] font-semibold">96.1%</strong> of its throughput and Decode retains <strong class="text-[#1C1D1B] font-semibold">72.1%</strong>—with no cliff-edge degradation.
           </p>
 
           <p class="text-[#4E4F4B]">
@@ -399,46 +391,40 @@
               Peak hardware FLOPS do not automatically translate into token throughput. Matrix multiplications, low-bit dequantization, expert routing, state updates, and attention all require hardware-faithful kernel translation. TokenFlow treats its Apple Silicon kernel ecosystem as core infrastructure across three dimensions:
             </p>
 
-            <!-- Flat Hairline 3-Column Dimensions -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-5 border-t border-[#E6E5E0]">
-              <div>
-                <h4 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Model-structure adaptation</h4>
-                <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                  MoE workloads are inherently uneven—each token activates only a subset of experts, and batch sizes per expert shift dynamically. Custom kernels eliminate the redundant intermediate steps required by general-purpose operators.
-                </p>
+            <!-- Flat hairline three-column dimension grid -->
+            <div class="tk-post__cols">
+              <div class="tk-post__col">
+                <h4 class="tk-post__col-title">Model-structure adaptation</h4>
+                <p>MoE workloads are inherently uneven—each token activates only a subset of experts, and batch sizes per expert shift dynamically. Custom kernels eliminate the redundant intermediate steps required by general-purpose operators.</p>
               </div>
-              <div>
-                <h4 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Hardware-native execution</h4>
-                <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                  Tuned for Apple Silicon’s unified memory and GPU threadgroup model to balance compute, memory access, and scratchpad reuse across low-bit weights and expert routing.
-                </p>
+              <div class="tk-post__col">
+                <h4 class="tk-post__col-title">Hardware-native execution</h4>
+                <p>Tuned for Apple Silicon’s unified memory and GPU threadgroup model to balance compute, memory access, and scratchpad reuse across low-bit weights and expert routing.</p>
               </div>
-              <div>
-                <h4 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Runtime coordination</h4>
-                <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                  Kernels are aware of data arrival, inference phase, and downstream dependencies, enabling continuous pipelined execution rather than isolated kernel launches.
-                </p>
+              <div class="tk-post__col">
+                <h4 class="tk-post__col-title">Runtime coordination</h4>
+                <p>Kernels are aware of data arrival, inference phase, and downstream dependencies, enabling continuous pipelined execution rather than isolated kernel launches.</p>
               </div>
             </div>
 
             <!-- Flat Deployment Architecture Note -->
             <div class="rounded-xl bg-white border border-[#E6E5E0] p-5 sm:p-6 space-y-4">
               <div class="w-full overflow-x-auto">
-                <svg viewBox="0 0 680 80" class="w-full min-w-[460px] h-auto" role="img" aria-label="Deployment architecture: Tokkey delivers kernel library to host Mac GPU">
+                <svg viewBox="0 0 680 80" class="w-full min-w-[460px] h-auto" role="img" aria-label="Tokkey security hardware paired with the TokenFlow runtime executing locally on the Mac">
                   <rect x="6" y="10" width="214" height="60" rx="8" fill="#F8F8F6" stroke="#E0DFDA" stroke-width="1.2" class=""/>
                   <text x="24" y="35" fill="#1C1D1B" class="" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Tokkey (External device)</text>
-                  <text x="24" y="53" fill="#7E7F7A" font-family="Inter, sans-serif" font-size="11">Hosts Apple Silicon kernel library</text>
+                  <text x="24" y="53" fill="#7E7F7A" font-family="Inter, sans-serif" font-size="11">Dedicated security hardware</text>
 
                   <line x1="220" y1="40" x2="288" y2="40" stroke="#3A8F12" stroke-width="1.5" stroke-dasharray="4 3"/>
                   <polygon points="286,36 294,40 286,44" fill="#3A8F12"/>
 
                   <rect x="296" y="10" width="378" height="60" rx="8" fill="#EEF7E8" stroke="#3A8F12" stroke-opacity="0.4" stroke-width="1.2" class=""/>
-                  <text x="314" y="35" fill="#1C1D1B" class="" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Host Mac · GPU &amp; Unified Memory</text>
-                  <text x="314" y="53" fill="#3A8F12" class="" font-family="Inter, sans-serif" font-size="11">Dispatches Metal kernels and executes 100% of compute locally</text>
+                  <text x="314" y="35" fill="#1C1D1B" class="" font-family="Inter, sans-serif" font-size="12.5" font-weight="600">Host Mac · TokenFlow Runtime</text>
+                  <text x="314" y="53" fill="#3A8F12" class="" font-family="Inter, sans-serif" font-size="11">Manages residency and prefetching; executes locally</text>
                 </svg>
               </div>
               <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                <strong class="text-[#1C1D1B] font-semibold">Note on Deployment Architecture:</strong> The external device hosts the Apple Silicon–targeted kernel library. Once connected to a Mac, the runtime dispatches to the adapted Metal kernels, while all actual computation executes on the host Mac’s GPU and unified memory. The device serves purely as a delivery vehicle for software and kernel capabilities—it does not add external physical GPU compute.
+                <strong class="text-[#1C1D1B] font-semibold">Hardware and Runtime:</strong> Tokkey combines dedicated security hardware with an Apple Silicon–optimized runtime. TokenFlow manages model-weight residency, prefetching, and data staging, while computation runs locally on the Mac. Together, the hardware and runtime form an integrated local inference product, with the runtime keeping model data ready for execution.
               </p>
             </div>
           </div>
@@ -608,7 +594,7 @@
             </ol>
 
             <p class="text-[#4E4F4B]">
-              TokenFlow exposes this budget control directly to the user via the <span class="inline-token">RGE</span> knob.
+              TokenFlow controls model-weight residency through a configurable memory budget. A <strong class="text-[#1C1D1B] font-semibold">50% memory budget</strong> means half the memory required to keep all model weights resident—not half the Mac’s physical RAM or half the inference process’s total memory usage. KV cache, scratchpads, and other runtime allocations are separate.
             </p>
 
             <!-- FIGURE 5: Unified Paper-and-Ink Budgeted Residency -->
@@ -616,11 +602,11 @@
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
                 <div>
                   <div class="text-xs text-[#7E7F7A] mb-0.5">Figure 5 · Budgeted residency</div>
-                  <h3 class="text-[15px] font-semibold text-[#1C1D1B]">Reuse-ranked eviction under the RGE knob</h3>
+                  <h3 class="text-[15px] font-semibold text-[#1C1D1B]">Reuse-ranked eviction under a model-weight memory budget</h3>
                 </div>
                 <div class="inline-flex rounded-full p-1 bg-[#F1F0EC] border border-[#E6E5E0] text-xs font-medium">
                   <button type="button" aria-pressed="true" id="rge-btn-full" class="px-3.5 py-1 rounded-full bg-white text-[#1C1D1B] shadow-sm transition-colors">Full Residency</button>
-                  <button type="button" aria-pressed="false" id="rge-btn-half" class="px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">Low Memory (RGE=0.5)</button>
+                  <button type="button" aria-pressed="false" id="rge-btn-half" class="px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">50% Memory Budget</button>
                 </div>
               </div>
 
@@ -684,7 +670,7 @@
               <div class="inline-flex flex-wrap rounded-full p-1 bg-[#F1F0EC] border border-[#E6E5E0] text-xs font-medium gap-0.5">
                 <button type="button" aria-pressed="true" data-bench="runtime" class="bench-tab px-3.5 py-1 rounded-full bg-white text-[#1C1D1B] shadow-sm transition-colors">4.1 Runtime</button>
                 <button type="button" aria-pressed="false" data-bench="gguf" class="bench-tab px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">4.2 GGUF Path</button>
-                <button type="button" aria-pressed="false" data-bench="rge" class="bench-tab px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">4.3 RGE=0.5</button>
+                <button type="button" aria-pressed="false" data-bench="rge" class="bench-tab px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">4.3 50% memory budget</button>
                 <button type="button" aria-pressed="false" data-bench="profile" class="bench-tab px-3.5 py-1 rounded-full text-[#7E7F7A] hover:text-[#1C1D1B] transition-colors">Two-Phase Map</button>
               </div>
             </div>
@@ -740,7 +726,7 @@
                   </tr>
                   <tr>
                     <td class="py-3.5 px-4 text-[#5E5F5A] text-[13px]">mlx-community/Qwen3.6-35B-A3B-4bit</td>
-                    <td class="py-3.5 px-4 text-[#5E5F5A]">Lily</td>
+                    <td class="py-3.5 px-4 text-[#5E5F5A]">Perplexity lily</td>
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">2,241.20</td>
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">108.00</td>
                   </tr>
@@ -750,14 +736,20 @@
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">2,556.90</td>
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">92.064</td>
                   </tr>
+                  <tr>
+                    <td class="py-3.5 px-4 text-[#5E5F5A] text-[13px]">Qwen3.6-35B-A3B UD-Q4_K_M · GGUF</td>
+                    <td class="py-3.5 px-4 text-[#5E5F5A]">Ollama</td>
+                    <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">1,529.79</td>
+                    <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">58.38</td>
+                  </tr>
                 </tbody>
               </table>
             </div>
             <p class="text-[#4E4F4B] text-sm sm:text-base">
-              In this test run, TokenFlow’s Prefill throughput is <strong class="text-[#1C1D1B]">~26.2% higher</strong> than Lily and <strong class="text-[#1C1D1B]">~10.6% higher</strong> than mlx-vlm; Decode throughput is <strong class="text-[#1C1D1B]">~5.6% higher</strong> than Lily and <strong class="text-[#1C1D1B]">~23.9% higher</strong> than mlx-vlm.
+              In this test run, TokenFlow’s Prefill throughput is <strong class="text-[#1C1D1B]">~26.2% higher</strong> than Perplexity lily and <strong class="text-[#1C1D1B]">~10.6% higher</strong> than mlx-vlm; Decode throughput is <strong class="text-[#1C1D1B]">~5.6% higher</strong> than Perplexity lily and <strong class="text-[#1C1D1B]">~23.9% higher</strong> than mlx-vlm.
             </p>
             <div class="pl-4 py-1 border-l-2 border-[#D7D6D0] text-xs sm:text-sm text-[#6E6F6A] leading-relaxed">
-              <strong class="font-medium text-[#1C1D1B]">Caveat:</strong> These figures reflect the specific configurations recorded in this run. Quantization equivalence between TokenFlow affine and the community 4-bit weights has not yet been formally verified; performance differences should not be attributed solely to the runtime, nor generalized across all hardware configurations and workloads.
+              <strong class="font-medium text-[#1C1D1B]">Caveat:</strong> These figures reflect the specific configurations recorded in the tests. TokenFlow, Perplexity lily, and mlx-vlm use the MLX path; Ollama uses GGUF UD-Q4_K_M with a reported RSS of 23.28 GB. RSS is process resident memory, not the model-weight residency budget. Quantization equivalence across these weight configurations has not been formally verified, and input lengths are not specified here. These are configuration-level results, not a controlled, identical-workload comparison; performance differences should not be attributed solely to the runtime or generalized across hardware configurations and workloads.
             </div>
           </div>
 
@@ -797,9 +789,9 @@
 
           <!-- 4.3 Graceful Degradation -->
           <div class="space-y-4 pt-2">
-            <h3 class="text-lg font-semibold text-[#1C1D1B]">4.3 Graceful Degradation Under Constrained Memory (RGE=0.5)</h3>
+            <h3 class="text-lg font-semibold text-[#1C1D1B]">4.3 Performance with Half the Model-Weight Memory Budget</h3>
             <p class="text-[#4E4F4B]">
-              Comparing full residency against a 50% memory budget (<span class="inline-token">RGE=0.5</span>) on the same M5 Pro (48 GB) system:
+              Comparing full model-weight residency against a budget set to 50% of the memory required for full weight residency, on the same M5 Pro (48 GB) system. This percentage applies only to model weights, not to total process memory or the Mac’s 48 GB of unified memory:
             </p>
             <div class="overflow-x-auto rounded-xl border border-[#E6E5E0] bg-white">
               <table class="w-full text-left border-collapse text-sm">
@@ -817,7 +809,7 @@
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">114.03</td>
                   </tr>
                   <tr>
-                    <td class="py-3.5 px-4 font-medium text-[#1C1D1B]">Low Memory (RGE=0.5)</td>
+                    <td class="py-3.5 px-4 font-medium text-[#1C1D1B]">50% Memory Budget</td>
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">2,716.86</td>
                     <td class="py-3.5 px-4 text-right text-[#4E4F4B] tabular">82.19</td>
                   </tr>
@@ -830,7 +822,7 @@
               </table>
             </div>
             <p class="text-[#4E4F4B]">
-              Cutting the residency budget in half still preserves <strong class="text-[#1C1D1B] font-semibold">96.1%</strong> of Prefill throughput and <strong class="text-[#1C1D1B] font-semibold">72.1%</strong> of Decode speed—demonstrating that budgeted residency and lookahead prefetching allow users to trade memory footprint for speed smoothly and predictably.
+              Cutting the model-weight residency budget in half still preserves <strong class="text-[#1C1D1B] font-semibold">96.1%</strong> of Prefill throughput and <strong class="text-[#1C1D1B] font-semibold">72.1%</strong> of Decode speed—demonstrating that budgeted residency and lookahead prefetching allow users to trade memory footprint for speed smoothly and predictably.
             </p>
           </div>
         </section>
@@ -845,38 +837,30 @@
             Edge inference optimization is advancing along several distinct architectural fronts:
           </p>
 
-          <!-- Flat Architectural 2x2 Hairline Grid (No Mixed Dark Card!) -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 border-t border-[#E6E5E0]">
-            <div class="py-5 sm:pr-6 border-b border-[#E6E5E0] sm:border-r">
-              <div class="text-xs text-[#7E7F7A] mb-1">Perplexity</div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Model-specific specialization (Lily)</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                Perplexity’s public overview of <strong class="text-[#1C1D1B]">Lily</strong> highlights model-specific runtimes, staged execution, and custom Apple Silicon kernels.
-              </p>
+          <!-- Flat hairline 2×2 landscape grid; the TokenFlow cell is tinted -->
+          <div class="tk-post__compare">
+            <div class="tk-post__compare-cell">
+              <div class="tk-post__compare-eyebrow">Perplexity</div>
+              <h3 class="tk-post__compare-title">Model-specific specialization (Perplexity lily)</h3>
+              <p class="tk-post__compare-text">Perplexity’s public overview of <strong>Perplexity lily</strong> highlights model-specific runtimes, staged execution, and custom Apple Silicon kernels.</p>
             </div>
 
-            <div class="py-5 sm:pl-6 border-b border-[#E6E5E0]">
-              <div class="text-xs text-[#7E7F7A] mb-1">Apple Silicon tuning</div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Hardware-profiled memory planning (Kapitsa)</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                <strong class="text-[#1C1D1B]">Kapitsa</strong>’s public release notes focus on MoE support, memory planning, device profiling, and Apple Silicon–specific tuning.
-              </p>
+            <div class="tk-post__compare-cell">
+              <div class="tk-post__compare-eyebrow">Apple Silicon tuning</div>
+              <h3 class="tk-post__compare-title">Hardware-profiled memory planning (Kapitsa)</h3>
+              <p class="tk-post__compare-text"><strong>Kapitsa</strong>’s public release notes focus on MoE support, memory planning, device profiling, and Apple Silicon–specific tuning.</p>
             </div>
 
-            <div class="py-5 sm:pr-6 border-b sm:border-b-0 border-[#E6E5E0] sm:border-r">
-              <div class="text-xs text-[#7E7F7A] mb-1">Wulianghuo</div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">Heterogeneous edge orchestration (Ember)</h3>
-              <p class="text-sm text-[#5E5F5A] leading-relaxed">
-                <strong class="text-[#1C1D1B]">Ember</strong> (publicly disclosed by Wulianghuo) emphasizes heterogeneous scheduling across CPU, GPU, NPU, and storage-compute coordination.
-              </p>
+            <div class="tk-post__compare-cell">
+              <div class="tk-post__compare-eyebrow">Infris AI</div>
+              <h3 class="tk-post__compare-title">Heterogeneous edge orchestration (Ember)</h3>
+              <p class="tk-post__compare-text"><strong>Ember</strong> (publicly disclosed by Infris AI) emphasizes heterogeneous scheduling across CPU, GPU, NPU, and storage-compute coordination.</p>
             </div>
 
-            <div class="py-5 sm:pl-6 bg-[#EEF7E8]/45 sm:-mx-0 px-4 sm:px-6 rounded-b-lg sm:rounded-none">
-              <div class="text-xs font-medium text-[#3A8F12] mb-1">TokenFlow</div>
-              <h3 class="font-semibold text-sm text-[#1C1D1B] mb-1.5">End-to-End Coherence</h3>
-              <p class="text-sm text-[#4E4F4B] leading-relaxed">
-                Rather than treating kernels, runtime scheduling, storage access, and hardware as separable layers, we optimize the entire path from <em>“data is needed by compute”</em> to <em>“data is ready in place.”</em>
-              </p>
+            <div class="tk-post__compare-cell tk-post__compare-cell--own">
+              <div class="tk-post__compare-eyebrow">TokenFlow</div>
+              <h3 class="tk-post__compare-title">End-to-End Coherence</h3>
+              <p class="tk-post__compare-text">One pipeline instead of separate layers: we optimize the whole path from <em>“data is needed by compute”</em> to <em>“data is ready in place.”</em></p>
             </div>
           </div>
 
@@ -1048,6 +1032,135 @@
     color: #1c1d1b;
     font-size: .89em;
     font-weight: 500;
+  }
+
+  /* Hairline three-column editorial grids: equal columns, a shared body baseline, thin dividers */
+  .tk-post .tk-post__cols {
+    display: grid;
+    gap: 1.75rem;
+    margin-top: 1.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #e6e5e0;
+  }
+
+  .tk-post .tk-post__col-title {
+    margin: 0;
+    color: #1c1d1b;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -.005em;
+    text-wrap: balance;
+  }
+
+  /* Outranks .prose-body p so column copy keeps its own compact measure */
+  .tk-post .tk-post__cols .tk-post__col p {
+    margin: .5rem 0 0;
+    color: #5e5f5a;
+    font-size: .875rem;
+    line-height: 1.62;
+  }
+
+  @media (min-width: 768px) {
+    .tk-post .tk-post__cols {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0 2.5rem;
+    }
+
+    /* Divider sits in the gutter so all three text columns stay the same width */
+    .tk-post .tk-post__col {
+      position: relative;
+    }
+
+    .tk-post .tk-post__col + .tk-post__col::before {
+      content: "";
+      position: absolute;
+      inset-block: .1rem;
+      inset-inline-start: -1.25rem;
+      width: 1px;
+      background: #e6e5e0;
+    }
+
+    /* Two title lines reserved, so the body copy starts on one baseline across columns */
+    .tk-post .tk-post__col-title {
+      min-height: 2.9em;
+    }
+  }
+
+  /* Hairline 2×2 landscape grid: rows share one height, hairlines fall between cells */
+  .tk-post .tk-post__compare {
+    display: grid;
+    margin-top: 1.25rem;
+    border-top: 1px solid #e6e5e0;
+  }
+
+  .tk-post .tk-post__compare-cell {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid #e6e5e0;
+  }
+
+  .tk-post .tk-post__compare-eyebrow {
+    margin-bottom: .35rem;
+    color: #7e7f7a;
+    font-size: .75rem;
+    line-height: 1.4;
+  }
+
+  .tk-post .tk-post__compare-title {
+    margin: 0;
+    color: #1c1d1b;
+    font-size: .875rem;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -.005em;
+  }
+
+  /* Outranks .prose-body p so cell copy keeps its own compact measure */
+  .tk-post .tk-post__compare .tk-post__compare-cell p {
+    margin: .5rem 0 0;
+    color: #5e5f5a;
+    font-size: .875rem;
+    line-height: 1.62;
+  }
+
+  .tk-post .tk-post__compare .tk-post__compare-cell p strong {
+    color: #1c1d1b;
+  }
+
+  /* TokenFlow's own cell: tinted, with a green eyebrow */
+  .tk-post .tk-post__compare-cell--own {
+    background: #f3f8f0;
+  }
+
+  .tk-post .tk-post__compare-cell--own .tk-post__compare-eyebrow {
+    color: #3a8f12;
+    font-weight: 500;
+  }
+
+  @media (min-width: 640px) {
+    .tk-post .tk-post__compare {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tk-post .tk-post__compare-cell {
+      padding-inline-start: 1.75rem;
+    }
+
+    .tk-post .tk-post__compare-cell:nth-child(odd) {
+      padding-inline-start: 0;
+      padding-inline-end: 1.75rem;
+      border-inline-end: 1px solid #e6e5e0;
+    }
+
+    /* Bottom row keeps no rule, so the tint closes the block */
+    .tk-post .tk-post__compare-cell:nth-last-child(-n + 2) {
+      border-bottom: 0;
+    }
+
+    /* Keeps the tinted panel from ending flush against its last word */
+    .tk-post .tk-post__compare-cell--own {
+      padding-inline-end: .75rem;
+    }
   }
 
   #reading-progress {
