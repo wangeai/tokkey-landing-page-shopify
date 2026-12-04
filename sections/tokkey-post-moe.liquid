@@ -110,6 +110,9 @@
           <a href="#mech-prefetch" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">3.2 Lookahead Prefetching</a>
           <a href="#mech-residency" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">3.3 Budgeted Residency</a>
           <a href="#benchmarks" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">4. Benchmarks on Apple Silicon</a>
+          <a href="#bench-runtime" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">4.1 Runtime Comparison</a>
+          <a href="#bench-gguf" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">4.2 GGUF Execution Path</a>
+          <a href="#bench-budget" class="toc-link block pl-7 py-1 -ml-[1px] border-l-2 border-transparent text-xs text-[#8D8E88] hover:text-[#1C1D1B]">4.3 Half Memory Budget</a>
           <a href="#landscape" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">5. Industry Landscape</a>
           <a href="#conclusion" class="toc-link block pl-4 py-1.5 -ml-[1px] border-l-2 border-transparent text-[#7E7F7A] hover:text-[#1C1D1B]">6. Conclusion: Feeling Native</a>
         </nav>
@@ -705,8 +708,10 @@
           </figure>
 
           <!-- 4.1 Table & Caveat -->
-          <div class="space-y-4">
-            <h3 class="text-lg font-semibold text-[#1C1D1B]">4.1 Runtime Comparison (Full Residency)</h3>
+          <div id="bench-runtime" class="scroll-mt-24 space-y-4">
+            <h3 class="text-xl sm:text-[1.35rem] font-semibold tracking-tight text-[#1C1D1B]">
+              <span class="text-[#9A9B95] font-normal mr-2">4.1</span>Runtime Comparison (Full Residency)
+            </h3>
             <div class="overflow-x-auto rounded-xl border border-[#E6E5E0] bg-white">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
@@ -754,8 +759,10 @@
           </div>
 
           <!-- 4.2 GGUF Execution Path -->
-          <div class="space-y-4 pt-2">
-            <h3 class="text-lg font-semibold text-[#1C1D1B]">4.2 GGUF Execution Path</h3>
+          <div id="bench-gguf" class="scroll-mt-24 space-y-4 pt-2">
+            <h3 class="text-xl sm:text-[1.35rem] font-semibold tracking-tight text-[#1C1D1B]">
+              <span class="text-[#9A9B95] font-normal mr-2">4.2</span>GGUF Execution Path
+            </h3>
             <div class="overflow-x-auto rounded-xl border border-[#E6E5E0] bg-white">
               <table class="w-full text-left border-collapse text-sm">
                 <thead>
@@ -788,8 +795,10 @@
           </div>
 
           <!-- 4.3 Graceful Degradation -->
-          <div class="space-y-4 pt-2">
-            <h3 class="text-lg font-semibold text-[#1C1D1B]">4.3 Performance with Half the Model-Weight Memory Budget</h3>
+          <div id="bench-budget" class="scroll-mt-24 space-y-4 pt-2">
+            <h3 class="text-xl sm:text-[1.35rem] font-semibold tracking-tight text-[#1C1D1B]">
+              <span class="text-[#9A9B95] font-normal mr-2">4.3</span>Performance with Half the Model-Weight Memory Budget
+            </h3>
             <p class="text-[#4E4F4B]">
               Comparing full model-weight residency against a budget set to 50% of the memory required for full weight residency, on the same M5 Pro (48 GB) system. This percentage applies only to model weights, not to total process memory or the Mac’s 48 GB of unified memory:
             </p>
