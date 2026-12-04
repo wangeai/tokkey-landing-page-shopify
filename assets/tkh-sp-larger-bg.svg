@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="467" height="226" viewBox="0 0 467 226" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Mask group">
+<mask id="mask0_0_16" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="467" height="226">
+<rect id="Local processing mask" x="0.5" y="0.5" width="466" height="225" rx="9.5" fill="#111010" stroke="#DADAD6"/>
+</mask>
+<g mask="url(#mask0_0_16)">
+<ellipse id="Ellipse 3" cx="444.5" cy="130.703" rx="179.5" ry="183.753" fill="url(#paint0_radial_0_16)"/>
+</g>
+</g>
+<defs>
+<radialGradient id="paint0_radial_0_16" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(444.5 130.703) rotate(90) scale(183.753 179.5)">
+<stop stop-color="#5C5C58"/>
+<stop offset="1" stop-color="#111010"/>
+</radialGradient>
+</defs>
+</svg>

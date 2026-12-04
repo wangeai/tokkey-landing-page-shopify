@@ -1,0 +1,302 @@
+{% doc %}
+  Renders "Tokkey Is a Traffic Controller for Local AI" (Figma "6"): four role cards wired by green traces to
+  a MacBook logic board, a four-point feature bar and the partner logo row. The board and traces are a stage
+  (see tokkey-home-styles); below 768px the traces hide and the cards list under the board.
+
+  @example
+  {% render 'tokkey-home-how-it-works' %}
+{% enddoc %}
+
+<section class="tkh tkh-how" aria-labelledby="tkh-how-title">
+  <div class="tkh-wrap tkh-center">
+    <p class="tkh-eyebrow">HOW TOKKEY WORKS</p>
+    <h2 class="tkh-h2 tkh-how__title" id="tkh-how-title">Tokkey Is a <span class="tkh-hl">Traffic Controller</span> for Local AI</h2>
+    <p class="tkh-lead tkh-how__lead">
+      Tokkey turns flash into working memory and coordinates CPU, XPU, DRAM, SSD, and local storage<br class="tkh-br-d">
+      so your computer can run bigger models smoothly.
+    </p>
+  </div>
+
+  <div class="tkh-how__diagram">
+    <div class="tkh-stage tkh-how__stage" style="--sw: 1667; --sh: 746">
+      <picture><source media="(max-width: 767px)" srcset="{{ 'tkh-hw-board-m.webp' | asset_url }}"><img class="tkh-a tkh-how__board" style="--x: 342; --w: 1325; --h: 746" src="{{ 'tkh-hw-board.webp' | asset_url }}" width="1672" height="941" alt="Inside a MacBook: Tokkey on the USB-C port, with its flash, compute, storage and memory paths highlighted on the logic board" loading="lazy"></picture>
+      <div class="tkh-how__traces" aria-hidden="true">
+        <img class="tkh-a" style="--x: 312; --y: 91; --w: 232; --h: 126" src="{{ 'tkh-hw-line-flash-glow.svg' | asset_url }}" width="232" height="126" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 313; --y: 226; --w: 649; --h: 40" src="{{ 'tkh-hw-line-compute.svg' | asset_url }}" width="649" height="40" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 313; --y: 395; --w: 267; --h: 40" src="{{ 'tkh-hw-line-storage.svg' | asset_url }}" width="267" height="40" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 313; --y: 336; --w: 592; --h: 291" src="{{ 'tkh-hw-line-memory.svg' | asset_url }}" width="592" height="291" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 328.5; --y: 101; --w: 196; --h: 95" src="{{ 'tkh-hw-line-flash.svg' | asset_url }}" width="196" height="95" alt="" loading="lazy">
+      </div>
+    </div>
+
+    <ul class="tkh-how__cards">
+      <li class="tkh-how__card">
+        <h3>Tokkey Flash</h3>
+        <p>Built hardware works with inference engine to move data more efficiently between flash storage and memory</p>
+      </li>
+      <li class="tkh-how__card tkh-how__card--short">
+        <h3>Schedule Compute</h3>
+        <p>Coordinates CPU, GPU and Neural Engine for local AI workloads.</p>
+      </li>
+      <li class="tkh-how__card">
+        <h3>SSD / Storage</h3>
+        <p>Activates local storage to speed up model loading and inference.</p>
+      </li>
+      <li class="tkh-how__card">
+        <h3>Unified Memory</h3>
+        <p>Intelligently manages memory for larger local models.</p>
+      </li>
+    </ul>
+  </div>
+
+  <ul class="tkh-wrap tkh-how__bar">
+    <li>
+      <img style="--iw: 42" src="{{ 'tkh-hw-icon-plug.webp' | asset_url }}" width="84" height="126" alt="" loading="lazy">
+      <p><b>Plug In</b>Get started in seconds</p>
+    </li>
+    <li>
+      <img style="--iw: 68" src="{{ 'tkh-hw-icon-cubes.webp' | asset_url }}" width="136" height="121" alt="" loading="lazy">
+      <p><b>Run Bigger Models</b>Up to 35B parameters locally</p>
+    </li>
+    <li>
+      <img style="--iw: 66" src="{{ 'tkh-hw-icon-badge.webp' | asset_url }}" width="132" height="129" alt="" loading="lazy">
+      <p><b>No Precision Loss</b>Full model quality</p>
+    </li>
+    <li>
+      <img style="--iw: 69" src="{{ 'tkh-hw-icon-laptop.webp' | asset_url }}" width="138" height="102" alt="" loading="lazy">
+      <p><b>No New Computer</b><span class="tkh-how__small">Works with your existing Mac or PC</span></p>
+    </li>
+  </ul>
+
+  <h2 class="tkh-how__trusted tkh-center">TRUSTED BY INDUSTRY LEADERS</h2>
+  <ul class="tkh-how__logos">
+    <li><img class="tkh-how__logo-intel" src="{{ 'tkh-logo-intel.webp' | asset_url }}" width="454" height="184" alt="Intel" loading="lazy"></li>
+    <li><img class="tkh-how__logo-nvidia" src="{{ 'tkh-logo-nvidia.webp' | asset_url }}" width="486" height="292" alt="NVIDIA" loading="lazy"></li>
+    <li><img class="tkh-how__logo-lenovo" src="{{ 'tkh-logo-lenovo.webp' | asset_url }}" width="500" height="167" alt="Lenovo" loading="lazy"></li>
+    <li><img class="tkh-how__logo-ugreen" src="{{ 'tkh-logo-ugreen.webp' | asset_url }}" width="532" height="97" alt="UGREEN" loading="lazy"></li>
+  </ul>
+</section>
+
+{% stylesheet %}
+  /* How it works (design frame 1920 x 1910) */
+  .tkh-how {
+    padding-block: max(56px, 8.542vw) max(56px, 8.125vw);
+    background: #000;
+    color: #fff;
+  }
+
+  .tkh-how__title {
+    margin-block-start: max(12px, 1.302vw);
+  }
+
+  .tkh-how__lead {
+    margin-block-start: max(16px, 2.5vw);
+    color: #b0b0ac;
+  }
+
+  /* Diagram spans design x 219-1886; the cards sit over its left edge */
+  .tkh-how__diagram {
+    position: relative;
+    width: 86.823%;
+    margin: max(32px, 2.552vw) 0 0 11.406%;
+  }
+
+  .tkh-how__cards {
+    position: absolute;
+    inset-block-start: 6.434%;
+    inset-inline-start: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5vw;
+    width: 18.6%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: start;
+  }
+
+  .tkh-how__card {
+    min-height: 6.25vw;
+    padding: 1.51vw 0.5vw 0.8vw 1.198vw;
+    border: 1px solid #f0f0f0;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.07);
+  }
+
+  .tkh-how__card--short {
+    min-height: 5.729vw;
+    padding-block-start: 1.25vw;
+  }
+
+  .tkh-how__card h3 {
+    margin: 0;
+    color: #bcfb94;
+    font-size: max(15px, 1.042vw);
+    font-weight: 700;
+  }
+
+  .tkh-how__card p {
+    margin-block-start: 0.1vw;
+    font-size: max(13px, 0.833vw);
+  }
+
+  .tkh-how__bar {
+    display: grid;
+    grid-template-columns: 341fr 391fr 349fr 399fr;
+    margin-block: 0.729vw 0;
+    padding: max(16px, 1.615vw) 0;
+    border: 1px solid #f0f0f0;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.07);
+    list-style: none;
+  }
+
+  .tkh-how__bar li {
+    display: flex;
+    align-items: center;
+    gap: max(10px, 1.1vw);
+    min-height: 4.115vw;
+    padding-inline-start: max(16px, 1.6vw);
+  }
+
+  .tkh-how__bar li:first-child {
+    padding-inline-start: 2.5vw;
+  }
+
+  .tkh-how__bar li + li {
+    border-inline-start: 1px solid #535758;
+  }
+
+  .tkh-how__bar img {
+    flex: 0 0 auto;
+    width: calc(var(--iw) / 1920 * 100vw);
+    height: auto;
+  }
+
+  .tkh-how__bar p {
+    display: flex;
+    flex-direction: column;
+    gap: max(6px, 0.885vw);
+    color: #adadad;
+    font-size: max(13px, 0.9375vw);
+  }
+
+  .tkh-how__bar b {
+    color: #fff;
+    font-size: max(16px, 1.25vw);
+  }
+
+  .tkh-how__small {
+    font-size: 0.889em;
+  }
+
+  .tkh-how__trusted {
+    margin-block-start: max(48px, 4.792vw);
+    font-size: max(22px, 1.979vw);
+    font-weight: 700;
+    line-height: 2.105;
+  }
+
+  .tkh-how__logos {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 69.8%;
+    margin: max(24px, 3.333vw) auto 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tkh-how__logos img {
+    height: auto;
+  }
+
+  .tkh-how__logo-intel {
+    width: 11.812vw;
+    aspect-ratio: 226.787 / 92;
+    object-fit: cover;
+  }
+
+  .tkh-how__logo-nvidia {
+    width: 12.656vw;
+  }
+
+  .tkh-how__logo-lenovo {
+    width: 13.021vw;
+  }
+
+  .tkh-how__logo-ugreen {
+    width: 13.854vw;
+  }
+
+  @media (max-width: 768px) {
+    .tkh-how__diagram {
+      width: calc(100% - 32px);
+      margin-inline: auto;
+    }
+
+    /* Board only, in flow; the photo's transparent margins (about 15% each side) are cropped away */
+    .tkh-how__stage {
+      aspect-ratio: auto;
+      overflow: hidden;
+    }
+
+    .tkh-how__board {
+      position: static;
+      width: 145%;
+      max-width: none;
+      height: auto;
+      margin-inline-start: -22%;
+    }
+
+    .tkh-how__traces {
+      display: none;
+    }
+
+    .tkh-how__cards {
+      position: static;
+      gap: 12px;
+      width: 100%;
+      margin-block-start: 16px;
+    }
+
+    .tkh-how__card,
+    .tkh-how__card--short {
+      min-height: 0;
+      padding: 16px;
+    }
+
+    .tkh-how__card p {
+      margin-block-start: 6px;
+    }
+
+    .tkh-how__bar {
+      grid-template-columns: 1fr 1fr;
+      gap: 16px 0;
+    }
+
+    .tkh-how__bar li,
+    .tkh-how__bar li:first-child {
+      padding-inline: 12px;
+    }
+
+    .tkh-how__bar li + li {
+      border: 0;
+    }
+
+    .tkh-how__bar img {
+      width: calc(var(--iw) * 0.6px);
+    }
+
+    .tkh-how__logos {
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px 32px;
+      width: calc(100% - 32px);
+    }
+
+    .tkh-how__logos img {
+      width: 30vw;
+    }
+  }
+{% endstylesheet %}

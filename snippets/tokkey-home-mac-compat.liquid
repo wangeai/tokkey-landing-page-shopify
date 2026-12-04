@@ -1,0 +1,355 @@
+{% doc %}
+  Renders "Run Larger Local Models on the Mac You Already Own" (Figma "5"): a table of which model sizes run
+  on each Mac memory size, without and with Tokkey. The table scrolls sideways below 768px.
+
+  @example
+  {% render 'tokkey-home-mac-compat' %}
+{% enddoc %}
+
+{%- liquid
+  # Each row: size | example | swatch color | runs? per column, ordered 16GB without, 16GB with, 24GB without ... 64GB with
+  assign memories = '16 GB,24 GB,32 GB,48 GB,64 GB' | split: ','
+  assign models = '35B|e.g. Qwen3.6 35B|#49c48b|0101111111;74B|e.g. Nvidia 3.5Bolt 74B|#558dff|0000010101;125B|e.g. Qwen3.8 Flash Next 125B|#956cff|0000000101' | split: ';'
+-%}
+
+<section class="tkh tkh-lm" aria-labelledby="tkh-lm-title">
+  <div class="tkh-lm__inner">
+    <div class="tkh-lm__head">
+      <div>
+        <h2 class="tkh-lm__title" id="tkh-lm-title">Run Larger Local Models<br class="tkh-br-d"> on the Mac You Already Own</h2>
+        <p class="tkh-lm__sub">Same Mac. More possibilities with Tokkey.</p>
+      </div>
+      <img class="tkh-lm__device" src="{{ 'tkh-lm-device.webp' | asset_url }}" width="648" height="432" alt="" loading="lazy">
+    </div>
+
+    <div class="tkh-lm__scroll" tabindex="0" role="region" aria-labelledby="tkh-lm-title">
+      <table class="tkh-lm__table">
+        <colgroup>
+          <col class="tkh-lm__col-model">
+          {%- for memory in memories -%}<col><col>{%- endfor -%}
+        </colgroup>
+        <thead>
+          <tr class="tkh-lm__row-mem">
+            <th scope="col" class="tkh-lm__corner">Mac Memory</th>
+            {%- for memory in memories -%}
+              <th scope="colgroup" colspan="2" class="tkh-lm__mem{% unless forloop.first %} tkh-lm__divider{% endunless %}">
+                {{ memory }}<span>Unified Memory</span>
+              </th>
+            {%- endfor -%}
+          </tr>
+          <tr class="tkh-lm__row-sub">
+            <th scope="col" class="tkh-lm__corner tkh-lm__corner--sub">Model Size</th>
+            {%- for memory in memories -%}
+              <th scope="col" class="tkh-lm__sub-h{% unless forloop.first %} tkh-lm__divider{% endunless %}">Without<br>Tokkey</th>
+              <th scope="col" class="tkh-lm__sub-h tkh-lm__with">With<br>Tokkey</th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for model in models -%}
+            {%- assign parts = model | split: '|' -%}
+            <tr>
+              <th scope="row" class="tkh-lm__model">
+                <span class="tkh-lm__model-inner">
+                  <span class="tkh-lm__swatch" style="background: {{ parts[2] }}"></span>
+                  <span class="tkh-lm__model-name">{{ parts[0] }}<small>{{ parts[1] }}</small></span>
+                </span>
+              </th>
+              {%- for i in (0..9) -%}
+                {%- assign runs = parts[3] | slice: i -%}
+                {%- assign is_with = i | modulo: 2 -%}
+                <td class="{% if is_with == 1 %}tkh-lm__with{% elsif i > 0 %}tkh-lm__divider{% endif %}">
+                  {%- if runs == '1' -%}
+                    <span class="tkh-lm__mark"><img src="{{ 'tkh-lm-can.svg' | asset_url }}" width="40" height="40" alt=""><b aria-hidden="true">✓</b><span class="tkh-lm__sr">Can run</span></span>
+                  {%- else -%}
+                    <span class="tkh-lm__mark"><img src="{{ 'tkh-lm-cannot.svg' | asset_url }}" width="40" height="40" alt=""><b aria-hidden="true">×</b><span class="tkh-lm__sr">Cannot run</span></span>
+                  {%- endif -%}
+                </td>
+              {%- endfor -%}
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tkh-lm__foot">
+      <ul class="tkh-lm__legend" aria-hidden="true">
+        <li><span class="tkh-lm__mark tkh-lm__mark--sm"><img src="{{ 'tkh-lm-can.svg' | asset_url }}" width="40" height="40" alt=""><b>✓</b></span>Can run</li>
+        <li><span class="tkh-lm__mark tkh-lm__mark--sm"><img src="{{ 'tkh-lm-cannot.svg' | asset_url }}" width="40" height="40" alt=""><b>×</b></span>Cannot run</li>
+      </ul>
+      <p class="tkh-lm__note">No matter which Mac you use, Tokkey can reduce local-model memory usage by at least 50%, freeing up significantly more memory headroom.</p>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Compatibility table: 1372px wide in the 1920 design */
+  .tkh-lm {
+    padding-block: max(48px, 7.083vw) max(48px, 6.198vw);
+    background: #fff;
+    color: #222831;
+  }
+
+  /* Spans design x 220-1704: table to 1592, note to the end */
+  .tkh-lm__inner {
+    width: 77.292%;
+    margin-inline-start: 11.458%;
+  }
+
+  .tkh-lm__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .tkh-lm__title {
+    color: #000;
+    font-size: max(26px, 2.8125vw);
+    font-weight: 700;
+    line-height: 1.21;
+  }
+
+  .tkh-lm__sub {
+    margin-block-start: max(12px, 1.25vw);
+    color: #707070;
+    font-size: max(15px, 1.146vw);
+  }
+
+  .tkh-lm__device {
+    flex: 0 0 auto;
+    width: 23.6%;
+    height: auto;
+    margin-block-start: -0.938vw;
+    margin-inline-end: 10.38%;
+  }
+
+  .tkh-lm__scroll {
+    width: 92.45%;
+    margin-block-start: max(24px, 2.708vw);
+    overflow-x: auto;
+  }
+
+  .tkh-lm__scroll:focus-visible {
+    outline: 2px solid #49c48b;
+    outline-offset: 4px;
+  }
+
+  .tkh-lm__table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+    table-layout: fixed;
+    text-align: center;
+  }
+
+  .tkh-lm__col-model {
+    width: 20.23%;
+  }
+
+  :where(.tkh-lm__table) :is(th, td) {
+    padding: 0;
+    font-weight: 400;
+    vertical-align: middle;
+  }
+
+  .tkh-lm__row-mem th {
+    height: max(64px, 4.538vw);
+    background: #f1f4f6;
+  }
+
+  .tkh-lm__corner {
+    padding-inline-start: 3.25vw;
+    color: #222831;
+    font-size: max(15px, 1.25vw);
+    font-weight: 700;
+    text-align: start;
+  }
+
+  .tkh-lm__mem {
+    color: #171b20;
+    font-size: max(17px, 1.458vw);
+    font-weight: 700;
+  }
+
+  .tkh-lm__mem span {
+    display: block;
+    color: #758198;
+    font-size: 0.643em;
+    font-weight: 400;
+  }
+
+  .tkh-lm__row-sub th {
+    height: max(56px, 3.922vw);
+    background: #f7f8f9;
+    color: #68758b;
+    font-size: max(12px, 0.99vw);
+  }
+
+  .tkh-lm__row-sub .tkh-lm__corner {
+    padding-inline-start: 1.29vw;
+    color: #222831;
+    font-size: max(15px, 1.25vw);
+  }
+
+  .tkh-lm__row-sub .tkh-lm__with {
+    background: #e6f7eb;
+    color: #15221a;
+    font-weight: 700;
+  }
+
+  /* Hairlines between memory groups and on the table's end edge */
+  .tkh-lm__divider {
+    border-inline-start: 1px solid #dee4e9;
+  }
+
+  .tkh-lm__table tr > :last-child {
+    border-inline-end: 1px solid #dee4e9;
+  }
+
+  .tkh-lm__table tbody td,
+  .tkh-lm__table tbody th {
+    height: max(72px, 5.771vw);
+  }
+
+  .tkh-lm__table tbody td.tkh-lm__with {
+    background: #eaf9ee;
+  }
+
+  .tkh-lm__table tbody tr:nth-child(2) th {
+    background: #f8fafb;
+  }
+
+  .tkh-lm__model {
+    padding-inline-start: 1.233vw;
+    text-align: start;
+  }
+
+  .tkh-lm__model-inner,
+  .tkh-lm__model-name {
+    display: flex;
+    align-items: center;
+    gap: max(10px, 0.885vw);
+  }
+
+  .tkh-lm__swatch {
+    flex: 0 0 auto;
+    width: max(20px, 1.737vw);
+    aspect-ratio: 1;
+    border-radius: 7px;
+  }
+
+  .tkh-lm__model-name {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2em;
+    color: #141820;
+    font-size: max(18px, 1.5625vw);
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .tkh-lm__model-name small {
+    color: #77849c;
+    font-size: 0.567em;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  /* Check / cross: the circle artwork with the glyph set on top */
+  .tkh-lm__mark {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: max(26px, 2.073vw);
+    aspect-ratio: 1;
+    vertical-align: middle;
+  }
+
+  .tkh-lm__mark img {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  .tkh-lm__mark b {
+    grid-area: 1 / 1;
+    color: #fff;
+    font-size: max(17px, 1.406vw);
+    line-height: 1;
+  }
+
+  .tkh-lm__mark--sm {
+    width: max(20px, 1.406vw);
+  }
+
+  .tkh-lm__mark--sm b {
+    font-size: max(13px, 1.146vw);
+  }
+
+  .tkh-lm__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .tkh-lm__foot {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    margin-block-start: max(24px, 3.385vw);
+  }
+
+  .tkh-lm__legend {
+    display: flex;
+    gap: max(16px, 0.729vw);
+    margin: 0;
+    padding: 0 0 0 0.417vw;
+    list-style: none;
+    color: #647187;
+    font-size: max(14px, 1.094vw);
+  }
+
+  .tkh-lm__legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+    min-width: 8.8vw;
+  }
+
+  .tkh-lm__note {
+    width: 50%;
+    color: #7d899f;
+    font-size: max(13px, 1.042vw);
+  }
+
+  @media (max-width: 768px) {
+    .tkh-lm__inner {
+      width: calc(100% - 32px);
+      margin-inline: auto;
+    }
+
+    .tkh-lm__scroll {
+      width: 100%;
+    }
+
+    .tkh-lm__head,
+    .tkh-lm__foot {
+      flex-direction: column;
+    }
+
+    .tkh-lm__device {
+      order: -1;
+      width: 56%;
+      margin: 0 auto;
+    }
+
+    .tkh-lm__note {
+      width: 100%;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,222 @@
+{% doc %}
+  Renders "New Local Power, Same Tools. Save Tokens with Local AI" (Figma "9"): a laptop with Tokkey
+  attached, wired to the coding agents and apps that can use the Tokkey API. The diagram is a stage
+  (see tokkey-home-styles); its labels keep a 10px floor on phones.
+
+  @example
+  {% render 'tokkey-home-local-api' %}
+{% enddoc %}
+
+<section class="tkh tkh-api" aria-labelledby="tkh-api-title">
+  <img class="tkh-api__bg" src="{{ 'tkh-api-bg.webp' | asset_url }}" width="1376" height="768" alt="" loading="lazy">
+
+  <div class="tkh-api__copy">
+    <p class="tkh-eyebrow tkh-eyebrow--sm">LOCAL FIRST COMPUTING</p>
+    <h2 class="tkh-h2 tkh-api__title" id="tkh-api-title">New Local Power, Same Tools<br>Save Tokens with Local AI</h2>
+    <p class="tkh-lead tkh-api__lead">
+      Tokkey is an API that you can plug in. Instead of spending heavily on cloud tokens, Tokkey lets you run AI models locally on your Mac and spend less on cloud APIs. Power your agents, keep your workflow.
+    </p>
+  </div>
+
+  <div class="tkh-stage tkh-api__stage" style="--sw: 1250; --sh: 720">
+    <div aria-hidden="true">
+      <img class="tkh-a" style="--x: 1031.66; --y: 520.3; --w: 42; --h: 1" src="{{ 'tkh-api-conn-workbuddy.svg' | asset_url }}" width="42" height="1" alt="" loading="lazy">
+      <img class="tkh-a" style="--x: 1031.66; --y: 330.3; --w: 36; --h: 1" src="{{ 'tkh-api-conn-hermes.svg' | asset_url }}" width="36" height="1" alt="" loading="lazy">
+      <img class="tkh-a" style="--x: 187.66; --y: 360.3; --w: 63; --h: 1" src="{{ 'tkh-api-conn-opencode.svg' | asset_url }}" width="63" height="1" alt="" loading="lazy">
+      <img class="tkh-a" style="--x: 187.66; --y: 172.3; --w: 63; --h: 385" src="{{ 'tkh-api-conn-codex.svg' | asset_url }}" width="63" height="385" alt="" loading="lazy">
+      <img class="tkh-a" style="--x: 191.66; --y: 137.81; --w: 881.5; --h: 552" src="{{ 'tkh-api-signal.svg' | asset_url }}" width="882" height="552" alt="" loading="lazy">
+    </div>
+    <picture><source media="(max-width: 767px)" srcset="{{ 'tkh-api-laptop-m.webp' | asset_url }}"><img class="tkh-a" style="--x: 283.16; --y: 49.06; --w: 784; --h: 591" src="{{ 'tkh-api-laptop.webp' | asset_url }}" width="1568" height="1182" alt="A silver laptop with Tokkey attached" loading="lazy"></picture>
+    <img class="tkh-a" style="--x: 412.16; --y: 484.81; --w: 525; --h: 120" src="{{ 'tkh-api-desk.svg' | asset_url }}" width="525" height="120" alt="" loading="lazy">
+
+    <div aria-hidden="true">
+      {%- comment -%} Green connection points where the traces meet each tool {%- endcomment -%}
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 1065.16; --y: 516.81"></i>
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 184.16; --y: 168.81"></i>
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 184.16; --y: 356.81"></i>
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 184.16; --y: 553.25"></i>
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 1065.16; --y: 132.81"></i>
+      <i class="tkh-a tkh-api__dot" style="--w: 8; --h: 8; --x: 1065.16; --y: 325.81"></i>
+    </div>
+
+    <p class="tkh-a tkh-api__pill" style="--x: 303.16; --y: 544.81; --w: 308.9; --h: 89.19; --fs: 32.12">
+      <img src="{{ 'tkh-api-logo.svg' | asset_url }}" width="27" height="24" alt="">
+      Tokkey API
+    </p>
+
+    <ul class="tkh-api__tools">
+      <li class="tkh-a tkh-api__tool" style="--x: 6.16; --y: 142.81; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon tkh-api__icon--sm"><img src="{{ 'tkh-api-openai.svg' | asset_url }}" width="48" height="48" alt=""></span>Codex
+      </li>
+      <li class="tkh-a tkh-api__tool" style="--x: 6.16; --y: 332.81; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon tkh-api__icon--sm"><span class="tkh-api__terminal"></span></span>OpenCode
+      </li>
+      <li class="tkh-a tkh-api__tool tkh-api__tool--muse" style="--x: 5.66; --y: 508.25; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon tkh-api__icon--muse"><img src="{{ 'tkh-api-muse.webp' | asset_url }}" width="128" height="128" alt=""></span>Muse
+      </li>
+      <li class="tkh-a tkh-api__tool" style="--x: 1064.16; --y: 110.81; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon"><img src="{{ 'tkh-api-claude.webp' | asset_url }}" width="144" height="144" alt=""></span>Claude Code
+      </li>
+      <li class="tkh-a tkh-api__tool" style="--x: 1064.16; --y: 300.81; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon tkh-api__icon--round"><img src="{{ 'tkh-api-hermes.webp' | asset_url }}" width="144" height="145" alt=""></span>Hermes Agent
+      </li>
+      <li class="tkh-a tkh-api__tool" style="--x: 1064.16; --y: 490.81; --w: 168; --fs: 19; --fsm: 10px">
+        <span class="tkh-api__icon tkh-api__icon--tall"><img src="{{ 'tkh-api-workbuddy.webp' | asset_url }}" width="144" height="145" alt=""></span>WorkBuddy
+      </li>
+    </ul>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Local API (design frame 1920 x 1273); the stage covers design x 270-1520, y 480-1200 */
+  .tkh-api {
+    position: relative;
+    overflow: hidden;
+    padding-block: max(56px, 5.889vw) max(32px, 3.784vw);
+    background: #050505;
+    color: #fff;
+  }
+
+  .tkh-api__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tkh-api__copy,
+  .tkh-api__stage {
+    position: relative;
+  }
+
+  .tkh-api__copy {
+    width: 56.4%;
+    margin-inline-start: 11.412%;
+  }
+
+  .tkh-api__title {
+    margin-block-start: max(12px, 1.564vw);
+    line-height: 1.38;
+  }
+
+  .tkh-api__lead {
+    width: 67.8%;
+    margin-block-start: max(16px, 2.031vw);
+    margin-inline-start: 0.365vw;
+    color: #b0b0ac;
+  }
+
+  .tkh-api__stage {
+    width: 65.104%;
+    margin: 0.3vw 0 0 14.063%;
+  }
+
+  .tkh-api__dot {
+    background: #4abe18;
+  }
+
+  .tkh-api__pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25em;
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.2);
+    color: rgb(255 255 255 / 0.8);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tkh-api__pill img {
+    box-sizing: content-box;
+    width: 0.852em;
+    height: auto;
+    padding: 0.165em 0.119em;
+    border-radius: 0.179em;
+    background: #000;
+  }
+
+  .tkh-api__tools {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tkh-api__tool {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(14 * var(--u));
+    white-space: nowrap;
+  }
+
+  .tkh-api__tool--muse {
+    gap: 0;
+  }
+
+  .tkh-api__icon {
+    display: grid;
+    place-items: center;
+    width: calc(72 * var(--u));
+    height: calc(72 * var(--u));
+  }
+
+  .tkh-api__icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tkh-api__icon--sm {
+    width: calc(56 * var(--u));
+    height: calc(56 * var(--u));
+  }
+
+  .tkh-api__icon--sm img {
+    width: calc(48 * var(--u));
+    height: calc(48 * var(--u));
+  }
+
+  .tkh-api__icon--muse {
+    width: calc(64 * var(--u));
+    height: calc(64 * var(--u));
+  }
+
+  .tkh-api__icon--round img {
+    border-radius: calc(20 * var(--u));
+  }
+
+  .tkh-api__icon--tall {
+    height: calc(73 * var(--u));
+  }
+
+  /* OpenCode mark: a light terminal with a dark window and a grey prompt */
+  .tkh-api__terminal {
+    position: relative;
+    width: calc(32 * var(--u));
+    height: calc(46 * var(--u));
+    background:
+      linear-gradient(#000, #000) calc(5 * var(--u)) calc(5 * var(--u)) / calc(22 * var(--u)) calc(24 * var(--u)) no-repeat,
+      linear-gradient(#b0b0ac, #b0b0ac) calc(5 * var(--u)) calc(30 * var(--u)) / calc(22 * var(--u)) calc(11 * var(--u)) no-repeat,
+      #f4f4f2;
+  }
+
+  @media (max-width: 768px) {
+    .tkh-api__copy {
+      width: calc(100% - 32px);
+      margin-inline: auto;
+    }
+
+    .tkh-api__lead {
+      width: 100%;
+      margin-inline-start: 0;
+    }
+
+    .tkh-api__stage {
+      width: 100%;
+      margin: 24px 0 0;
+    }
+  }
+{% endstylesheet %}

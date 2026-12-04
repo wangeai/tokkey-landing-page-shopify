@@ -13,9 +13,9 @@ window.TK_P2 = `<div class="dp">
           <p class="dp-msrp">MSRP $189</p>
         </div>
         <div class="dp-card seb">
-          <p class="dp-lab">Super Early Bird</p>
-          <p class="dp-price">$149</p>
-          <p class="dp-msrp">MSRP $189</p>
+          <p class="dp-lab">MSRP</p>
+          <p class="dp-price">$189</p>
+          <p class="dp-msrp">Regular retail price</p>
         </div>
       </div>
     </div>

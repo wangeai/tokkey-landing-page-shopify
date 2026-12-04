@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="525" height="120" viewBox="0 0 525 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Desk reflection base" d="M0 0H525V120H0V0Z" fill="url(#paint0_radial_0_17)"/>
+<defs>
+<radialGradient id="paint0_radial_0_17" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(214.922 -27.5) scale(262.5 120)">
+<stop stop-color="#5C5C54" stop-opacity="0.55"/>
+<stop offset="1" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

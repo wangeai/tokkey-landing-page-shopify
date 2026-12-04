@@ -1,0 +1,274 @@
+{% doc %}
+  Renders the homepage selling-point grid (Figma "3", "Tokkey selling points — 8 benefits"): eight dark cards
+  in three rows. Each card is a stage (see tokkey-home-styles) so its art and copy keep the design's
+  composition as it scales. Rows collapse to one column below 768px.
+
+  @example
+  {% render 'tokkey-home-selling-points' %}
+{% enddoc %}
+
+<section class="tkh tkh-sp" aria-label="Why Tokkey">
+  <div class="tkh-sp__grid">
+    <div class="tkh-sp__row tkh-sp__row--1">
+      {%- comment -%} No New Mac Needed {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 365; --sh: 418">
+        <img class="tkh-fill" src="{{ 'tkh-sp-no-mac.webp' | asset_url }}" width="730" height="836" alt="" loading="lazy">
+        <div class="tkh-a tkh-sp__fade-down" style="--w: 365; --h: 234"></div>
+        <div class="tkh-a tkh-sp__fade-up" style="--y: 335; --w: 365; --h: 83"></div>
+        <h3 class="tkh-sp__title">
+          <span class="tkh-a" style="--x: 36; --y: 37; --w: 269; --fs: 36">No New<br>Mac Needed</span>
+          <span class="tkh-a tkh-sp__gradient-text tkh-nowrap" style="--x: 182.5; --y: 128; --fs: 36">For Local AI Model</span>
+        </h3>
+      </article>
+
+      {%- comment -%} 35B on 5GB: the chart is part of the photo; its baked-in heading and callout are masked and re-set as text {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 743; --sh: 418">
+        <picture><source media="(max-width: 767px)" srcset="{{ 'tkh-sp-35b-m.webp' | asset_url }}"><img class="tkh-fill" src="{{ 'tkh-sp-35b.webp' | asset_url }}" width="1482" height="825" alt="Bar chart: memory use drops from 100% without Tokkey to 30% with Tokkey for the same 35B model" loading="lazy"></picture>
+        <div class="tkh-a tkh-sp__ink" style="--x: 24; --y: 47; --w: 463; --h: 93"></div>
+        <div class="tkh-a tkh-sp__blur" style="--x: 248; --y: 181; --w: 103; --h: 50"></div>
+        <h3 class="tkh-a tkh-sp__semi" style="--x: 46; --y: 37; --w: 488; --fs: 36">Run <b>35B-Parameter</b> LLMs on Just 5GB of RAM</h3>
+        <p class="tkh-a tkh-sp__callout" style="--x: 221; --y: 162; --w: 155; --fs: 20" aria-hidden="true">70% lower<br>memory usage</p>
+      </article>
+
+      {%- comment -%} Background Tasks {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 336; --sh: 417">
+        <img class="tkh-a tkh-sp__cover" style="--y: 98; --w: 336; --h: 319" src="{{ 'tkh-sp-background.webp' | asset_url }}" width="668" height="638" alt="" loading="lazy">
+        <div class="tkh-a tkh-sp__fade-ink" style="--y: 98; --w: 336; --h: 142"></div>
+        <h3 class="tkh-a tkh-sp__semi" style="--x: 32; --y: 30; --w: 250; --fs: 36">Background Tasks</h3>
+      </article>
+    </div>
+
+    <div class="tkh-sp__row tkh-sp__row--2">
+      {%- comment -%} Tiny By Design {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 501; --sh: 228">
+        <img class="tkh-fill" src="{{ 'tkh-sp-tiny.webp' | asset_url }}" width="1000" height="456" alt="" loading="lazy">
+        <div class="tkh-a tkh-sp__fade-right" style="--w: 312; --h: 228"></div>
+        <h3 class="tkh-a tkh-sp__semi" style="--x: 36; --y: 59; --w: 280; --fs: 36">Tiny By Design<br>Made to Stay</h3>
+      </article>
+
+      {%- comment -%} Run Larger Models {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 468; --sh: 228">
+        <img class="tkh-fill" src="{{ 'tkh-sp-larger-bg.svg' | asset_url }}" width="467" height="226" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 22; --y: 30; --w: 159; --h: 174" src="{{ 'tkh-sp-chip.svg' | asset_url }}" width="159" height="174" alt="" loading="lazy">
+        <h3 class="tkh-a tkh-sp__semi tkh-sp__tight" style="--x: 203; --y: 45; --w: 214; --fs: 36">Run Larger<br>Models on<br>Your Mac</h3>
+      </article>
+
+      {%- comment -%} 0 tokens billed: the device versus a stack of AI subscriptions {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 468; --sh: 228">
+        <img class="tkh-a tkh-sp__cover" style="--y: 10; --w: 348; --h: 218" src="{{ 'tkh-sp-device.webp' | asset_url }}" width="696" height="437" alt="" loading="lazy">
+        <img class="tkh-a" style="--x: 229; --y: 11; --w: 250; --h: 207" src="{{ 'tkh-sp-price.webp' | asset_url }}" width="500" height="414" alt="AI subscriptions: ChatGPT, Claude Pro, Gemini, Cursor Pro and Perplexity at $20 a month each, Midjourney at $10, $110 a month in total" loading="lazy">
+        <img class="tkh-a" style="--x: 213; --y: 111; --w: 26; --h: 26" src="{{ 'tkh-sp-vs.svg' | asset_url }}" width="26" height="26" alt="" loading="lazy">
+        <span class="tkh-a tkh-sp__vs" style="--x: 216; --y: 116; --fs: 14">VS</span>
+        <h3 class="tkh-a tkh-sp__semi tkh-sp__tight" style="--x: 24; --y: 26; --w: 226; --fs: 30">0 tokens billed.</h3>
+      </article>
+    </div>
+
+    <div class="tkh-sp__row tkh-sp__row--3">
+      {%- comment -%} Gets Work Done: a monitor showing a finished task {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 727; --sh: 228">
+        <h3 class="tkh-a tkh-sp__bold" style="--x: 35; --y: 51; --w: 310; --fs: 36">Gets Work<br>Done</h3>
+        <div aria-hidden="true">
+          <img class="tkh-a" style="--x: 377.84; --y: 186.48; --w: 279.24; --h: 13.26" src="{{ 'tkh-sp-ground-shadow.svg' | asset_url }}" width="279" height="13" alt="" loading="lazy">
+          <div class="tkh-a tkh-sp__metal" style="--x: 396.56; --y: 28.92; --w: 234; --h: 141.96"></div>
+          <div class="tkh-a tkh-sp__screen" style="--x: 401.24; --y: 33.6; --w: 224.64; --h: 127.14"></div>
+          <img class="tkh-a" style="--x: 499; --y: 67.98; --w: 24; --h: 31.64" src="{{ 'tkh-sp-document.svg' | asset_url }}" width="24" height="32" alt="" loading="lazy">
+          <div class="tkh-a tkh-sp__metal tkh-sp__metal--stand" style="--x: 498.74; --y: 170.88; --w: 30.42; --h: 14.82"></div>
+          <div class="tkh-a tkh-sp__metal tkh-sp__metal--foot" style="--x: 480.02; --y: 185.7; --w: 67.86; --h: 3.9"></div>
+          <div class="tkh-a tkh-sp__panel" style="--x: 439; --y: 112; --w: 143.52; --h: 32.76"></div>
+          <img class="tkh-a" style="--x: 449.14; --y: 121.16; --w: 12.48; --h: 12.48" src="{{ 'tkh-sp-done-dot.svg' | asset_url }}" width="12" height="12" alt="" loading="lazy">
+          <img class="tkh-a" style="--x: 451.51; --y: 125.07; --w: 8.52; --h: 6.53" src="{{ 'tkh-sp-done-check.svg' | asset_url }}" width="9" height="7" alt="" loading="lazy">
+          <span class="tkh-a tkh-sp__muted" style="--x: 468.64; --y: 120.82; --fs: 12.48">Done</span>
+        </div>
+      </article>
+
+      {%- comment -%} Private Memory, Reused: one private store feeding an agent and a task {%- endcomment -%}
+      <article class="tkh-sp__card tkh-stage" style="--sw: 727; --sh: 228">
+        <h3 class="tkh-a tkh-sp__bold" style="--x: 35; --y: 51; --w: 310; --fs: 36">Private Memory,<br>Reused</h3>
+        <div aria-hidden="true">
+          <img class="tkh-a" style="--x: 423.7; --y: 196.2; --w: 156.4; --h: 11.9" src="{{ 'tkh-sp-hub-shadow.svg' | asset_url }}" width="156" height="12" alt="" loading="lazy">
+          <img class="tkh-a" style="--x: 554.7; --y: 74; --w: 51.77; --h: 63.27" src="{{ 'tkh-sp-branches.svg' | asset_url }}" width="52" height="63" alt="" loading="lazy">
+          <div class="tkh-a tkh-sp__metal tkh-sp__metal--store" style="--x: 451.75; --y: 57.65; --w: 98.6; --h: 113.9"></div>
+          <div class="tkh-a tkh-sp__screen tkh-sp__screen--store" style="--x: 456; --y: 61.9; --w: 90.1; --h: 105.4"></div>
+          <img class="tkh-a" style="--x: 492.65; --y: 90; --w: 15.3; --h: 20.4" src="{{ 'tkh-sp-lock.svg' | asset_url }}" width="15" height="20" alt="" loading="lazy">
+          <span class="tkh-a tkh-sp__muted tkh-sp__semi tkh-center" style="--x: 451.75; --y: 118.05; --w: 98.6; --fs: 11.9">Memory</span>
+          <img class="tkh-a" style="--x: 633; --y: 48; --w: 23.7; --h: 19.18" src="{{ 'tkh-sp-agent.svg' | asset_url }}" width="24" height="19" alt="" loading="lazy">
+          <span class="tkh-a tkh-sp__tiny tkh-center" style="--x: 605; --y: 74.1; --w: 79.05; --fs: 10.2">Agent</span>
+          <img class="tkh-a" style="--x: 635.05; --y: 119; --w: 21.18; --h: 25.69" src="{{ 'tkh-sp-task.svg' | asset_url }}" width="21" height="26" alt="" loading="lazy">
+          <span class="tkh-a tkh-sp__tiny tkh-center" style="--x: 605.6; --y: 151.35; --w: 79.05; --fs: 10.2">Task</span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Selling-point grid: 1470px of the 1920 design, rows of fixed-ratio cards */
+  .tkh-sp {
+    padding-block: max(48px, 4.6875vw);
+    background: #fff;
+  }
+
+  .tkh-sp__grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.521vw;
+    width: 76.5625%;
+    margin-inline: auto;
+  }
+
+  .tkh-sp__row {
+    display: grid;
+    gap: 0.729vw;
+  }
+
+  .tkh-sp__row--1 {
+    grid-template-columns: 365fr 743fr 336fr;
+  }
+
+  .tkh-sp__row--2 {
+    grid-template-columns: 501fr 468fr 468fr;
+    margin-block-end: 0.729vw;
+  }
+
+  .tkh-sp__row--3 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .tkh-sp__card {
+    overflow: hidden;
+    border: 1px solid #dadad6;
+    border-radius: 10px;
+    background: #111010;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  .tkh-sp__title {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .tkh-sp__semi {
+    font-weight: 600;
+  }
+
+  .tkh-sp__bold {
+    font-weight: 700;
+    line-height: 1.222;
+  }
+
+  .tkh-sp__tight {
+    letter-spacing: -0.03em;
+  }
+
+  .tkh-sp__cover {
+    object-fit: cover;
+  }
+
+  .tkh-sp__gradient-text {
+    background: linear-gradient(to top, #cafc5e, #49bd18);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.05em;
+    transform: translateX(-50%);
+  }
+
+  .tkh-sp__fade-down {
+    background: linear-gradient(rgb(0 0 0 / 0.86), rgb(0 0 0 / 0));
+  }
+
+  .tkh-sp__fade-up {
+    background: linear-gradient(to top, rgb(0 0 0 / 0.86), rgb(190 138 107 / 0));
+  }
+
+  .tkh-sp__fade-right {
+    background: linear-gradient(to right, rgb(0 0 0 / 0.86), rgb(0 0 0 / 0));
+  }
+
+  .tkh-sp__fade-ink {
+    background: linear-gradient(#111010, rgb(0 0 0 / 0));
+  }
+
+  .tkh-sp__ink {
+    background: #111010;
+  }
+
+  .tkh-sp__blur {
+    background: #050708;
+    filter: blur(2px);
+  }
+
+  .tkh-sp__callout {
+    color: #9cf786;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .tkh-sp__vs {
+    color: #000;
+    letter-spacing: -0.03em;
+  }
+
+  .tkh-sp__muted {
+    color: #dadad6;
+    font-weight: 400;
+  }
+
+  .tkh-sp__tiny {
+    font-weight: 500;
+    line-height: 1.333;
+  }
+
+  /* Diagram parts: graphite metal shells with a silver edge, ink screens */
+  .tkh-sp__metal {
+    border: 1.5px solid #dadad6;
+    border-radius: 6.24px;
+    background: linear-gradient(#5c5c58, #5c5c58 23%, #111010);
+  }
+
+  .tkh-sp__metal--stand {
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tkh-sp__metal--foot {
+    border-radius: 2.34px;
+  }
+
+  .tkh-sp__metal--store {
+    border-radius: 6.8px;
+  }
+
+  .tkh-sp__screen {
+    border-radius: 3.12px;
+    background: #111010;
+  }
+
+  .tkh-sp__screen--store {
+    border-radius: 4.25px;
+  }
+
+  .tkh-sp__panel {
+    border: 1.5px solid #dadad6;
+    border-radius: 6.24px;
+    background: #111010;
+    box-shadow: 0 4.68px 12.48px rgb(0 0 0 / 0.4);
+  }
+
+  @media (max-width: 768px) {
+    .tkh-sp__grid {
+      gap: 12px;
+      width: calc(100% - 32px);
+    }
+
+    .tkh-sp__row,
+    .tkh-sp__row--1,
+    .tkh-sp__row--2,
+    .tkh-sp__row--3 {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 0;
+    }
+  }
+{% endstylesheet %}

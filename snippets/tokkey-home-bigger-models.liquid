@@ -1,0 +1,208 @@
+{% doc %}
+  Renders "Run Bigger AI Models Locally on Your Mac" (Figma "4"): a 36GB Mac without Tokkey and a 16GB Mac
+  with Tokkey running the same 35B model, around a price comparison of the two machines. Each of the three
+  panels is a stage (see tokkey-home-styles); they stack below 768px.
+
+  @example
+  {% render 'tokkey-home-bigger-models' %}
+{% enddoc %}
+
+<section class="tkh tkh-bm" aria-labelledby="tkh-bm-title">
+  <div class="tkh-wrap tkh-center">
+    <p class="tkh-eyebrow">Your AI, Anywhere, Anytime.</p>
+    <h2 class="tkh-h2 tkh-bm__title" id="tkh-bm-title">Run Bigger AI Models Locally on Your Mac.</h2>
+    <p class="tkh-lead tkh-bm__lead">
+      Connect Tokkey to your Mac and unlock powerful local AI. Run bigger models, work with documents and write code, with less reliance on paid APIs. Edge-to-Cloud Router brings local and cloud AI together. You’re back in control what to be on cloud.
+    </p>
+  </div>
+
+  <div class="tkh-wrap tkh-bm__panels">
+    {%- comment -%} Without Tokkey {%- endcomment -%}
+    <article class="tkh-bm__panel tkh-bm__panel--without tkh-stage" style="--sw: 551; --sh: 696">
+      <img class="tkh-a tkh-bm__laptop" style="--x: 2; --y: 305; --w: 548; --h: 389" src="{{ 'tkh-bm-without.webp' | asset_url }}" width="1096" height="777" alt="Qwen3 35B running near the memory limit on a 36GB MacBook Pro" loading="lazy">
+      <div class="tkh-a tkh-bm__seam" style="--x: 1; --y: 302; --w: 548; --h: 36"></div>
+      <h3 class="tkh-a tkh-bm__pill" style="--x: 108; --y: 25; --w: 323; --h: 49; --fs: 30">Without Tokkey</h3>
+      <p class="tkh-a tkh-bm__spec" style="--x: 55; --y: 94; --w: 429; --fs: 24">MacBook Pro M4 Max · <b>36GB</b></p>
+      {% render 'tokkey-home-bm-metrics', variant: 'without', memory: '~25GB' %}
+      <p class="tkh-a tkh-bm__status tkh-bm__status--warn" style="--x: 123; --y: 272; --w: 305; --h: 43; --fs: 22"><span aria-hidden="true">⚠</span>&nbsp; Near memory limit</p>
+    </article>
+
+    {%- comment -%} Price comparison between the two Macs {%- endcomment -%}
+    <article class="tkh-bm__panel tkh-bm__panel--price tkh-stage" style="--sw: 358; --sh: 696">
+      <div class="tkh-a tkh-bm__price-inner" style="--x: 6; --y: 6; --w: 346; --h: 684"></div>
+      <h3 class="tkh-a tkh-bm__price-h tkh-center" style="--x: 0; --y: 38; --w: 358; --fs: 24">Latest M4 Mac<br>Price Comparison</h3>
+      <p class="tkh-a tkh-bm__save tkh-center" style="--y: 117; --w: 358; --fs: 30">SAVE</p>
+      <p class="tkh-a tkh-bm__save tkh-bm__save--big tkh-center" style="--y: 158; --w: 358; --fs: 50">≈ $1,600</p>
+      <p class="tkh-a tkh-bm__amount tkh-center" style="--x: 43; --y: 269; --w: 119; --fs: 30">$3,199</p>
+      <p class="tkh-a tkh-bm__amount tkh-center" style="--x: 203; --y: 377; --w: 120; --fs: 30">$1,599</p>
+      <div class="tkh-a tkh-bm__bar" style="--x: 54; --y: 317; --w: 100; --h: 247"></div>
+      <div class="tkh-a tkh-bm__bar tkh-bm__bar--green" style="--x: 214; --y: 421; --w: 100; --h: 143"></div>
+      <div class="tkh-a tkh-bm__base" style="--x: 37; --y: 563; --w: 130; --h: 1"></div>
+      <div class="tkh-a tkh-bm__base" style="--x: 200; --y: 563; --w: 128; --h: 1"></div>
+      <img class="tkh-a tkh-bm__arrow" style="--x: 180.78; --y: 267.08; --w: 94.15; --h: 99.4" src="{{ 'tkh-bm-arrow.webp' | asset_url }}" width="200" height="211" alt="" loading="lazy">
+      <p class="tkh-a tkh-bm__mac tkh-center" style="--x: 37; --y: 576; --w: 134; --fs: 20">36GB Mac</p>
+      <p class="tkh-a tkh-bm__mac tkh-center" style="--x: 196; --y: 576; --w: 134; --fs: 20">16GB Mac</p>
+      <p class="tkh-a tkh-bm__mac-spec tkh-center" style="--x: 37; --y: 609; --w: 134; --fs: 14">14” MacBook Pro<br>M4 Max<br>36GB · 1TB</p>
+      <p class="tkh-a tkh-bm__mac-spec tkh-center" style="--x: 196; --y: 609; --w: 134; --fs: 14">14” MacBook Pro<br>M4<br>16GB · 512GB</p>
+    </article>
+
+    {%- comment -%} With Tokkey {%- endcomment -%}
+    <article class="tkh-bm__panel tkh-bm__panel--with tkh-stage" style="--sw: 551; --sh: 696">
+      <img class="tkh-a tkh-bm__laptop tkh-bm__laptop--with" style="--x: 2; --y: 305; --w: 547; --h: 390" src="{{ 'tkh-bm-with.webp' | asset_url }}" width="1096" height="781" alt="Qwen3 35B running comfortably on a 16GB MacBook Pro with Tokkey" loading="lazy">
+      <div class="tkh-a tkh-bm__seam tkh-bm__seam--with" style="--x: 2; --y: 302; --w: 547; --h: 50"></div>
+      <h3 class="tkh-a tkh-bm__pill tkh-bm__pill--with" style="--x: 114; --y: 25; --w: 324; --h: 49; --fs: 30">With Tokkey</h3>
+      <p class="tkh-a tkh-bm__spec" style="--x: 41; --y: 94; --w: 469; --fs: 24">MacBook Pro M4 · <b>16GB</b> + Tokkey</p>
+      {% render 'tokkey-home-bm-metrics', variant: 'with', memory: '5GB' %}
+      <p class="tkh-a tkh-bm__status tkh-bm__status--ok" style="--x: 120; --y: 272; --w: 313; --h: 43; --fs: 22"><span aria-hidden="true">✓</span>&nbsp; Runs comfortably</p>
+    </article>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Bigger models: header plus three 696px-tall panels (design frame 1920 x 1367) */
+  .tkh-bm {
+    padding-block: max(56px, 8.125vw) max(56px, 8.542vw);
+    background: #000;
+    color: #fff;
+  }
+
+  .tkh-bm__title {
+    margin-block-start: max(12px, 1.302vw);
+  }
+
+  .tkh-bm__lead {
+    margin-block-start: max(16px, 2.5vw);
+    color: #b0b0ac;
+  }
+
+  .tkh-bm__panels {
+    display: grid;
+    grid-template-columns: 551fr 358fr 551fr;
+    gap: 0.521vw;
+    margin-block-start: max(40px, 4.74vw);
+  }
+
+  .tkh-bm__panel {
+    overflow: hidden;
+    border: 1.5px solid #2a3435;
+    border-radius: 24px;
+    background: #101516;
+  }
+
+  .tkh-bm__panel--with {
+    border-color: #235b31;
+    background: #101816;
+  }
+
+  .tkh-bm__panel--price {
+    border: 2px solid #54c66d;
+    border-radius: 36px;
+    background: #07170d;
+  }
+
+  .tkh-bm__laptop {
+    object-fit: cover;
+    border-radius: 23px;
+  }
+
+  .tkh-bm__laptop--with {
+    border-radius: 0 0 23px 23px;
+  }
+
+  /* Blends the top edge of the laptop photo into the panel */
+  .tkh-bm__seam {
+    background: linear-gradient(#101516, rgb(16 21 22 / 0));
+  }
+
+  .tkh-bm__seam--with {
+    background: linear-gradient(#101816, rgb(16 24 22 / 0));
+  }
+
+  .tkh-bm__pill,
+  .tkh-bm__status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .tkh-bm__pill {
+    background: #292d2e;
+    color: #e6e6e6;
+  }
+
+  .tkh-bm__pill--with {
+    background: #f7f9f7;
+    box-shadow: 0 1px 46.3px -12px #70ed79;
+    color: #151715;
+  }
+
+  .tkh-bm__spec {
+    color: #aeb6b9;
+    text-align: center;
+  }
+
+  .tkh-bm__status--warn {
+    border: 1.5px solid #70531a;
+    background: #33270c;
+    color: #ffce50;
+  }
+
+  .tkh-bm__status--ok {
+    border: 1.5px solid #327a3e;
+    background: #10301a;
+    color: #70ed79;
+  }
+
+  .tkh-bm__price-inner {
+    border-radius: 30px;
+    background: #07100b;
+  }
+
+  .tkh-bm__price-h,
+  .tkh-bm__amount,
+  .tkh-bm__mac {
+    font-weight: 700;
+  }
+
+  .tkh-bm__save {
+    color: #6bfa83;
+    font-weight: 700;
+  }
+
+  .tkh-bm__save--big {
+    color: #7dff91;
+  }
+
+  .tkh-bm__bar {
+    border-radius: 12px;
+    background: #aeb6c0;
+  }
+
+  .tkh-bm__bar--green {
+    background: #68e97b;
+  }
+
+  .tkh-bm__base {
+    border-radius: 1px;
+    background: #c8d3cd;
+  }
+
+  .tkh-bm__arrow {
+    transform: rotate(-30.73deg);
+  }
+
+  .tkh-bm__mac-spec {
+    color: #bcc6c0;
+    line-height: 1.43;
+  }
+
+  @media (max-width: 768px) {
+    .tkh-bm__panels {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,164 @@
+{% doc %}
+  Renders "Why You needed Tokkey?" (Figma "8"): three alternating photo-and-copy rows. Rows stack with the
+  photo first below 768px.
+
+  @example
+  {% render 'tokkey-home-why-tokkey' %}
+{% enddoc %}
+
+<section class="tkh tkh-need" aria-labelledby="tkh-need-title">
+  <h2 class="tkh-h2 tkh-center tkh-need__title" id="tkh-need-title">Why You needed <span class="tkh-hl">Tokkey</span>?</h2>
+
+  <div class="tkh-wrap tkh-need__rows">
+    <article class="tkh-need__row">
+      <div class="tkh-need__media"><img class="tkh-need__photo" src="{{ 'tkh-need-local.webp' | asset_url }}" width="1158" height="743" alt="A laptop on a desk running Tokkey, with a Local Processing panel listing your prompts, files and workspace as all on your Mac" loading="lazy"></div>
+      <div class="tkh-need__copy">
+        <h3>Local AI.<br><span class="tkh-hl">Free, Private, Yours</span></h3>
+        <p>With Tokkey, AI stays on your Mac. Without it, your costs and data keep flowing to the cloud—or you pay more for a new computer with more memory.</p>
+      </div>
+    </article>
+
+    <article class="tkh-need__row tkh-need__row--flip">
+      <div class="tkh-need__media"><picture><source media="(max-width: 767px)" srcset="{{ 'tkh-need-privacy-m.webp' | asset_url }}"><img class="tkh-need__photo" src="{{ 'tkh-need-privacy.webp' | asset_url }}" width="1435" height="789" alt="Hands typing on a laptop with Tokkey attached, beside a panel confirming your data stays local" loading="lazy"></picture></div>
+      <div class="tkh-need__copy">
+        <h3>Your Privacy.<br><span class="tkh-hl">In Your Hands.</span></h3>
+        <p>With Tokkey, sensitive work stays on your Mac. AI helps, but your data never leaves your device.</p>
+      </div>
+    </article>
+
+    <article class="tkh-need__row">
+      <div class="tkh-need__media"><picture><source media="(max-width: 767px)" srcset="{{ 'tkh-need-offline-m.webp' | asset_url }}"><img class="tkh-need__photo" src="{{ 'tkh-need-offline.webp' | asset_url }}" width="1339" height="859" alt="A laptop with Tokkey attached, with Codex, Claude Code, Grok and Llama panels each running locally" loading="lazy"></picture></div>
+      <div class="tkh-need__copy">
+        <h3>No Internet.<br><span class="tkh-hl">AI Lives on Your Mac.</span></h3>
+        <p>Take your AI anywhere.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Why Tokkey (design frame 1920 x 2052). Desktop sizes are design px / 1920 in vw so the section scales with the screen */
+  .tkh-need {
+    padding-block: 8.802vw 10vw;
+    background: #000;
+    color: #fff;
+  }
+
+  .tkh-need__title {
+    width: calc(100% - 32px);
+    margin-inline: auto;
+    font-size: 3.021vw;
+  }
+
+  .tkh-need__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 2.292vw;
+    margin-block-start: 7.292vw;
+  }
+
+  /* Each row is 1480 x 461: photo 782 + copy 698 */
+  .tkh-need__row {
+    display: grid;
+    grid-template-columns: 782fr 698fr;
+    aspect-ratio: 1480 / 461;
+    background: #1c1c1c;
+  }
+
+  .tkh-need__row--flip {
+    grid-template-columns: 698fr 782fr;
+  }
+
+  /* The media cell is the grid item, so a <picture> wrapper never affects order or height */
+  .tkh-need__media {
+    position: relative;
+    min-width: 0;
+    overflow: hidden;
+  }
+
+  .tkh-need__row--flip .tkh-need__media {
+    order: 2;
+  }
+
+  .tkh-need__photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tkh-need__copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.344vw;
+    min-width: 0;
+    padding-inline: 3.542vw 1.5vw;
+  }
+
+  .tkh-need__row--flip .tkh-need__copy {
+    padding-inline-start: 3.906vw;
+  }
+
+  .tkh-need__copy h3 {
+    font-size: 2.083vw;
+    font-weight: 600;
+  }
+
+  .tkh-need__copy p {
+    max-width: 27.656vw;
+    font-size: 1.25vw;
+    line-height: 1.583;
+  }
+
+  .tkh-need__row--flip .tkh-need__copy p {
+    max-width: 29.01vw;
+  }
+
+  /* Phones: stack photo over copy with fixed readable sizes */
+  @media (max-width: 768px) {
+    .tkh-need {
+      padding-block: 56px;
+    }
+
+    .tkh-need__title {
+      font-size: 28px;
+    }
+
+    .tkh-need__rows {
+      gap: 16px;
+      margin-block-start: 40px;
+    }
+
+    .tkh-need__row,
+    .tkh-need__row--flip {
+      grid-template-columns: 1fr;
+      aspect-ratio: auto;
+    }
+
+    .tkh-need__row--flip .tkh-need__media {
+      order: 0;
+    }
+
+    .tkh-need__media {
+      aspect-ratio: 16 / 10;
+    }
+
+    .tkh-need__copy,
+    .tkh-need__row--flip .tkh-need__copy {
+      gap: 12px;
+      padding: 24px 20px 28px;
+    }
+
+    .tkh-need__copy h3 {
+      font-size: 24px;
+    }
+
+    .tkh-need__copy p,
+    .tkh-need__row--flip .tkh-need__copy p {
+      max-width: none;
+      font-size: 16px;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,204 @@
+{% doc %}
+  Renders the homepage deposit offer (Figma "2"): the Tokkey render beside the VIP and MSRP
+  price cards and a "Pay $5 Deposit" button linking to the deposit reservation product. Stacks below 768px.
+
+  @example
+  {% render 'tokkey-home-deposit' %}
+{% enddoc %}
+
+<section class="tkh tkh-dep" aria-labelledby="tkh-dep-title">
+  <h2 class="tkh-h2 tkh-center tkh-dep__title" id="tkh-dep-title">
+    Pay <span class="tkh-dep__hl">$5 Deposit</span>, Lock the VIP Exclusive <span class="tkh-dep__hl">$129</span>
+  </h2>
+  <div class="tkh-dep__row">
+    <img
+      class="tkh-dep__device"
+      src="{{ 'tkh-deposit-device.webp' | asset_url }}"
+      width="612"
+      height="535"
+      alt="Tokkey device"
+      loading="lazy"
+    >
+    <div class="tkh-dep__offer">
+      <div class="tkh-dep__plans">
+        <div class="tkh-dep__plan tkh-dep__plan--vip">
+          <p class="tkh-dep__label">VIP ONLY</p>
+          <p class="tkh-dep__price-row">
+            <span class="tkh-dep__price">$129</span>
+            <span class="tkh-dep__save">Save $60</span>
+          </p>
+          <p class="tkh-dep__msrp"><s>MSRP $189</s></p>
+        </div>
+        <div class="tkh-dep__plan tkh-dep__plan--early">
+          <p class="tkh-dep__label">MSRP</p>
+          <p class="tkh-dep__price tkh-dep__price--early">$189</p>
+          <p class="tkh-dep__msrp">Regular retail price</p>
+        </div>
+      </div>
+      <a class="tkh-dep__cta" href="/products/tokkey-deposit-reservation">
+        Pay $5 Deposit
+        <img src="{{ 'tkh-arrow.svg' | asset_url }}" width="30" height="30" alt="" loading="lazy">
+      </a>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  /* Deposit offer: device render, two price cards and the deposit button (design frame 1920 x 762) */
+  .tkh-dep {
+    padding-block: max(56px, 6.771vw) max(56px, 6.927vw);
+    background: #f5f5f5;
+    color: #000;
+  }
+
+  .tkh-dep__title {
+    width: calc(100% - 32px);
+    margin-inline: auto;
+  }
+
+  .tkh-dep__hl {
+    color: #197c3c;
+  }
+
+  .tkh-dep__row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10.96%;
+    width: 69.844%;
+    margin: max(32px, 3.646vw) auto 0;
+  }
+
+  .tkh-dep__device {
+    flex: 0 0 22.82%;
+    min-width: 0;
+    height: auto;
+  }
+
+  .tkh-dep__offer {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: max(16px, 1.5625vw);
+    min-width: 0;
+  }
+
+  .tkh-dep__plans {
+    display: grid;
+    grid-template-columns: 508fr 357fr;
+    gap: max(12px, 1.198vw);
+  }
+
+  .tkh-dep__plan {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: max(6px, 0.521vw);
+    min-height: 12.656vw;
+    padding: max(16px, 1.25vw);
+    border: 1px solid #d9d9d9;
+    border-radius: 20px;
+    background: rgb(255 255 255 / 0.1);
+    color: #818181;
+    text-align: center;
+  }
+
+  .tkh-dep__plan--vip {
+    border-color: #197c3c;
+    color: #000;
+  }
+
+  .tkh-dep__label {
+    font-size: max(16px, 1.5625vw);
+    font-weight: 700;
+  }
+
+  .tkh-dep__price-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: max(10px, 1.302vw);
+  }
+
+  .tkh-dep__price {
+    color: #197c3c;
+    font-size: max(40px, 4.167vw);
+    font-weight: 800;
+    line-height: 1.21;
+  }
+
+  .tkh-dep__price--early {
+    color: #818181;
+    font-size: max(36px, 3.646vw);
+  }
+
+  .tkh-dep__save {
+    padding: max(6px, 0.521vw);
+    border: 1px solid #197c3c;
+    border-radius: 10px;
+    color: #197c3c;
+    font-size: max(18px, 2.083vw);
+    font-weight: 700;
+  }
+
+  .tkh-dep__msrp {
+    color: #949494;
+    font-size: max(14px, 1.5625vw);
+  }
+
+  .tkh-dep__cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: max(12px, 1.5625vw);
+    padding: max(14px, 1.042vw) max(20px, 1.5625vw);
+    border-radius: 20px;
+    background: #197c3c;
+    color: #fff;
+    font-size: max(16px, 1.5625vw);
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+  }
+
+  .tkh-dep__cta img {
+    width: max(18px, 1.5625vw);
+    height: auto;
+  }
+
+  .tkh-dep__cta:hover {
+    background: #16893f;
+  }
+
+  .tkh-dep__cta:focus-visible {
+    outline: 3px solid #197c3c;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 768px) {
+    .tkh-dep__row {
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+      width: calc(100% - 32px);
+    }
+
+    .tkh-dep__device {
+      flex-basis: auto;
+      width: 56%;
+    }
+
+    .tkh-dep__offer {
+      width: 100%;
+    }
+
+    .tkh-dep__plans {
+      grid-template-columns: 1fr;
+    }
+
+    .tkh-dep__plan {
+      min-height: 0;
+    }
+  }
+{% endstylesheet %}

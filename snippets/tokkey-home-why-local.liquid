@@ -1,0 +1,160 @@
+{% doc %}
+  Renders "Why Local AI Model? Stop Renting Intelligence. Own Your Data" (Figma "7"): three benefit cards,
+  each with an icon, copy and a photo that fades in under the text. Cards stack below 768px.
+
+  @example
+  {% render 'tokkey-home-why-local' %}
+{% enddoc %}
+
+<section class="tkh tkh-why" aria-labelledby="tkh-why-title">
+  <div class="tkh-wrap tkh-center">
+    <h2 class="tkh-h2 tkh-why__title" id="tkh-why-title">
+      Why <span class="tkh-why__hl">Local AI Model?</span><br>Stop Renting Intelligence. Own Your Data
+    </h2>
+    <p class="tkh-lead tkh-why__lead">
+      Local AI runs directly on your device instead of sending every prompt, file, and workflow to the cloud. That means more privacy, more control, more predictable cost, and AI that works wherever you do.
+    </p>
+  </div>
+
+  <ul class="tkh-wrap tkh-why__cards">
+    <li class="tkh-why__card">
+      <div class="tkh-why__head">
+        <span class="tkh-why__icon"><img style="--iw: 48" src="{{ 'tkh-why-icon-lock.webp' | asset_url }}" width="96" height="113" alt="" loading="lazy"></span>
+        <h3>Privacy &amp; Data Sovereignty</h3>
+      </div>
+      <p class="tkh-why__text">Your prompts, files, and context stay on your device. No mandatory uploads, no third-party retention, and far less risk of sensitive data exposure.</p>
+      <img class="tkh-why__photo" style="--top: 225" src="{{ 'tkh-why-shield.webp' | asset_url }}" width="950" height="741" alt="" loading="lazy">
+    </li>
+    <li class="tkh-why__card">
+      <div class="tkh-why__head">
+        <span class="tkh-why__icon"><img style="--iw: 49" src="{{ 'tkh-why-icon-db.webp' | asset_url }}" width="98" height="119" alt="" loading="lazy"></span>
+        <h3>No Token Bills</h3>
+      </div>
+      <p class="tkh-why__text">Cloud AI charges can scale with every prompt, workflow, and team member. Local AI gives you predictable usage without recurring token-meter anxiety.</p>
+      <img class="tkh-why__photo" style="--top: 231" src="{{ 'tkh-why-usage.webp' | asset_url }}" width="950" height="728" alt="" loading="lazy">
+    </li>
+    <li class="tkh-why__card">
+      <div class="tkh-why__head">
+        <span class="tkh-why__icon"><img style="--iw: 58" src="{{ 'tkh-why-icon-offline.webp' | asset_url }}" width="116" height="99" alt="" loading="lazy"></span>
+        <h3>Always Available</h3>
+      </div>
+      <p class="tkh-why__text">Your prompts, files, and context stay on your device. No mandatory uploads, no third-party retention, and far less risk of sensitive data exposure.</p>
+      <img class="tkh-why__photo" style="--top: 212" src="{{ 'tkh-why-offline.webp' | asset_url }}" width="950" height="766" alt="" loading="lazy">
+    </li>
+  </ul>
+</section>
+
+{% stylesheet %}
+  /* Why local AI (design frame 1920 x 1278); cards are 477 x 596 */
+  .tkh-why {
+    padding-block: max(56px, 7.135vw) max(56px, 9.74vw);
+    background: #fff;
+    color: #000;
+  }
+
+  .tkh-why__title {
+    line-height: 1.21;
+  }
+
+  .tkh-why__hl {
+    color: #20b038;
+  }
+
+  .tkh-why__lead {
+    margin-block-start: max(16px, 2.604vw);
+    color: #707070;
+  }
+
+  .tkh-why__cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.302vw;
+    margin-block: max(32px, 4.74vw) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .tkh-why__card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 477 / 596;
+    overflow: hidden;
+    padding: 1.302vw 1.354vw 0;
+    border: 1px solid #ccd9cf;
+    border-radius: 10px;
+    background: #fff;
+  }
+
+  .tkh-why__head {
+    display: flex;
+    align-items: center;
+    gap: 1.5625vw;
+  }
+
+  .tkh-why__icon {
+    display: grid;
+    flex: 0 0 auto;
+    place-items: center;
+    width: max(56px, 4.531vw);
+    aspect-ratio: 1;
+    border-radius: 15px;
+    background: #e4fbe9;
+  }
+
+  .tkh-why__icon img {
+    width: calc(var(--iw) / 87 * 100%);
+    height: auto;
+  }
+
+  .tkh-why__head h3 {
+    font-size: max(20px, 1.667vw);
+    font-weight: 600;
+  }
+
+  .tkh-why__text {
+    position: relative;
+    z-index: 1;
+    margin-block-start: max(12px, 0.938vw);
+    font-size: max(15px, 1.042vw);
+    font-weight: 300;
+    line-height: 1.5;
+  }
+
+  /* Photo anchored to the card bottom, starting at its design offset, faded in from white */
+  .tkh-why__photo {
+    position: absolute;
+    inset-block: calc(var(--top) / 596 * 100%) 0;
+    inset-inline: 0;
+    width: 100%;
+    height: calc((596 - var(--top)) / 596 * 100%);
+    object-fit: cover;
+    object-position: top;
+    -webkit-mask-image: linear-gradient(transparent, #000 27%);
+    mask-image: linear-gradient(transparent, #000 27%);
+  }
+
+  @media (max-width: 768px) {
+    .tkh-why__cards {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .tkh-why__card {
+      aspect-ratio: auto;
+      padding: 16px 16px 0;
+    }
+
+    .tkh-why__head {
+      gap: 16px;
+    }
+
+    .tkh-why__photo {
+      position: static;
+      height: auto;
+      margin: 8px -16px 0;
+      width: calc(100% + 32px);
+      max-width: none;
+    }
+  }
+{% endstylesheet %}

@@ -1,0 +1,129 @@
+{% doc %}
+  Style owner for the homepage blocks (snippets/tokkey-home-*.liquid). Renders no markup; it carries the
+  shared type scale and the "stage" layout the illustrated compositions use.
+
+  A stage (.tkh-stage) is a container sized from its design frame (--sw x --sh, in Figma px). Children with
+  .tkh-a are placed with inline design coordinates (--x, --y, --w, --h, --fs) and scale with the stage's
+  width, so a composition matches the 1920px design at any size. --u is one design px inside a stage.
+  --fsm sets an optional minimum font size for labels that must stay legible on phones.
+
+  @example
+  {% render 'tokkey-home-styles' %}
+  <div class="tkh-stage" style="--sw: 365; --sh: 418">
+    <h3 class="tkh-a" style="--x: 36; --y: 37; --w: 269; --fs: 36">No New Mac Needed</h3>
+  </div>
+{% enddoc %}
+
+{% stylesheet %}
+  /* Placement props must not inherit, or nested .tkh-a elements would reuse their parent's coordinates */
+  @property --x { syntax: '*'; inherits: false; }
+  @property --y { syntax: '*'; inherits: false; }
+  @property --w { syntax: '*'; inherits: false; }
+  @property --h { syntax: '*'; inherits: false; }
+  @property --fs { syntax: '*'; inherits: false; }
+  @property --fsm { syntax: '*'; inherits: false; }
+
+  .tkh {
+    font-family: Inter, -apple-system, BlinkMacSystemFont, Helvetica Neue, Arial, sans-serif;
+    line-height: normal;
+  }
+
+  /* Resets sit in :where() so any component class can override them */
+  :where(.tkh) * {
+    box-sizing: border-box;
+  }
+
+  :where(.tkh) :is(p, h2, h3) {
+    margin: 0;
+  }
+
+  :where(.tkh) img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* <picture> only swaps in the -m.webp mobile source; it stays out of layout so img rules (grid, .tkh-a) still apply */
+  :where(.tkh) picture {
+    display: contents;
+  }
+
+  /* Content column: 1480 of the 1920 design width */
+  .tkh-wrap {
+    width: 77.083%;
+    margin-inline: auto;
+  }
+
+  .tkh-eyebrow {
+    margin: 0;
+    color: #4abe18;
+    font: 700 max(13px, 1.354vw)/1.2 'Abhaya Libre', Georgia, serif;
+    letter-spacing: 3px;
+  }
+
+  .tkh-eyebrow--sm {
+    font-size: max(12px, 0.9375vw);
+  }
+
+  .tkh-h2 {
+    font-size: max(28px, 3.021vw);
+    font-weight: 700;
+    line-height: 1.38;
+    text-wrap: balance;
+  }
+
+  .tkh-lead {
+    font-size: max(15px, 1.146vw);
+    line-height: 1.727;
+  }
+
+  /* Green highlight used inside dark-section headlines */
+  .tkh-hl {
+    color: #bcfb94;
+  }
+
+  .tkh-center {
+    text-align: center;
+  }
+
+  /* ---- Stage: a scaled design frame. Zero specificity so component classes can override it ---- */
+  :where(.tkh-stage) {
+    --u: calc(100cqw / var(--sw));
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: var(--sw) / var(--sh);
+  }
+
+  :where(.tkh-a) {
+    position: absolute;
+    inset-inline-start: calc(var(--x, 0) * var(--u));
+    inset-block-start: calc(var(--y, 0) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: calc(var(--h) * var(--u));
+    margin: 0;
+    font-size: max(calc(var(--fs) * var(--u)), var(--fsm, 0px));
+  }
+
+  /* Fills its stage, e.g. a card photo */
+  :where(.tkh-fill) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .tkh-nowrap {
+    white-space: nowrap;
+  }
+
+  /* Desktop-only line break that keeps the design's two-line headlines */
+  @media (max-width: 768px) {
+    .tkh-wrap {
+      width: calc(100% - 32px);
+    }
+
+    .tkh-br-d {
+      display: none;
+    }
+  }
+{% endstylesheet %}
