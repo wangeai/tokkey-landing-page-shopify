@@ -87,7 +87,7 @@
                 <text x="214" y="51" fill="#8c8c96" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Host Mac · TokenFlow Runtime</text>
 
                 <!-- MODULE 1: TOKEN ROUTER -->
-                <g class="bp-node" data-bp="prefetch" role="button" tabindex="0" aria-label="Inspect lookahead prefetch">
+                <g class="bp-node" data-bp="prefetch">
                   <rect class="bp-shell" x="214" y="66" width="212" height="98" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
                   <text x="234" y="106" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Token Router</text>
                   <text x="234" y="130" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Predicts Layer N+1 experts</text>
@@ -100,7 +100,7 @@
                 </g>
 
                 <!-- MODULE 2: PREFETCH ENGINE -->
-                <g class="bp-node" data-bp="prefetch" role="button" tabindex="0" aria-label="Inspect lookahead prefetch">
+                <g class="bp-node" data-bp="prefetch">
                   <rect class="bp-shell" x="454" y="66" width="230" height="98" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
                   <text x="474" y="106" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Prefetch Engine</text>
                   <text x="474" y="130" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Streams async from SSD</text>
@@ -113,7 +113,7 @@
                 </g>
 
                 <!-- MODULE 3: MEMORY SCHEDULER -->
-                <g class="bp-node" data-bp="reside" role="button" tabindex="0" aria-label="Inspect budgeted residency">
+                <g class="bp-node" data-bp="reside">
                   <rect class="bp-shell" x="214" y="186" width="318" height="136" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
                   <text x="234" y="216" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Memory Scheduler</text>
                   <text x="234" y="237" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Pins hot experts in RAM</text>
@@ -140,7 +140,7 @@
                 </g>
 
                 <!-- MODULE 4: METAL OPERATORS -->
-                <g class="bp-node" data-bp="dispatch" role="button" tabindex="0" aria-label="Inspect phase-aware kernels">
+                <g class="bp-node" data-bp="dispatch">
                   <rect class="bp-shell" x="554" y="186" width="130" height="136" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
                   <text x="570" y="216" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.01em">Metal Ops</text>
                   <text x="570" y="236" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12">Phase-aware</text>
@@ -184,7 +184,7 @@
 
           <!-- RIGHT RAIL: 3 AIRY, LOW-DENSITY CARDS -->
           <div class="bp-rail">
-            <div class="bp-card" data-bp-card="reside" data-jump-tab="residency" tabindex="0" role="button" aria-label="Highlight Memory Scheduler, click to jump to Budgeted Residency demo">
+            <div class="bp-card" data-bp-card="reside">
               <div>
                 <div class="bp-card__head">
                   <h3>Reside</h3>
@@ -192,10 +192,9 @@
                 </div>
                 <p>Hot experts stay pinned in unified memory while cold ones evict first—degrading gracefully under tighter RAM instead of stalling on swap.</p>
               </div>
-              <span class="bp-card__jump" aria-hidden="true">Inspect memory matrix ↓</span>
             </div>
 
-            <div class="bp-card" data-bp-card="prefetch" data-jump-tab="prefetch" tabindex="0" role="button" aria-label="Highlight Token Router and Prefetch Engine, click to jump to Lookahead Prefetch demo">
+            <div class="bp-card" data-bp-card="prefetch">
               <div>
                 <div class="bp-card__head">
                   <h3>Prefetch</h3>
@@ -203,10 +202,9 @@
                 </div>
                 <p>The router predicts Layer N+1’s experts early so they stream asynchronously from SSD while Apple GPU computes Layer N.</p>
               </div>
-              <span class="bp-card__jump" aria-hidden="true">Inspect prefetch pipeline ↓</span>
             </div>
 
-            <div class="bp-card" data-bp-card="dispatch" data-jump-tab="kernels" tabindex="0" role="button" aria-label="Highlight Metal Operators, click to jump to Phase-Aware Kernels demo">
+            <div class="bp-card" data-bp-card="dispatch">
               <div>
                 <div class="bp-card__head">
                   <h3>Dispatch</h3>
@@ -214,7 +212,6 @@
                 </div>
                 <p>Selects dedicated Apple Silicon Metal kernels per phase—high-throughput GEMM for prompt prefill and vectorized GEMV for decode.</p>
               </div>
-              <span class="bp-card__jump" aria-hidden="true">Inspect Metal kernels ↓</span>
             </div>
           </div>
         </div>
@@ -755,7 +752,7 @@ padding: 16px 26px;
 }
 
 .tokkey-technical .bp-node {
-transition: opacity 0.32s ease; cursor: pointer;
+transition: opacity 0.32s ease;
 }
 
 .tokkey-technical .bp-node .bp-shell {
@@ -813,7 +810,6 @@ position: relative;
       background: linear-gradient(180deg, #131519 0%, #0b0c0f 100%);
       box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
       transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-      cursor: pointer;
 }
 
 .tokkey-technical .bp-card:hover, .tokkey-technical .bp-card.is-lit {
@@ -823,10 +819,6 @@ transform: translateY(-2px);
         radial-gradient(95% 85% at 100% 0%, rgba(74, 190, 24, 0.12) 0%, rgba(74, 190, 24, 0.02) 55%, rgba(255, 255, 255, 0.015) 100%),
         #090b09;
       box-shadow: inset 0 1px 0 rgba(156, 242, 122, 0.16), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
-}
-
-.tokkey-technical .bp-card:focus-visible {
-outline: 2px solid var(--tf-green); outline-offset: 2px;
 }
 
 .tokkey-technical .bp-card__head {
@@ -865,20 +857,6 @@ margin: 0;
       line-height: 1.62;
       letter-spacing: -0.008em;
       color: #9e9ea7;
-}
-
-.tokkey-technical .bp-card__jump {
-display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #82828c;
-      font: 500 13px/1 var(--tf-sans);
-      transition: color 0.2s ease, transform 0.2s ease;
-      align-self: flex-start;
-}
-
-.tokkey-technical .bp-card:hover .bp-card__jump, .tokkey-technical .bp-card.is-lit .bp-card__jump {
-color: var(--tf-green-2);
 }
 
 .tokkey-technical .tf-sec {
@@ -1614,7 +1592,6 @@ animation-duration: 0.01ms !important;
 }
 
 .tokkey-technical .tf-panel[hidden] { display: none; }
-.tokkey-technical .bp-node:focus-visible .bp-shell { stroke: var(--tf-green-2); stroke-width: 2; }
 .tokkey-technical .tf-panel:focus-visible, .tokkey-technical .tf-toggle__btn:focus-visible, .tokkey-technical .tf-deepdive:focus-visible { outline: 2px solid var(--tf-green); outline-offset: 3px; }
 .tokkey-technical .bp-grid > *, .tokkey-technical .tf-panel > *, .tokkey-technical .tf-raw__body > * { min-width: 0; }
 .tokkey-technical .tf-raw__table { table-layout: fixed; }

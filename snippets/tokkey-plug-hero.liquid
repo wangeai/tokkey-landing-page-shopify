@@ -46,16 +46,6 @@
             </picture>
           </div>
           <div class="x-ly" data-z="-880" data-k="dots"><canvas class="x-dots" width="2112" height="1188"></canvas></div>
-          {% render 'tokkey-plug-hero-device',
-            blank_src: blank_src,
-            key: 'far',
-            z: -520,
-            matrix: '0.866025,-0.500000,0.500000,0.866025,-8.804688,-74.741455',
-            copies: '30.0000:436.16:341.97|15.0000:401.43:346.06|0.0000:0.00:0.00',
-            width: 763.0,
-            height: 763.0,
-            key_rect: '425.0,325.0,136.0,171.0'
-          %}
           <div class="x-ly" data-z="0" data-k="shade"><div class="x-shade x-sh-top"></div></div>
           <h2 class="x-hl" aria-label="Plug in. Run bigger AI.">
             <span class="x-l1"><span class="x-w" style="--i:0">Plug</span> <span class="x-w" style="--i:1">in.</span></span><br class="x-mb">
@@ -220,16 +210,7 @@
     top: 0;
   }
 
-  .x-ly[data-k="far"] .x-rd {
-    filter: brightness(.5) contrast(.9);
-  }
-
-  /* Key lights: dim face underneath, glow on top; scroll cross-fades them */
-  .x-kd {
-    opacity: 1;
-    will-change: opacity;
-  }
-
+  /* Key lights: glow face over the render; the script fades it in */
   .x-kg {
     opacity: 0;
     mix-blend-mode: screen;

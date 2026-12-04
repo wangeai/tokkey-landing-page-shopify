@@ -61,11 +61,10 @@ class TokkeyPlugHero extends HTMLElement {
       ml: el.parentElement.dataset.ml,
       dy: +(el.parentElement.dataset.dy || 0),
     }));
-    this.keys = ['far', 'laptop', 'front'].map((k) => ({
+    this.keys = ['laptop', 'front'].map((k) => ({
       k,
       level: 0,
       glow: [...this.querySelectorAll(`.x-kg[data-key="${k}"]`)],
-      dim: [...this.querySelectorAll(`.x-kd[data-key="${k}"]`)],
     }));
 
     this.scale = 1;
@@ -302,7 +301,6 @@ class TokkeyPlugHero extends HTMLElement {
         let x = 0;
         let y = 0;
         let opacity = 1;
-        let blur = 0;
         if (k === 'front') {
           x = -(1 - introEased) * 180;
           y = (1 - introEased) * 120;
@@ -311,29 +309,22 @@ class TokkeyPlugHero extends HTMLElement {
           x = (1 - introEased) * 220;
           y = -(1 - introEased) * 60;
         }
-        if (k === 'far') {
-          opacity = clamp(intro * 1.6, 0, 1);
-          blur = 4;
-        }
         if (k === 'bg' || k === 'dots') opacity = lerp(0.4, 1, introEased);
         el.style.transform = `translate3d(${x}px, ${y}px, ${zi}px) scale(${comp})`;
         el.style.opacity = opacity;
-        el.style.filter = blur ? `blur(${blur}px)` : 'none';
       }
     }
     if (intro >= 1) this.sceneSettled = true;
 
-    // Key lights: the three Tokkeys power on one after another once the intro lands, smoothed over time
+    // Key lights: the two Tokkeys power on one after another once the intro lands, smoothed over time
     const dt = this.lastT ? Math.min(0.1, (now - this.lastT) / 1000) : 0.016;
     this.lastT = now;
     this.keys.forEach((key, i) => {
       const on = this.reducedMotion || elapsed >= TokkeyPlugHero.KEYS_ON + i * TokkeyPlugHero.KEYS_STAGGER;
       const target = on ? 1 : 0;
       key.level += (target - key.level) * (1 - Math.exp(-dt * 5));
-      const glow = (key.level * (key.k === 'far' ? 0.6 : 1)).toFixed(3);
-      const dim = (1 - key.level).toFixed(3);
+      const glow = key.level.toFixed(3);
       for (const e of key.glow) e.style.opacity = glow;
-      for (const e of key.dim) e.style.opacity = dim;
     });
     this.drawDots(now / 1000, Math.max(...this.keys.map((key) => key.level)));
   }

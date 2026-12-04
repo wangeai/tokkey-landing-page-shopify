@@ -1,9 +1,9 @@
 {% doc %}
   Renders one device layer of the plug hero: the device render fanned into several copies, each with
-  a dim key face and a glow key face that the script cross-fades on scroll. Copies start stacked on
+  a glow key face that the script fades in. Copies start stacked on
   the first pose and the script rotates each one about its own pivot (cx, cy) by phi degrees.
 
-  @param {string} key - Layer name read by the script: 'far', 'laptop' or 'front'
+  @param {string} key - Layer name read by the script: 'laptop' or 'front'
   @param {number} z - Depth in px on the 1920×1080 stage (negative = further away)
   @param {string} matrix - CSS matrix() arguments that place the render in the layer
   @param {number} [dy] - Extra vertical offset in px applied before the fan rotation
@@ -20,7 +20,6 @@
 
 {%- liquid
   assign rd_url = 'tk-x10-' | append: key | append: '.webp' | asset_url
-  assign dim_url = 'tk-x10-' | append: key | append: '-dim.webp' | asset_url
   assign glow_url = 'tk-x10-' | append: key | append: '-glow.webp' | asset_url
   assign kr = key_rect | split: ','
   assign key_style = 'left:' | append: kr[0] | append: 'px;top:' | append: kr[1] | append: 'px;width:' | append: kr[2] | append: 'px;height:' | append: kr[3] | append: 'px'
@@ -41,7 +40,6 @@
         <source media="(max-width: 767px)" srcset="{{ blank_src }}">
         <img class="x-rd" src="{{ rd_url }}" width="{{ rd_w }}" height="{{ rd_h }}" alt="{% if described %}{{ alt | escape }}{% endif %}" style="width:{{ width }}px;height:{{ height }}px">
       </picture>
-      <img class="x-kd" data-key="{{ key }}" src="{{ dim_url }}" width="{{ key_w }}" height="{{ key_h }}" alt="" style="{{ key_style }}">
       <img class="x-kg" data-key="{{ key }}" src="{{ glow_url }}" width="{{ key_w }}" height="{{ key_h }}" alt="" style="{{ key_style }}">
     </div>
   {%- endfor -%}

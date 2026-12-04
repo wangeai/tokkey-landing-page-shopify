@@ -8,10 +8,8 @@ class TokkeyTechnical extends HTMLElement {
     this.abort = new AbortController();
     const root = this;
     const listen = (element, event, handler) => element.addEventListener(event, handler, { signal: this.abort.signal });
-    this.motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
     const tabs = [...root.querySelectorAll('.tf-tab')];
     const panels = Object.fromEntries(tabs.map(tab => [tab.dataset.tab, root.querySelector(`#${tab.getAttribute('aria-controls')}`)]));
-    const engine = root.querySelector('#tokenflow-engine');
 
     const activateTab = key => {
       if (!panels[key]) return;
@@ -42,36 +40,18 @@ class TokkeyTechnical extends HTMLElement {
     const nodes = [...root.querySelectorAll('.bp-node')];
     const traces = [...root.querySelectorAll('.bp-trace')];
     const cards = [...root.querySelectorAll('.bp-card')];
-    const map = { reside: 'residency', prefetch: 'prefetch', dispatch: 'kernels' };
     const setBlueprintFocus = key => {
       svg.classList.toggle('has-focus', Boolean(key));
       for (const node of nodes) node.classList.toggle('is-lit', node.dataset.bp === key);
       for (const trace of traces) trace.classList.toggle('is-lit', trace.dataset.bpTrace === key);
       for (const card of cards) card.classList.toggle('is-lit', card.dataset.bpCard === key);
     };
-    const focusedKey = () => {
-      const active = document.activeElement;
-      if (!root.contains(active)) return null;
-      return active.closest('.bp-node, .bp-card')?.dataset.bp || active.closest('.bp-card')?.dataset.bpCard || null;
-    };
+    // Hover highlights a mechanism; a click or tap does the same so touch screens get it too, without scrolling away
     for (const element of [...nodes, ...cards]) {
       const key = element.dataset.bp || element.dataset.bpCard;
-      const jump = () => {
-        const target = map[key];
-        activateTab(target);
-        tabs.find(tab => tab.dataset.tab === target)?.focus({ preventScroll: true });
-        engine.scrollIntoView({ behavior: this.motionQuery.matches ? 'instant' : 'smooth', block: 'start' });
-      };
       listen(element, 'pointerenter', event => { if (event.pointerType !== 'touch') setBlueprintFocus(key); });
-      listen(element, 'pointerleave', () => setBlueprintFocus(focusedKey()));
-      listen(element, 'focus', () => setBlueprintFocus(key));
-      listen(element, 'blur', () => setBlueprintFocus(null));
-      listen(element, 'click', jump);
-      listen(element, 'keydown', event => {
-        if (event.key !== 'Enter' && event.key !== ' ') return;
-        event.preventDefault();
-        jump();
-      });
+      listen(element, 'pointerleave', () => setBlueprintFocus(null));
+      listen(element, 'click', () => setBlueprintFocus(key));
     }
 
     // Imported state updates below retain the reference's exact measured values.
