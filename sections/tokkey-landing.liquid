@@ -1,8 +1,9 @@
 {% comment %}
   Section contract.
-  Tokkey homepage landing page. Each `.sec` is a full-width design image; `.tx` holds
-  transparent text laid over the image (for selection and SEO); `.hot` is a clickable
-  hotspot over a button drawn in the image.
+  Tokkey homepage landing page, ordered as the Personal Agent Key story: own (works on first use),
+  delegate (tasks, then bigger models), stay in charge (privacy, approvals, remote, cost), yours
+  (memory), why a key, film, deposit, and specs. The agent blocks share assets/tokkey-agent.css and
+  assets/tokkey-agent.js, loaded once here.
   Images live in Shopify Admin > Files and are referenced with `file_url`.
   Styles come from `assets/tokkey.css`, loaded by `layout/tokkey.liquid`.
   @example
@@ -10,28 +11,11 @@
 {% endcomment %}
 
 <div class="tokkey-landing">
-  {{ 'tokkey-hardware.css' | asset_url | stylesheet_tag }}
+  {{ 'tokkey-agent.css' | asset_url | stylesheet_tag }}
   {%- comment -%} Fixed nav overlaid on the hero; it carries the Tokkey wordmark, so the hero images omit it. Kept outside .sec, whose container-type would trap the fixed positioning {%- endcomment -%}
   {% render 'tokkey-topnav' %}
   <main class="lp">
-    <section class="sec" id="hero">
-      <picture>
-        <source media="(max-width: 768px)" srcset="{{ 'tk-hero-m-01.webp' | asset_url }}" width="1080" height="1269">
-        <img src="{{ 'tk-hero-pc-01.jpg' | asset_url }}" width="1920" height="1166" alt="Turn Your PC into AI PC. This Time, Own Your Intelligence">
-      </picture>
-      <div class="tx tx-pc">
-        <span style="left:68.490%;top:57.376%;width:7.917%;font-size:1.6729cqw;line-height:1.210;text-align:center">Local AI</span>
-        <span style="left:0.938%;top:14.923%;width:98.125%;font-size:4.1667cqw;line-height:1.200;text-align:center">Turn Your PC into AI PC.<br>This Time, Own Your Intelligence</span>
-        <span style="left:43.646%;top:37.907%;width:9.635%;font-size:1.5625cqw;line-height:1.210;text-align:left">Deposit Now</span>
-      </div>
-      <div class="tx tx-m">
-        <span style="left:69.537%;top:47.518%;width:14.074%;font-size:2.9741cqw;line-height:1.210;text-align:center">Local AI</span>
-        <span style="left:10.185%;top:14.342%;width:79.630%;font-size:6.4815cqw;line-height:1.200;text-align:center">Turn Your PC into AI PC.<br>This Time, <br>Own Your Intelligence</span>
-      </div>
-      <a class="hot hot-hero" href="/products/tokkey-deposit-reservation" aria-label="Deposit Now"></a>
-      {%- comment -%} The mobile hero image has no button drawn in, so mobile gets a real one {%- endcomment -%}
-      <a class="tk-hero-cta" href="/products/tokkey-deposit-reservation">Deposit Now <span aria-hidden="true">→</span></a>
-    </section>
+    {% render 'tokkey-agent-hero' %}
     {% comment %} <section class="sec" id="deposit">
       <picture>
         <source media="(max-width: 768px)" srcset="{{ 'tk17-m-02.jpg' | file_url }}" width="1080" height="1315">
@@ -62,62 +46,33 @@
       <a class="hot hot-pay" href="/products/tokkey-deposit-reservation" aria-label="Pay $5 Deposit"></a>
     </section> {% endcomment %}
     {% render 'tokkey-plug-hero' %}
-    {% render 'tokkey-bigger-models' %}
-    {% render 'tokkey-local-build' %}
-    {% render 'tokkey-features' %}
-    {% render 'tokkey-film' %}
-    {% render 'tokkey-hw-footage' %}
-    {% render 'tokkey-coordinated-ai' %}
-    {% render 'tokkey-hw-inside' %}
+    {% render 'tokkey-agent-own' %}
     {% render 'tokkey-plug-in' %}
-    {% render 'tokkey-hw-why' %}
+    {% render 'tokkey-everyday-tasks' %}
+    {% render 'tokkey-bigger-models' %}
+    {% render 'tokkey-coordinated-ai' %}
+    {% render 'tokkey-local-build' %}
+    {% render 'tokkey-agent-trust' %}
     {% render 'tokkey-cost-compare' %}
-    
+    {% render 'tokkey-agent-memory' %}
+    {% render 'tokkey-agent-why-key' %}
+    {% render 'tokkey-film' %}
+    {% render 'tokkey-agent-footage' %}
+    {% comment %} {% render 'tokkey-features' %} {% endcomment %}
     {% comment %} {% render 'tokkey-router-compare' %} {% endcomment %}
     {% comment %} {% render 'tokkey-early-access' %} {% endcomment %}
     {% render 'tokkey-deposit' %}
-    {% render 'tokkey-everyday-tasks' %}
-    {% render 'tokkey-hw-specs' %}
+    {% render 'tokkey-agent-specs' %}
   </main>
   {% render 'tokkey-footer' %}
   {% render 'tokkey-motion' %}
-  <script src="{{ 'tokkey-hardware.js' | asset_url }}" defer></script>
+  <script src="{{ 'tokkey-agent.js' | asset_url }}" defer></script>
 </div>
 
 {% stylesheet %}
   /* The homepage spans the full viewport; lift the 1920px cap tokkey.css sets for other pages */
   .tokkey-landing .lp {
     max-width: none;
-  }
-
-  /* Mobile "Deposit Now" pill under the hero title; same green as the button drawn in the desktop image */
-  .tk-hero-cta {
-    display: none;
-  }
-
-  @media (max-width: 768px) {
-    .tk-hero-cta {
-      position: absolute;
-      z-index: 2;
-      inset-block-start: 35.5%;
-      inset-inline-start: 50%;
-      display: flex;
-      align-items: center;
-      gap: 2cqw;
-      padding: 0 4.8cqw;
-      border-radius: 999px;
-      background: linear-gradient(180deg, #82ea57, #49bd18);
-      color: #fff;
-      font: 600 3.4cqw/8.8cqw Inter, -apple-system, Helvetica Neue, Arial, sans-serif;
-      text-decoration: none;
-      white-space: nowrap;
-      transform: translateX(-50%);
-    }
-
-    .tk-hero-cta:focus-visible {
-      outline: 2px solid #fff;
-      outline-offset: 3px;
-    }
   }
 {% endstylesheet %}
 

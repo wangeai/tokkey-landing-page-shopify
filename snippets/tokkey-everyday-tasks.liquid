@@ -1,7 +1,8 @@
 {% doc %}
-  Renders the "Everyday AI tasks. Done on your Mac." gallery from Figma
+  Renders the "Hand it the work. Get your time back." gallery from Figma
   (Homepage 06 · Do more. Keep it yours. / V2 Graphite, node 1607:6942): a title, two independent
   masonry columns of eight task cards (the first plays the case_game.mp4 demo video), and a closing line.
+  Each caption carries a capability badge (built-in model or bigger local model).
   Card order and columns follow the prototype homepage (.ev-grid). Each card is a caption plus a 788px-wide
   scene drawn at design size; assets/tokkey-everyday-tasks.js zooms the scenes to the card width.
   Below 768px the cards stack in their numbered order.
@@ -10,40 +11,31 @@
   {% render 'tokkey-everyday-tasks' %}
 {% enddoc %}
 
-{%- liquid
-  # Meeting waveform bar heights (Figma "Audio waveform 0–71"); the first 48 bars are played
-  assign wave_heights = '20,31,30,20,16,25,34,31,18,10,15,24,23,11,4,11,24,27,19,12,19,32,35,26,16,18,27,30,19,7,8,18,24,17,8,10,23,32,28,18,17,28,35,29,15,10,18,25,21,9,4,14,25,25,16,12,22,34,34,23,15,20,29,28,16,6,10,21,23,15,7,12' | split: ','
--%}
-
 <tokkey-everyday-tasks>
   <section class="gl-sec" id="glsec" aria-labelledby="gl-title">
     <div class="gl-wrap">
-      <h2 class="gl-title" id="gl-title"><b>Everyday AI tasks<i>.</i></b> <span>Done on your Mac.</span></h2>
+      <h2 class="gl-title" id="gl-title"><b>Hand it the work<i>.</i></b> <span>Get your time back.</span></h2>
 
       <div class="gl-cols">
         {%- comment -%} Left column: router, remember, meetings, background tasks {%- endcomment -%}
         <div class="gl-col">
           <article class="gl-card" style="--gl-order: 2">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'ROUTER', detail: 'Local power.', rest: 'Cloud by choice.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'ROUTER', detail: 'Local power.', rest: 'Cloud by choice.', badge: 'built' %}
             <img class="gl-photo-fill" src="{{ 'tk-gl-router.webp' | asset_url }}" width="1572" height="528" alt="A task goes through the router to local AI by default; cloud AI only with your permission." loading="lazy" decoding="async">
           </article>
 
           <article class="gl-card" style="--gl-order: 4">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'PERSONAL MEMORY', detail: 'It remembers your projects.', rest: 'Privately.', highlight_rest: true %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'PERSONAL MEMORY', detail: 'It remembers your projects.', rest: 'Privately.', highlight_rest: true, badge: 'built' %}
             <video class="gl-video" src="{{ 'case_privatefiles.mp4' | file_url }}" controls muted loop playsinline preload="metadata" aria-label="Tokkey remembering your projects privately on your Mac"></video>
           </article>
 
           <article class="gl-card" style="--gl-order: 5">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'MEETINGS & NOTES', detail: 'Record a meeting.', rest: 'Get the notes.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'MEETINGS & NOTES', detail: 'Drop in the transcript.', rest: 'Get the notes.', badge: 'built' %}
             <div class="gl-scene">
-              <div class="gl-stage" style="height: 428px">
+              <div class="gl-stage" style="height: 400px">
                 <img class="gl-light" src="{{ 'tk-gl-lavender-audio-light.svg' | asset_url }}" width="630" height="370" alt="" loading="lazy" style="left:70px;top:-18px">
-                {%- for h in wave_heights -%}
-                  {%- assign bar_h = h | plus: 0 -%}
-                  <i class="gl-bar{% if forloop.index0 >= 48 %} gl-bar-rest{% endif %}" style="left:{{ forloop.index0 | times: 7.5 | plus: 44 }}px;top:{{ bar_h | divided_by: 2.0 | minus: 51 | times: -1 }}px;height:{{ bar_h }}px"></i>
-                {%- endfor -%}
-                <p class="gl-x gl-m" style="left:635px;top:42px;font-size:11px;color:#8b8b98">32:16</p>
-                <div class="gl-window" style="left:54px;top:95px;width:680px;height:298px">
+                
+                <div class="gl-window" style="left:54px;top:66px;width:680px;height:298px">
                   {% render 'tokkey-gallery-part', part: 'chrome' %}
                   <div class="gl-content">
                     <p class="gl-x" style="left:28px;top:21px;font-size:23px;font-weight:500;letter-spacing:-0.6px;color:#e8e8ed">Weekly sync</p>
@@ -58,19 +50,20 @@
                     <p class="gl-x" style="left:377px;top:218px;font-size:14px;color:#babac5">Share the revised brief</p>
                   </div>
                 </div>
-                {% render 'tokkey-gallery-part', part: 'status', label: 'Summarized on your Mac', style: 'left:79px;top:366px' %}
-                <i class="gl-fade" style="top:393px;height:35px"></i>
+                {% render 'tokkey-gallery-part', part: 'file', label: 'weekly-sync.txt', detail: 'Transcript', style: 'left:574px;top:30px;transform:rotate(4deg)' %}
+                {% render 'tokkey-gallery-part', part: 'status', label: 'Summarized on your Mac', style: 'left:79px;top:337px' %}
+                <i class="gl-fade" style="top:365px;height:35px"></i>
               </div>
             </div>
           </article>
 
           <article class="gl-card" style="--gl-order: 8">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'BACKGROUND TASKS', detail: 'Close the lid.', rest: 'Tasks keep running.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'BACKGROUND TASKS', detail: 'Step away.', rest: 'It keeps working.', badge: 'bigger' %}
             <div class="gl-scene">
               <div class="gl-stage" style="height: 418px">
                 <picture><source media="(max-width: 768px)" srcset="{{ 'tk-gl-desk-m.webp' | asset_url }}"><img class="gl-photo" src="{{ 'tk-gl-desk.webp' | asset_url }}" width="1576" height="1051" alt="A MacBook with Tokkey on a desk" loading="lazy" style="height:418px"></picture>
                 <i class="gl-box" style="left:0;top:0;width:788px;height:418px;background:rgb(5 5 7 / 0.21)"></i>
-                {% render 'tokkey-gallery-part', part: 'status', label: 'Compatible local task · running', style: 'left:34px;top:31px' %}
+                {% render 'tokkey-gallery-part', part: 'status', label: 'Running while your Mac stays awake', style: 'left:34px;top:31px' %}
                 <div class="gl-glass" style="left:38px;top:282px;width:712px;height:92px">
                   <p class="gl-x" style="left:19px;top:16px;font-size:17px;font-weight:500;color:#e0e0e7">Research, organized.</p>
                   <p class="gl-x" style="left:19px;top:48px;font-size:12px;color:#9696a3">Your local agent is on it.</p>
@@ -88,13 +81,13 @@
         {%- comment -%} Right column: create, code, automation, private documents {%- endcomment -%}
         <div class="gl-col">
           <article class="gl-card" style="--gl-order: 1">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'CREATE & BUILD', detail: 'Describe a game.', rest: 'Get a working one.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'CREATE & BUILD', detail: 'Describe a game.', rest: 'Get a working one.', badge: 'bigger' %}
             {%- comment -%} Demo clip, uploaded in Shopify Admin > Files; native controls give play/pause and full screen {%- endcomment -%}
             <video class="gl-video" src="{{ 'case_game.mp4' | file_url }}" controls muted loop playsinline preload="metadata" aria-label="A game built from a one-line description"></video>
           </article>
 
           <article class="gl-card" style="--gl-order: 3">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'CODE & DEBUG', detail: 'Fix your code.', rest: 'With AI on your Mac.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'CODE & DEBUG', detail: 'Fix your code.', rest: 'With AI on your Mac.', badge: 'bigger' %}
             <div class="gl-scene">
               <div class="gl-stage" style="height: 348px">
                 <img class="gl-light" src="{{ 'tk-gl-muted-blue-light.svg' | asset_url }}" width="605" height="240" alt="" loading="lazy" style="left:91px;top:155px">
@@ -126,7 +119,7 @@
           </article>
 
           <article class="gl-card" style="--gl-order: 6">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'EVERYDAY AUTOMATION', detail: 'Tidy your files.', rest: 'Automatically.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'FILES & FOLDERS', detail: 'Tidy your files.', rest: 'Originals stay put.', badge: 'bigger' %}
             <div class="gl-scene">
               <div class="gl-stage" style="height: 258px">
                 <img class="gl-light" src="{{ 'tk-gl-file-org-light.svg' | asset_url }}" width="610" height="240" alt="" loading="lazy" style="left:112px;top:62px">
@@ -142,7 +135,7 @@
           </article>
 
           <article class="gl-card" style="--gl-order: 7">
-            {% render 'tokkey-gallery-part', part: 'caption', label: 'PRIVATE DOCUMENTS', detail: 'Summarize a contract.', rest: 'Without uploading it.' %}
+            {% render 'tokkey-gallery-part', part: 'caption', label: 'PRIVATE DOCUMENTS', detail: 'Summarize a contract.', rest: 'Without uploading it.', badge: 'built' %}
             <div class="gl-scene">
               <div class="gl-stage" style="height: 278px">
                 <img class="gl-light" src="{{ 'tk-gl-silver-bounce-light.svg' | asset_url }}" width="660" height="220" alt="" loading="lazy" style="left:81px;top:55px">
@@ -306,8 +299,7 @@
   .gl-abs,
   .gl-light,
   .gl-box,
-  .gl-x,
-  .gl-bar {
+  .gl-x {
     position: absolute;
   }
 
@@ -510,16 +502,6 @@
     border-radius: 17px;
     background: linear-gradient(rgb(50 50 54 / 0.85), rgb(29 29 33 / 0.9));
     box-shadow: 0 20px 32px rgb(0 0 0 / 0.56);
-  }
-
-  .gl-bar {
-    width: 2px;
-    border-radius: 1px;
-    background: #c7c7db;
-  }
-
-  .gl-bar-rest {
-    background: #4c4c58;
   }
 
   /* Soft merge of each scene into the card's graphite */
