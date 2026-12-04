@@ -89,6 +89,10 @@ class TokkeyCoordinatedAi extends HTMLElement {
     if (this.finished) return;
     this.finished = true;
     this.section.classList.add('done');
+    if (this.reducedMotion) {
+      this.section.classList.add('lit');
+      return;
+    }
     this.timers.push(setTimeout(() => this.section.classList.add('lit'), 1700));
     this.timers.push(setTimeout(() => this.section.classList.add('loop'), 3200));
   }

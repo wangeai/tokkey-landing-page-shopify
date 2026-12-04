@@ -91,7 +91,7 @@
     </div>
     <div class="x-grain"></div>
     <a class="x-dep" href="/products/tokkey-deposit-reservation">
-      Reserve for $5
+      Deposit Now
       {%- comment -%} Decorative arrow {%- endcomment -%}
       <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </a>
@@ -130,6 +130,17 @@
     inset: 0;
     perspective: 1600px;
     perspective-origin: 50% 45%;
+  }
+
+  /* Let the product scene dissolve into the black space before the model deck. */
+  .x-pin::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0;
+    height: clamp(80px, 14svh, 160px);
+    z-index: 5;
+    background: linear-gradient(180deg, transparent, #000);
+    pointer-events: none;
   }
 
   /* 1920×1080 design frame, cover-scaled to the viewport by the script */
@@ -326,13 +337,13 @@
     z-index: 6;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    height: 52px;
-    padding: 0 26px;
-    border-radius: 26px;
-    background: #fff;
-    color: #000;
-    font: 600 17px/1 'HV Inter', Inter, sans-serif;
+    gap: clamp(12px, 1.5625vw, 30px);
+    height: clamp(52px, 3.9583vw, 76px);
+    padding: 0 clamp(26px, 1.6667vw, 32px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #82ea57, #49bd18);
+    color: #fff;
+    font: 600 clamp(18px, 1.5625vw, 30px)/1 'HV Inter', Inter, sans-serif;
     text-decoration: none;
     white-space: nowrap;
     opacity: 0;
@@ -346,13 +357,13 @@
   }
 
   .x-dep svg {
-    width: 18px;
-    height: 18px;
+    width: clamp(18px, 1.4583vw, 28px);
+    height: clamp(18px, 1.4583vw, 28px);
     transition: transform .2s;
   }
 
   .x-dep:hover {
-    box-shadow: 0 0 0 6px rgb(255 255 255 / .12);
+    box-shadow: 0 0 0 6px rgb(74 190 24 / .18);
   }
 
   .x-dep:hover svg {
