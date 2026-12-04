@@ -1,7 +1,7 @@
 /**
  * "Pay once" cost compare, ported from the prototype homepage v3 (.s3-sec).
  * The usage slider (log scale, 10M–1B tokens) and cloud-model chips drive the cloud API cost,
- * the yearly total, the price bar and the payback estimate; the headline meter ticks tokens at
+ * the yearly total and the price bar; the headline meter ticks tokens at
  * the chosen monthly rate (sped up 60×) while the section is visible.
  */
 class TokkeyCostCompare extends HTMLElement {
@@ -11,9 +11,6 @@ class TokkeyCostCompare extends HTMLElement {
     ['Claude Opus 5.5', 12],
     ['Gemini 3.1 Pro', 6.5],
   ];
-
-  /** PLACEHOLDER one-time Tokkey price, used for the payback estimate */
-  static TOKKEY_PRICE = 235;
 
   /** Starting value of the headline token meter */
   static METER_START = 1284019;
@@ -79,15 +76,6 @@ class TokkeyCostCompare extends HTMLElement {
     return `$${Math.round(n).toLocaleString('en-US')}`;
   }
 
-  /** How long the one-time price takes to pay for itself at a monthly cloud cost */
-  payback(monthly) {
-    const days = TokkeyCostCompare.TOKKEY_PRICE / (monthly / 30);
-    if (days < 1.5) return 'about a day';
-    if (days < 14) return `about ${Math.round(days)} days`;
-    if (days < 60) return `about ${Math.round(days / 7)} weeks`;
-    return `about ${Math.round(days / 30)} months`;
-  }
-
   /** Recompute every figure from the slider and selected model */
   update() {
     const value = Number(this.range.value);
@@ -106,7 +94,6 @@ class TokkeyCostCompare extends HTMLElement {
     set('s3cn', `Cloud API · ${modelName}`);
     set('s3for', `for ${label} tokens this month`);
     set('s3yr', `${this.usd(monthly * 12)} over 12 months at list price.`);
-    set('s3pb', this.payback(monthly));
 
     const bar = this.querySelector('#s3bb');
     if (bar) {

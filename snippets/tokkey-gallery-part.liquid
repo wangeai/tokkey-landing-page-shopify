@@ -8,6 +8,7 @@
   @param {string} [rest] - Caption headline (muted part)
   @param {string} [style] - Inline style for absolute placement
   @param {boolean} [highlight_rest] - Caption only: makes `rest` the bright part and `detail` the muted part
+  @param {string} [badge] - Caption only: 'built', 'bigger' or 'later'; shows the matching capability badge (styled in assets/tokkey-agent.css)
 
   @example
   {% render 'tokkey-gallery-part', part: 'status', label: 'Ran locally · 0 B sent', style: 'left:28px;top:166px' %}
@@ -18,6 +19,11 @@
     <div class="gl-cap">
       <div class="gl-cat">
         <span>{{ label }}</span>
+        {%- case badge -%}
+          {%- when 'built' -%}<span class="ag-badge ag-badge--built gl-badge">Built in</span>
+          {%- when 'bigger' -%}<span class="ag-badge ag-badge--bigger gl-badge">Bigger local model</span>
+          {%- when 'later' -%}<span class="ag-badge ag-badge--later gl-badge">Coming in an update</span>
+        {%- endcase -%}
         <img src="{{ 'tk-gl-arrow-up-right.svg' | asset_url }}" width="24" height="24" alt="" loading="lazy">
       </div>
       {%- if highlight_rest -%}
