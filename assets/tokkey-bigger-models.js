@@ -8,10 +8,10 @@
  * cards in front of it step aside; clicking turns it over to its specs. A card dealt to the front gets a flash.
  */
 class TokkeyBiggerModels extends HTMLElement {
-  /** Figma geometry: 16GB = 3 cards stepped 170/80 from (179,400); 48GB = 5 cards stepped 100/40 from (181,400) */
+  /** Full-width 1920×780 stage: compact card steps leave the memory control clear on short screens */
   static SETS = [
-    { order: ['q9', 'mc', 'q35'], x: 179, y: 400, dx: 170, dy: 80 },
-    { order: ['q27', 'q35', 'mc', 'fl', 'q122'], x: 181, y: 400, dx: 100, dy: 40 },
+    { order: ['q9', 'mc', 'q35'], x: 179, y: 318, dx: 170, dy: 44 },
+    { order: ['q27', 'q35', 'mc', 'fl', 'q122'], x: 179, y: 318, dx: 100, dy: 24 },
   ];
 
   /** Mobile fan: horizontal step factor, left inset (px), the share of the width the fan may take, and its max scale */
@@ -19,7 +19,7 @@ class TokkeyBiggerModels extends HTMLElement {
 
   /** Unscaled size of a card, and the largest fan extent (48GB set) on the desktop canvas */
   static CARD = 320;
-  static FAN = { x: 400, y: 160 };
+  static FAN = { x: 400, y: 96 };
 
   connectedCallback() {
     this.abort = new AbortController();
@@ -28,10 +28,10 @@ class TokkeyBiggerModels extends HTMLElement {
     this.reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     this.deck = this.querySelector('.s2-deck');
+    this.sticky = this.querySelector('.s2-sticky');
     this.buttons = [...this.querySelectorAll('.s2-seg button')];
     this.thumb = this.querySelector('.s2th');
     this.rolls = [...this.querySelectorAll('.s2-roll')];
-    this.hint = this.querySelector('.s2hint');
     /** @type {Record<string, HTMLElement>} */
     this.cards = {};
     for (const card of this.querySelectorAll('.s2-card')) this.cards[card.dataset.key] = card;
@@ -48,6 +48,7 @@ class TokkeyBiggerModels extends HTMLElement {
     this.paused = false;
     this.scrollMemory = -1;
     this.dragStartX = null;
+    this.scrollFrame = 0;
 
     // Cards new to the 48GB set enter from behind the 16GB front card
     const [small, large] = TokkeyBiggerModels.SETS;
@@ -95,7 +96,7 @@ class TokkeyBiggerModels extends HTMLElement {
           }
         }
       },
-      { threshold: 0.45 }
+      { threshold: 0.35 }
     );
     this.observer.observe(this);
   }
@@ -106,6 +107,9 @@ class TokkeyBiggerModels extends HTMLElement {
     clearTimeout(this.timer);
     clearTimeout(this.pulseTimer);
     clearTimeout(this.scrollCheck);
+    clearTimeout(this.swipeResetTimer);
+    cancelAnimationFrame(this.scrollFrame);
+    for (const card of Object.values(this.cards || {})) clearTimeout(card.dealTimer);
   }
 
   /** Hover draws a card; click / Enter brings it to the front, or flips the front card to its specs */
@@ -188,7 +192,8 @@ class TokkeyBiggerModels extends HTMLElement {
         this.stopAuto();
         this.hovered = null;
         this.setMemory(distance < 0 ? 1 : 0, true);
-        setTimeout(() => (this.swiped = false), 0);
+        clearTimeout(this.swipeResetTimer);
+        this.swipeResetTimer = setTimeout(() => (this.swiped = false), 0);
       },
       { signal }
     );
@@ -252,7 +257,7 @@ class TokkeyBiggerModels extends HTMLElement {
       card.tabIndex = 0;
       card.setAttribute('aria-expanded', String(isFront && this.open));
       card.style.zIndex = String(this.hovered === key ? 50 : i + 1);
-      card.style.transform = this.transformAt(x + aside * 90, y + aside * 36);
+      card.style.transform = this.transformAt(x + aside * 90, y + aside * 28);
     }
     this.classList.toggle('lit', this.hovered !== null || this.pulse);
   }
@@ -320,11 +325,25 @@ class TokkeyBiggerModels extends HTMLElement {
 
   /** Desktop pin: first half of the scroll run shows 16GB, second half 48GB */
   onScroll() {
+    if (this.scrollFrame) return;
+    this.scrollFrame = requestAnimationFrame(() => {
+      this.scrollFrame = 0;
+      this.updateScrollMemory();
+    });
+  }
+
+  /** Measure the actual sticky travel, excluding the entrance gap and the fixed navigation. */
+  updateScrollMemory() {
     if (this.mobileQuery.matches) return;
     const rect = this.getBoundingClientRect();
-    const run = rect.height - innerHeight;
+    const style = getComputedStyle(this);
+    const entrance = parseFloat(style.paddingTop) || 0;
+    const nav = parseFloat(getComputedStyle(this.sticky).top) || 0;
+    const run = rect.height - entrance - this.sticky.offsetHeight;
     if (run <= 0) return;
-    const want = -rect.top / run > 0.5 ? 1 : 0;
+    const progress = Math.min(1, Math.max(0, (nav - rect.top - entrance) / run));
+    // A small dead band prevents repeated swaps from trackpad jitter around the midpoint.
+    const want = this.scrollMemory === 1 ? (progress < 0.48 ? 0 : 1) : (progress > 0.52 ? 1 : 0);
     if (want === this.scrollMemory) return;
     this.scrollMemory = want;
     this.auto = !this.reducedMotion;
@@ -334,7 +353,6 @@ class TokkeyBiggerModels extends HTMLElement {
       this.hovered = null;
       this.setMemory(want);
     }
-    if (this.hint) this.hint.textContent = want ? this.hint.dataset.up : this.hint.dataset.down;
     this.scheduleTick(1200);
   }
 

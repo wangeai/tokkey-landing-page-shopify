@@ -1,0 +1,1613 @@
+{% doc %}
+  Renders the TokenFlow host-runtime blueprint, three interactive experiments, measured benchmark
+  drawer, and USB-C key summary. Follows tokkey-coordinated-ai on the homepage.
+  Behaviour lives in assets/tokkey-technical.js. All styles and variables are component-scoped.
+
+  @example
+  {% render 'tokkey-technical' %}
+{% enddoc %}
+
+<tokkey-technical class="tokkey-technical">
+    <section class="bp-sec" id="tf-blueprint" aria-labelledby="bp-heading">
+      <div class="tk-wrap">
+        <div class="tk-divider" aria-hidden="true"></div>
+
+        <h2 class="tk-display" id="bp-heading" data-tk-words>
+          <span>What</span> <b>TokenFlow</b>
+          <span class="tk-display__pill tk-display__pill--chip" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <g stroke="#7a7e86" stroke-width="1.6" stroke-linecap="round">
+                <path d="M9 2.5V5.5M12 2.5V5.5M15 2.5V5.5"/>
+                <path d="M9 18.5V21.5M12 18.5V21.5M15 18.5V21.5"/>
+                <path d="M2.5 9H5.5M2.5 12H5.5M2.5 15H5.5"/>
+                <path d="M18.5 9H21.5M18.5 12H21.5M18.5 15H21.5"/>
+              </g>
+              <rect x="5.5" y="5.5" width="13" height="13" rx="2.5" fill="#181b1f" stroke="#7a7e86" stroke-width="1.5"/>
+              <rect x="8.8" y="8.8" width="6.4" height="6.4" rx="1.2" fill="#4abe18"/>
+            </svg>
+            ENGINE
+          </span>
+          <span>does</span> <span>on</span> <b>every</b> <b>token</b><i class="tk-dot">.</i>
+        </h2>
+        <div class="bp-subpill-row">
+          <span class="tk-display__pill tk-display__pill--green">RESIDE · PREFETCH · DISPATCH</span>
+        </div>
+
+        <div class="bp-grid">
+          <!-- LEFT: PRECISION INDUSTRIAL SYSTEM BLUEPRINT -->
+          <figure class="bp-frame" data-tk-reveal>
+            <div class="bp-frame__stage">
+              <svg class="bp-svg" id="bp-svg" viewBox="0 0 840 374" fill="none" role="group" aria-label="TokenFlow runtime architecture executing natively on Apple Silicon, with Tokkey USB-C key loading the Metal kernel library on launch">
+                <defs>
+                  <linearGradient id="bpFrameGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#15171b"/>
+                    <stop offset="100%" stop-color="#0c0d10"/>
+                  </linearGradient>
+                  <linearGradient id="bpBoxGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#202227"/>
+                    <stop offset="100%" stop-color="#15171b"/>
+                  </linearGradient>
+                  <linearGradient id="bpKeyGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#2a2d34"/>
+                    <stop offset="100%" stop-color="#15171a"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle CAD corner crosshairs -->
+                <g stroke="rgba(255,255,255,0.14)" stroke-width="1">
+                  <path d="M12 16 H22 M17 11 V21"/>
+                  <path d="M818 16 H828 M823 11 V21"/>
+                  <path d="M12 358 H22 M17 353 V363"/>
+                  <path d="M818 358 H828 M823 353 V363"/>
+                </g>
+
+                <!-- LEFT EXTERNAL DEVICE: TOKKEY USB-C KEY (Launch-time kernel delivery) -->
+                <g id="bp-usb-dock">
+                  <text x="14" y="114" fill="#d4d4dc" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Tokkey Key</text>
+
+                  <rect x="14" y="128" width="106" height="134" rx="14" fill="url(#bpKeyGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                  <rect x="22" y="136" width="90" height="118" rx="9" fill="#0d0e11" stroke="rgba(255,255,255,0.08)"/>
+
+                  <text x="33" y="168" fill="#f0f0f5" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Kernel Lib</text>
+                  <line x1="33" y1="186" x2="100" y2="186" stroke="rgba(255,255,255,0.09)"/>
+                  <text x="33" y="212" fill="#f0f0f5" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Secure ID</text>
+
+                  <circle cx="96" cy="240" r="3" fill="#4abe18"/>
+
+                  <rect x="120" y="180" width="14" height="30" rx="3" fill="#23252a" stroke="rgba(255,255,255,0.22)"/>
+                  <path d="M134 195 H178" stroke="rgba(156,242,122,0.55)" stroke-width="1.5" stroke-dasharray="3 4"/>
+                  <polygon points="178,192 184,195 178,198" fill="rgba(156,242,122,0.8)"/>
+                  <text x="157" y="177" text-anchor="middle" fill="#88a87e" font-family="Inter, -apple-system, sans-serif" font-size="11">Launch</text>
+                </g>
+
+                <!-- MAIN ENCLOSURE: HOST MAC · TOKENFLOW -->
+                <rect x="184" y="18" width="530" height="338" rx="24" fill="url(#bpFrameGrad)" stroke="rgba(255,255,255,0.15)" stroke-width="1.2"/>
+                <rect x="194" y="28" width="510" height="318" rx="18" fill="#0a0b0e" stroke="rgba(255,255,255,0.06)"/>
+
+                <text x="214" y="51" fill="#8c8c96" font-family="Inter, -apple-system, sans-serif" font-size="12" font-weight="500">Host Mac · TokenFlow Runtime</text>
+
+                <!-- MODULE 1: TOKEN ROUTER -->
+                <g class="bp-node" data-bp="prefetch">
+                  <rect class="bp-shell" x="214" y="66" width="212" height="98" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
+                  <text x="234" y="106" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Token Router</text>
+                  <text x="234" y="130" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Predicts Layer N+1 experts</text>
+                </g>
+
+                <!-- Router -> Prefetch -->
+                <g class="bp-trace" data-bp-trace="prefetch">
+                  <path class="bp-dash" d="M426 115 H450" stroke="#4abe18" stroke-width="1.8"/>
+                  <polygon points="448,112 454,115 448,118" fill="#9cf27a"/>
+                </g>
+
+                <!-- MODULE 2: PREFETCH ENGINE -->
+                <g class="bp-node" data-bp="prefetch">
+                  <rect class="bp-shell" x="454" y="66" width="230" height="98" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
+                  <text x="474" y="106" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Prefetch Engine</text>
+                  <text x="474" y="130" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Streams async from SSD</text>
+                </g>
+
+                <!-- Prefetch -> Memory Scheduler -->
+                <g class="bp-trace" data-bp-trace="prefetch">
+                  <path class="bp-dash" d="M490 164 V182" stroke="#4abe18" stroke-width="1.6"/>
+                  <polygon points="487,180 490,186 493,180" fill="#9cf27a"/>
+                </g>
+
+                <!-- MODULE 3: MEMORY SCHEDULER -->
+                <g class="bp-node" data-bp="reside">
+                  <rect class="bp-shell" x="214" y="186" width="318" height="136" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
+                  <text x="234" y="216" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="16" font-weight="600" letter-spacing="-0.01em">Memory Scheduler</text>
+                  <text x="234" y="237" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12.5">Pins hot experts in RAM</text>
+
+                  <rect x="234" y="253" width="23" height="29" rx="4.5" fill="#92f268"/>
+                  <rect x="263" y="253" width="23" height="29" rx="4.5" fill="#7be44f"/>
+                  <rect x="292" y="253" width="23" height="29" rx="4.5" fill="#65d438"/>
+                  <rect x="321" y="253" width="23" height="29" rx="4.5" fill="#4abe18"/>
+                  <rect x="350" y="253" width="23" height="29" rx="4.5" fill="#3a8e19"/>
+                  <rect x="379" y="253" width="23" height="29" rx="4.5" fill="#345628"/>
+                  <rect x="408" y="253" width="23" height="29" rx="4.5" fill="#2e3136"/>
+                  <rect x="437" y="253" width="23" height="29" rx="4.5" fill="#282a2f"/>
+                  <rect x="466" y="253" width="23" height="29" rx="4.5" fill="#23252a"/>
+                  <rect x="495" y="253" width="23" height="29" rx="4.5" fill="#1f2125"/>
+
+                  <text x="234" y="303" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="500">RAM</text>
+                  <text x="518" y="303" text-anchor="end" fill="#7c7c86" font-family="Inter, -apple-system, sans-serif" font-size="11.5" font-weight="500">SSD</text>
+                </g>
+
+                <!-- Memory Scheduler -> Operators -->
+                <g class="bp-trace" data-bp-trace="reside">
+                  <path class="bp-dash" d="M532 254 H550" stroke="#4abe18" stroke-width="1.6"/>
+                  <polygon points="548,251 554,254 548,257" fill="#9cf27a"/>
+                </g>
+
+                <!-- MODULE 4: METAL OPERATORS -->
+                <g class="bp-node" data-bp="dispatch">
+                  <rect class="bp-shell" x="554" y="186" width="130" height="136" rx="14" fill="url(#bpBoxGrad)" stroke="rgba(255,255,255,0.1)" stroke-width="1.1"/>
+                  <text x="570" y="216" fill="#f5f5f7" font-family="Inter, -apple-system, sans-serif" font-size="15.5" font-weight="600" letter-spacing="-0.01em">Metal Ops</text>
+                  <text x="570" y="236" fill="#92929c" font-family="Inter, -apple-system, sans-serif" font-size="12">Phase-aware</text>
+
+                  <rect x="572" y="253" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                  <rect x="603" y="253" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                  <rect x="634" y="253" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+
+                  <rect x="572" y="273" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                  <rect x="603" y="273" width="25" height="14" rx="3.5" fill="#7be84c"/>
+                  <rect x="634" y="273" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+
+                  <rect x="572" y="293" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                  <rect x="603" y="293" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                  <rect x="634" y="293" width="25" height="14" rx="3.5" fill="#3a3c42"/>
+                </g>
+
+                <circle cx="686" cy="335" r="3" fill="#4abe18"/>
+
+                <!-- RIGHT SIDE: SCIENTIFICALLY ACCURATE HARDWARE TARGETS -->
+                <g class="bp-trace" data-bp-trace="prefetch">
+                  <path class="bp-dash" d="M756 105 H742 V115 H684" stroke="rgba(156,242,122,0.78)" stroke-width="1.6"/>
+                  <polygon points="690,112 684,115 690,118" fill="#9cf27a"/>
+                  <text x="764" y="102" fill="#e2e2e8" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">SSD</text>
+                  <text x="764" y="119" fill="#888892" font-family="Inter, -apple-system, sans-serif" font-size="12.5">RAM</text>
+                </g>
+
+                <g class="bp-trace" data-bp-trace="dispatch">
+                  <path class="bp-dash" d="M684 254 H742 V264 H752" stroke="#4abe18" stroke-width="1.6"/>
+                  <polygon points="750,261 756,264 750,267" fill="#9cf27a"/>
+                  <text x="764" y="261" fill="#e2e2e8" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="500">Apple</text>
+                  <text x="764" y="278" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="13" font-weight="600">GPU</text>
+                </g>
+              </svg>
+            </div>
+
+            <figcaption class="bp-frame__cap">
+              Tokkey mounts the kernel library on launch; TokenFlow executes every token loop natively on Apple Silicon.
+            </figcaption>
+          </figure>
+
+          <!-- RIGHT RAIL: 3 AIRY, LOW-DENSITY CARDS -->
+          <div class="bp-rail" data-tk-reveal>
+            <div class="bp-card" data-bp-card="reside">
+              <div>
+                <div class="bp-card__head">
+                  <h3>Reside</h3>
+                  <span class="bp-card__led" aria-hidden="true"></span>
+                </div>
+                <p>Hot experts stay pinned in unified memory while cold ones evict first—degrading gracefully under tighter RAM instead of stalling on swap.</p>
+              </div>
+            </div>
+
+            <div class="bp-card" data-bp-card="prefetch">
+              <div>
+                <div class="bp-card__head">
+                  <h3>Prefetch</h3>
+                  <span class="bp-card__led" aria-hidden="true"></span>
+                </div>
+                <p>The router predicts Layer N+1’s experts early so they stream asynchronously from SSD while Apple GPU computes Layer N.</p>
+              </div>
+            </div>
+
+            <div class="bp-card" data-bp-card="dispatch">
+              <div>
+                <div class="bp-card__head">
+                  <h3>Dispatch</h3>
+                  <span class="bp-card__led" aria-hidden="true"></span>
+                </div>
+                <p>Selects dedicated Apple Silicon Metal kernels per phase—high-throughput GEMM for prompt prefill and vectorized GEMV for decode.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SCREEN 3: SPACIOUS INTERACTIVE LAB + HARDWARE CLOSE
+         =================================================================== -->
+    <section class="tf-sec" id="tokenflow-engine" aria-labelledby="tf-heading">
+      <div class="tk-wrap">
+        <div class="tk-divider" aria-hidden="true"></div>
+
+        <h2 class="tk-display" id="tf-heading" style="max-width: 1020px;" data-tk-words>
+          <span>Downloadable</span> <span>isn’t</span> <span>runnable.</span>
+          <b>TokenFlow</b>
+          <span class="tk-display__pill" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="4" width="16" height="16" rx="3.5" fill="#181b18" stroke="rgba(156,242,122,0.55)" stroke-width="1.4"/>
+              <rect x="8.5" y="8.5" width="7" height="7" rx="1.4" fill="#4ABE18"/>
+            </svg>
+            METAL
+          </span>
+          <b>makes</b> <b>it</b> <b>native</b><i class="tk-dot">.</i>
+        </h2>
+
+        <p class="tk-lede">
+          Free runners stop at loading weights. TokenFlow co-designs memory residency, async prefetch, and Metal kernels so 35B+ MoE models stay responsive on unified memory.
+        </p>
+
+        <!-- SPACIOUS 3-TAB INTERACTIVE STAGE -->
+        <div class="tf-stage" data-tk-reveal>
+          <div class="tf-tabs" role="tablist" aria-label="TokenFlow interactive demonstrations">
+            <button class="tf-tab" type="button" role="tab" id="tab-residency" aria-selected="true" aria-controls="panel-residency" data-tab="residency">
+              <span class="tf-tab__num">01</span>
+              <span class="tf-tab__title">Budgeted Residency</span>
+            </button>
+            <button class="tf-tab" type="button" role="tab" id="tab-prefetch" aria-selected="false" aria-controls="panel-prefetch" data-tab="prefetch">
+              <span class="tf-tab__num">02</span>
+              <span class="tf-tab__title">Lookahead Prefetch</span>
+            </button>
+            <button class="tf-tab" type="button" role="tab" id="tab-kernels" aria-selected="false" aria-controls="panel-kernels" data-tab="kernels">
+              <span class="tf-tab__num">03</span>
+              <span class="tf-tab__title">Phase-Aware Kernels</span>
+            </button>
+          </div>
+
+          <!-- PANEL 01: BUDGETED RESIDENCY -->
+          <div class="tf-panel is-active" id="panel-residency" role="tabpanel" aria-labelledby="tab-residency" tabindex="0">
+            <div class="tf-vis">
+              <div class="tf-vis__bar">
+                <div class="tf-toggle" role="group" aria-label="Memory residency budget">
+                  <button class="tf-toggle__btn" type="button" data-rge="1.0" aria-pressed="false">Full Residency</button>
+                  <button class="tf-toggle__btn is-green" type="button" data-rge="0.5" aria-pressed="true">50% Memory (RGE=0.5)</button>
+                </div>
+                <span class="tf-vis__hint" id="rge-hint">Top 50% in RAM · cold experts on SSD</span>
+              </div>
+
+              <div class="tf-matrix-wrap">
+                <div class="tf-matrix" id="rge-grid-top" aria-label="Hot reuse-ranked experts"><div class="tf-exp" data-idx="0"><div class="tf-exp__top"><span class="tf-exp__id">E1</span><span class="tf-exp__loc">RAM</span></div><div class="tf-exp__meter"><i style="width:96%"></i></div></div><div class="tf-exp" data-idx="1"><div class="tf-exp__top"><span class="tf-exp__id">E2</span><span class="tf-exp__loc">RAM</span></div><div class="tf-exp__meter"><i style="width:89%"></i></div></div><div class="tf-exp" data-idx="2"><div class="tf-exp__top"><span class="tf-exp__id">E3</span><span class="tf-exp__loc">RAM</span></div><div class="tf-exp__meter"><i style="width:81%"></i></div></div><div class="tf-exp" data-idx="3"><div class="tf-exp__top"><span class="tf-exp__id">E4</span><span class="tf-exp__loc">RAM</span></div><div class="tf-exp__meter"><i style="width:74%"></i></div></div></div>
+                <div class="tf-cutoff is-active" id="rge-cutoff">
+                  <span id="rge-cutoff-label">50% memory budget — evict coldest first</span>
+                </div>
+                <div class="tf-matrix" id="rge-grid-bottom" aria-label="Lower reuse-ranked experts"><div class="tf-exp is-evicted" data-idx="4"><div class="tf-exp__top"><span class="tf-exp__id">E5</span><span class="tf-exp__loc">SSD</span></div><div class="tf-exp__meter"><i style="width:42%"></i></div></div><div class="tf-exp is-evicted" data-idx="5"><div class="tf-exp__top"><span class="tf-exp__id">E6</span><span class="tf-exp__loc">SSD</span></div><div class="tf-exp__meter"><i style="width:33%"></i></div></div><div class="tf-exp is-evicted" data-idx="6"><div class="tf-exp__top"><span class="tf-exp__id">E7</span><span class="tf-exp__loc">SSD</span></div><div class="tf-exp__meter"><i style="width:23%"></i></div></div><div class="tf-exp is-evicted" data-idx="7"><div class="tf-exp__top"><span class="tf-exp__id">E8</span><span class="tf-exp__loc">SSD</span></div><div class="tf-exp__meter"><i style="width:14%"></i></div></div></div>
+              </div>
+            </div>
+
+            <div class="tf-info">
+              <div class="tf-kpis" aria-live="polite" aria-atomic="true">
+                <div class="tf-kpi">
+                  <div class="tf-kpi__label">Prefill retained</div>
+                  <div class="tf-kpi__val" id="rge-prefill-pct">96.1%</div>
+                  <div class="tf-kpi__sub" id="rge-prefill-tps">2,716.86 tok/s</div>
+                </div>
+                <div class="tf-kpi">
+                  <div class="tf-kpi__label">Decode retained</div>
+                  <div class="tf-kpi__val" id="rge-decode-pct">72.1%</div>
+                  <div class="tf-kpi__sub" id="rge-decode-tps">82.19 tok/s</div>
+                </div>
+              </div>
+
+              <div class="tf-bars">
+                <div class="tf-bar-row">
+                  <div class="tf-bar-row__head">
+                    <span class="tf-bar-row__name">Prefill throughput</span>
+                    <span class="tf-bar-row__num" id="rge-bar-prefill-txt">2,716.86 / 2,828.12 tok/s</span>
+                  </div>
+                  <div class="tf-bar-track"><div class="tf-bar-fill" id="rge-bar-prefill" style="width: 96.1%"></div></div>
+                </div>
+                <div class="tf-bar-row">
+                  <div class="tf-bar-row__head">
+                    <span class="tf-bar-row__name">Decode throughput</span>
+                    <span class="tf-bar-row__num" id="rge-bar-decode-txt">82.19 / 114.03 tok/s</span>
+                  </div>
+                  <div class="tf-bar-track"><div class="tf-bar-fill" id="rge-bar-decode" style="width: 72.1%"></div></div>
+                </div>
+              </div>
+
+              <div class="tf-copy">
+                <h3 id="rge-copy-title">Graceful degradation, never a swap cliff.</h3>
+                <p id="rge-copy-body">Instead of letting macOS blindly swap pages when a model exceeds RAM, TokenFlow pins the highest-reuse experts in unified memory and streams only cold experts on demand.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 02: LOOKAHEAD PREFETCH -->
+          <div class="tf-panel" id="panel-prefetch" hidden role="tabpanel" aria-labelledby="tab-prefetch" tabindex="0">
+            <div class="tf-vis">
+              <div class="tf-vis__bar">
+                <div class="tf-toggle" role="group" aria-label="Prefetch scheduling mode">
+                  <button class="tf-toggle__btn is-green" type="button" data-prefetch="tokenflow" aria-pressed="true">TokenFlow Lookahead</button>
+                  <button class="tf-toggle__btn" type="button" data-prefetch="mmap" aria-pressed="false">Standard mmap</button>
+                </div>
+                <span class="tf-vis__hint" id="pf-hint">Overlapped compute ∥ SSD I/O</span>
+              </div>
+
+              <div class="tf-svg-box">
+                <svg class="tf-svg" role="img" id="svg-pf-tokenflow" viewBox="0 0 560 250" fill="none" aria-label="TokenFlow asynchronous lookahead prefetch timeline">
+                  <line x1="90" y1="12" x2="90" y2="238" stroke="rgba(255,255,255,0.08)"/>
+                  <line x1="244" y1="12" x2="244" y2="238" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 4"/>
+                  <line x1="398" y1="12" x2="398" y2="238" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 4"/>
+
+                  <text x="0" y="48" fill="#a2a2ac" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">Router</text>
+                  <text x="0" y="130" fill="#a2a2ac" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">SSD I/O</text>
+                  <text x="0" y="212" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="14">GPU</text>
+
+                  <rect x="90" y="22" width="466" height="44" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)"/>
+                  <rect x="90" y="104" width="466" height="44" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)"/>
+                  <rect x="90" y="184" width="466" height="48" rx="10" fill="rgba(74,190,24,0.05)" stroke="rgba(74,190,24,0.18)"/>
+
+                  <rect x="100" y="28" width="96" height="32" rx="7" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.24)"/>
+                  <text x="148" y="49" text-anchor="middle" fill="#fff" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Gate N+1</text>
+
+                  <rect x="252" y="28" width="96" height="32" rx="7" fill="rgba(255,255,255,0.09)" stroke="rgba(255,255,255,0.24)"/>
+                  <text x="300" y="49" text-anchor="middle" fill="#fff" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Gate N+2</text>
+
+                  <rect x="116" y="110" width="128" height="32" rx="7" fill="rgba(74,190,24,0.16)" stroke="rgba(74,190,24,0.52)"/>
+                  <text x="180" y="131" text-anchor="middle" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Prefetch N+1</text>
+
+                  <rect x="268" y="110" width="128" height="32" rx="7" fill="rgba(74,190,24,0.16)" stroke="rgba(74,190,24,0.52)"/>
+                  <text x="332" y="131" text-anchor="middle" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Prefetch N+2</text>
+
+                  <path class="tf-flow-dash" d="M148 60 V86 H180 V110" stroke="#9cf27a" stroke-width="1.8"/>
+                  <path class="tf-flow-dash" d="M300 60 V86 H332 V110" stroke="#9cf27a" stroke-width="1.8"/>
+                  <path class="tf-flow-dash" d="M244 126 H258 V191" stroke="#4abe18" stroke-width="1.8"/>
+                  <path class="tf-flow-dash" d="M396 126 H410 V191" stroke="#4abe18" stroke-width="1.8"/>
+
+                  <rect x="100" y="191" width="144" height="34" rx="8" fill="#4abe18"/>
+                  <text x="172" y="213" text-anchor="middle" fill="#041200" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="14.5">Layer N</text>
+
+                  <rect x="252" y="191" width="144" height="34" rx="8" fill="#4abe18"/>
+                  <text x="324" y="213" text-anchor="middle" fill="#041200" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="14.5">Layer N+1</text>
+
+                  <rect x="404" y="191" width="144" height="34" rx="8" fill="rgba(74,190,24,0.88)"/>
+                  <text x="476" y="213" text-anchor="middle" fill="#041200" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="14.5">Layer N+2</text>
+                </svg>
+
+                <svg class="tf-svg" role="img" id="svg-pf-mmap" viewBox="0 0 560 250" fill="none" style="display:none;" aria-label="Standard mmap blocking page-fault timeline">
+                  <line x1="90" y1="12" x2="90" y2="238" stroke="rgba(255,255,255,0.08)"/>
+
+                  <text x="0" y="48" fill="#7c7c86" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">OS mmap</text>
+                  <text x="0" y="130" fill="#ffb0ae" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">SSD I/O</text>
+                  <text x="0" y="212" fill="#d4d4dc" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="14">GPU</text>
+
+                  <rect x="90" y="22" width="466" height="44" rx="10" fill="rgba(255,255,255,0.018)" stroke="rgba(255,255,255,0.06)"/>
+                  <rect x="90" y="104" width="466" height="44" rx="10" fill="rgba(242,95,92,0.045)" stroke="rgba(242,95,92,0.18)"/>
+                  <rect x="90" y="184" width="466" height="48" rx="10" fill="rgba(255,255,255,0.025)" stroke="rgba(255,255,255,0.07)"/>
+
+                  <text x="323" y="49" text-anchor="middle" fill="#7d7d88" font-family="Inter, -apple-system, sans-serif" font-size="13.5">No lookahead — reacts only on page fault</text>
+
+                  <rect x="100" y="191" width="106" height="34" rx="8" fill="#555760"/>
+                  <text x="153" y="213" text-anchor="middle" fill="#f4f4f8" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">Layer N</text>
+
+                  <rect x="212" y="191" width="114" height="34" rx="8" fill="rgba(242,95,92,0.18)" stroke="#f25f5c" stroke-dasharray="4 3"/>
+                  <text x="269" y="213" text-anchor="middle" fill="#ffb8b6" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">GPU stall</text>
+                  <rect x="212" y="110" width="114" height="32" rx="7" fill="rgba(242,95,92,0.22)" stroke="#f25f5c"/>
+                  <text x="269" y="131" text-anchor="middle" fill="#ffd6d4" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Page-in N+1</text>
+                  <path d="M212 191 V142" stroke="#f25f5c" stroke-width="1.5" stroke-dasharray="3 3"/>
+                  <path d="M326 142 V191" stroke="#f25f5c" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                  <rect x="332" y="191" width="106" height="34" rx="8" fill="#555760"/>
+                  <text x="385" y="213" text-anchor="middle" fill="#f4f4f8" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="14">Layer N+1</text>
+
+                  <rect x="444" y="191" width="104" height="34" rx="8" fill="rgba(242,95,92,0.18)" stroke="#f25f5c" stroke-dasharray="4 3"/>
+                  <text x="496" y="213" text-anchor="middle" fill="#ffb8b6" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">GPU stall</text>
+                  <rect x="444" y="110" width="104" height="32" rx="7" fill="rgba(242,95,92,0.22)" stroke="#f25f5c"/>
+                  <text x="496" y="131" text-anchor="middle" fill="#ffd6d4" font-family="Inter, -apple-system, sans-serif" font-weight="500" font-size="13.5">Page-in N+2</text>
+                  <path d="M444 191 V142" stroke="#f25f5c" stroke-width="1.5" stroke-dasharray="3 3"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="tf-info">
+              <div class="tf-kpis" aria-live="polite" aria-atomic="true">
+                <div class="tf-kpi" id="pf-kpi-1">
+                  <div class="tf-kpi__label">Pipeline mode</div>
+                  <div class="tf-kpi__val" id="pf-mode-val">Parallel</div>
+                  <div class="tf-kpi__sub" id="pf-mode-sub">Compute ∥ SSD I/O</div>
+                </div>
+                <div class="tf-kpi tf-kpi--white" id="pf-kpi-2">
+                  <div class="tf-kpi__label">Layer handoff</div>
+                  <div class="tf-kpi__val" id="pf-handoff-val">Staged</div>
+                  <div class="tf-kpi__sub" id="pf-handoff-sub">Loaded ahead of Layer N+1</div>
+                </div>
+              </div>
+
+              <div class="tf-copy">
+                <h3 id="pf-copy-title">Hide SSD latency behind active GPU math.</h3>
+                <p id="pf-copy-body">When a model exceeds unified memory, standard runners rely on OS <code>mmap</code> and stall on every missing expert. TokenFlow predicts upcoming experts and prefetches asynchronously before the layer begins.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 03: PHASE-AWARE METAL KERNELS -->
+          <div class="tf-panel" id="panel-kernels" hidden role="tabpanel" aria-labelledby="tab-kernels" tabindex="0">
+            <div class="tf-vis">
+              <div class="tf-vis__bar">
+                <div class="tf-toggle" role="group" aria-label="Inference execution phase">
+                  <button class="tf-toggle__btn is-green" type="button" data-phase="prefill" aria-pressed="true">Prefill Phase</button>
+                  <button class="tf-toggle__btn" type="button" data-phase="decode" aria-pressed="false">Decode Phase</button>
+                </div>
+                <span class="tf-vis__hint" id="kn-hint">Compute-bound · prompt ingestion</span>
+              </div>
+
+              <div class="tf-svg-box">
+                <svg class="tf-svg" viewBox="0 0 560 156" fill="none" aria-label="Phase-aware Metal kernel dispatch schematic">
+                  <rect x="2" y="34" width="184" height="88" rx="16" fill="rgba(74,190,24,0.1)" stroke="rgba(74,190,24,0.55)" stroke-width="1.4"/>
+                  <text x="94" y="73" text-anchor="middle" fill="#fff" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="16">Phase Router</text>
+                  <text x="94" y="96" text-anchor="middle" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="13">Prefill vs. Decode</text>
+
+                  <path id="kn-path-prefill" class="tf-flow-dash" d="M186 64 C230 64 234 36 286 36" stroke="#4abe18" stroke-width="2.2"/>
+                  <g id="kn-node-prefill">
+                    <rect x="286" y="4" width="272" height="64" rx="14" fill="rgba(74,190,24,0.14)" stroke="#4abe18" stroke-width="1.6"/>
+                    <text x="308" y="32" fill="#fff" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="15.5">Prefill Metal Kernel</text>
+                    <text x="308" y="53" fill="#9cf27a" font-family="Inter, -apple-system, sans-serif" font-size="13">Tile-fused GEMM · High throughput</text>
+                  </g>
+
+                  <path id="kn-path-decode" d="M186 92 C230 92 234 120 286 120" stroke="rgba(255,255,255,0.16)" stroke-width="1.8"/>
+                  <g id="kn-node-decode" opacity="0.44">
+                    <rect x="286" y="88" width="272" height="64" rx="14" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.16)" stroke-width="1.2"/>
+                    <text x="308" y="116" fill="#fff" font-family="Inter, -apple-system, sans-serif" font-weight="600" font-size="15.5">Decode Metal Kernel</text>
+                    <text x="308" y="137" fill="#9c9ca6" font-family="Inter, -apple-system, sans-serif" font-size="13">Vectorized GEMV · Low latency</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="tf-bench-mini">
+                <div class="tf-bench-mini__head">
+                  <span id="kn-bench-title">M5 Pro (48 GB) · Qwen3.6-35B-A3B Prefill</span>
+                  <span>tok/s</span>
+                </div>
+                <div class="tf-bars">
+                  <div class="tf-bar-row">
+                    <div class="tf-bar-row__head">
+                      <span class="tf-bar-row__name" style="color:#9cf27a;">TokenFlow (affine)</span>
+                      <span class="tf-bar-row__num" id="kn-b-tf-txt">2,828.12</span>
+                    </div>
+                    <div class="tf-bar-track"><div class="tf-bar-fill" id="kn-b-tf" style="width:100%"></div></div>
+                  </div>
+                  <div class="tf-bar-row">
+                    <div class="tf-bar-row__head">
+                      <span class="tf-bar-row__name">mlx-vlm (4-bit)</span>
+                      <span class="tf-bar-row__num" id="kn-b-mlx-txt">2,556.90</span>
+                    </div>
+                    <div class="tf-bar-track"><div class="tf-bar-fill tf-bar-fill--dim" id="kn-b-mlx" style="width:90.4%"></div></div>
+                  </div>
+                  <div class="tf-bar-row">
+                    <div class="tf-bar-row__head">
+                      <span class="tf-bar-row__name">Lily (4-bit)</span>
+                      <span class="tf-bar-row__num" id="kn-b-lily-txt">2,241.20</span>
+                    </div>
+                    <div class="tf-bar-track"><div class="tf-bar-fill tf-bar-fill--dim" id="kn-b-lily" style="width:79.2%"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="tf-info">
+              <div class="tf-kpis" aria-live="polite" aria-atomic="true">
+                <div class="tf-kpi">
+                  <div class="tf-kpi__label" id="kn-kpi-1-lbl">TokenFlow prefill</div>
+                  <div class="tf-kpi__val" id="kn-kpi-1-val">2,828</div>
+                  <div class="tf-kpi__sub">tok/s · M5 Pro 48 GB</div>
+                </div>
+                <div class="tf-kpi tf-kpi--white">
+                  <div class="tf-kpi__label" id="kn-kpi-2-lbl">Measured gain</div>
+                  <div class="tf-kpi__val" id="kn-kpi-2-val">+26.2%</div>
+                  <div class="tf-kpi__sub" id="kn-kpi-2-sub">vs Lily · +10.6% vs mlx-vlm</div>
+                </div>
+              </div>
+
+              <div class="tf-copy">
+                <h3 id="kn-copy-title">One kernel cannot win both regimes.</h3>
+                <p id="kn-copy-body">Prompt prefill is compute-bound; token decode is bandwidth-bound. TokenFlow dispatches dedicated Apple Silicon Metal kernels per phase to deliver higher throughput on the same Mac.</p>
+              </div>
+
+              <div class="tf-subtle-note">
+                <b>GGUF direct path:</b> 2.24× faster prefill vs. Kapitsa (2,314 vs. 1,031 tok/s). Where we lose: Kapitsa decodes faster on GGUF (73.8 vs. 67.3 tok/s).
+              </div>
+            </div>
+          </div>
+
+          <!-- COLLAPSIBLE RAW DATA & METHODOLOGY DRAWER (closed by default) -->
+          <details class="tf-raw">
+            <summary>
+              <span>Test conditions &amp; raw benchmark numbers (M5 Pro · 48 GB · Qwen3.6-35B-A3B)</span>
+              <span class="tf-raw__toggle">Details</span>
+            </summary>
+            <div class="tf-raw__body">
+              <ul>
+                <li><b>Machine &amp; model:</b> Apple M5 Pro (48 GB unified memory), Qwen3.6-35B-A3B, 4-bit weights, batch 1, single run per runtime.</li>
+                <li><b>Quantization formats:</b> Each runtime used its native 4-bit format (TokenFlow affine vs. MLX community 4-bit or GGUF Q4_K_M); figures compare end-to-end systems, not bit-identical weights.</li>
+                <li><b>Half-memory budget (RGE=0.5):</b> Prefill 2,828.12 → 2,716.86 tok/s (96.1% retained); Decode 114.03 → 82.19 tok/s (72.1% retained).</li>
+                <li><b>Deployment truth:</b> All inference math runs on the host Mac’s GPU and unified memory; the USB-C key delivers the Apple Silicon kernel library and runtime.</li>
+              </ul>
+              <table class="tf-raw__table">
+                <thead>
+                  <tr><th scope="col">Runtime</th><th scope="col">Prefill tok/s</th><th scope="col">Decode tok/s</th></tr>
+                </thead>
+                <tbody>
+                  <tr class="is-tk"><td>TokenFlow · affine 4-bit</td><td>2,828.12</td><td>114.03</td></tr>
+                  <tr><td>mlx-vlm · 4-bit</td><td>2,556.90</td><td>92.06</td></tr>
+                  <tr><td>Lily · 4-bit</td><td>2,241.20</td><td>108.00</td></tr>
+                  <tr class="is-tk"><td>TokenFlow · GGUF Q4</td><td>2,313.56</td><td>67.29</td></tr>
+                  <tr><td>Kapitsa · same GGUF</td><td>1,031.00</td><td>73.80</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+
+        <!-- LOWER STRIP: LUXURY BREATHING ROOM HARDWARE CLOSE -->
+        <aside class="tf-keystrip" aria-labelledby="tf-why-key-title">
+          <div class="tf-keystrip__media">
+            <img src="{{ 'tk-dp-key-new.webp' | asset_url }}" width="626" height="509" loading="lazy" decoding="async" alt="Tokkey CNC aluminum USB-C hardware key">
+          </div>
+
+          <div class="tf-keystrip__body">
+            <div>
+              <h3 class="tf-keystrip__title" id="tf-why-key-title">
+                <span>Why</span> <span>not</span> <span>just</span>
+                <span class="tf-term-pill" aria-hidden="true">$ <s>pip install</s><i></i></span>
+                <b>software?</b>
+              </h3>
+              <p class="tf-ollama-note">
+                <b>Already happy with Ollama? Keep it.</b> Tokkey is for the models that don’t fit in your memory—or the ones that barely fit and stall. Your Mac still does the math; the key delivers the engine.
+              </p>
+            </div>
+
+            <div class="tf-pillars">
+              <div class="tf-pillar">
+                <h4>Plug-in kernel library</h4>
+                <p>Hosts the Apple Silicon Metal kernel library in a 4.8 g fanless shell. Plug into USB-C and run with zero setup.</p>
+              </div>
+              <div class="tf-pillar">
+                <h4>One key, every Mac</h4>
+                <p>Carry your TokenFlow runtime from your MacBook to a studio Mac without cloud accounts or per-device seats.</p>
+              </div>
+              <div class="tf-pillar">
+                <h4>Hardware-bound privacy</h4>
+                <p>Offline by default with device-bound licensing. Models stay on your SSD and prompts never leave your desk.</p>
+              </div>
+            </div>
+
+            <div class="tf-keystrip__foot">
+              <a class="tf-deepdive" href="/pages/blog">
+                <span>Read the TokenFlow architecture deep dive</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+</tokkey-technical>
+<script src="{{ 'tokkey-technical.js' | asset_url }}" defer></script>
+
+{% stylesheet %}
+.tokkey-technical {
+
+      --tf-bg: #000000;
+      --tf-green: #4abe18;
+      --tf-green-2: #9cf27a;
+      --tf-green-soft: rgba(74, 190, 24, 0.12);
+      --tf-green-border: rgba(74, 190, 24, 0.42);
+      --tf-red: #f25f5c;
+      --tf-red-border: rgba(242, 95, 92, 0.45);
+      --tf-ink: #f5f5f7;
+      --tf-muted: #98989f;
+      --tf-dim: #6e6e76;
+      --tf-line: rgba(255, 255, 255, 0.085);
+      --tf-line-strong: rgba(255, 255, 255, 0.16);
+      --tf-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+      --tf-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+ display: block; color: var(--tf-ink); background: var(--tf-bg); font-family: var(--tf-sans); line-height: normal; font-feature-settings: "cv02", "cv03", "cv04", "cv11"; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+}
+.tokkey-technical, .tokkey-technical *, .tokkey-technical *::before, .tokkey-technical *::after { box-sizing: border-box; }
+.tokkey-technical section[id] { scroll-margin-top: calc(var(--tk-topnav-h, 76px) + 12px); }
+.tokkey-technical .tk-display {
+display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 0.24em;
+      margin: 0;
+      font: 300 clamp(32px, 3.15vw, 58px)/1.18 var(--tf-sans);
+      letter-spacing: -0.034em;
+      color: #808080;
+}
+
+.tokkey-technical .tk-display b {
+font-weight: 600; color: #fff;
+}
+
+.tokkey-technical .tk-display .tk-dot {
+font-style: normal; color: var(--tf-green); margin-left: -0.18em;
+}
+
+.tokkey-technical .tk-display__pill {
+display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      height: 1.54em;
+      padding: 0 0.68em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font: 500 0.37em/1 var(--tf-mono);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      vertical-align: middle;
+}
+
+.tokkey-technical .tk-display__pill--chip {
+gap: 0.44em;
+      height: 1.62em;
+      padding: 0 0.68em 0 0.54em;
+      border-color: rgba(255, 255, 255, 0.24);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 0.36em;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+}
+
+.tokkey-technical .tk-display__pill--chip svg {
+width: 1.32em; height: 1.32em; flex: none;
+}
+
+.tokkey-technical .tk-display__pill--green {
+border-color: rgba(74, 190, 24, 0.38);
+      background: rgba(74, 190, 24, 0.08);
+      color: var(--tf-green-2);
+      font-size: 12px;
+      height: 30px;
+      padding: 0 14px;
+      letter-spacing: 0.14em;
+}
+
+.tokkey-technical .bp-subpill-row {
+margin-top: 18px;
+      display: flex;
+      align-items: center;
+}
+
+.tokkey-technical .tk-display__pill svg {
+width: 1.2em; height: 1.2em; flex: none;
+}
+
+.tokkey-technical .tk-lede {
+max-width: 780px;
+      margin: 22px 0 0;
+      color: rgba(242, 242, 242, 0.7);
+      font: 400 clamp(16px, 1.1vw, 18.5px)/1.6 'Inter', var(--tf-sans);
+      letter-spacing: -0.012em;
+      text-wrap: balance;
+}
+
+.tokkey-technical .tk-wrap {
+width: min(81.354vw, 1562px); margin: 0 auto;
+}
+
+.tokkey-technical .tk-divider {
+height: 1px;
+      margin-bottom: 84px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.1) 18%, rgba(255, 255, 255, 0.1) 82%, transparent 100%);
+}
+
+.tokkey-technical .bp-sec {
+position: relative;
+      padding: 40px 0 104px;
+      background: #000;
+}
+
+.tokkey-technical .bp-grid {
+margin-top: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.54fr) minmax(0, 0.56fr);
+      gap: 22px;
+      align-items: stretch;
+}
+
+.tokkey-technical .bp-frame {
+position: relative;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 26px;
+      background:
+        radial-gradient(80% 65% at 50% 42%, rgba(255, 255, 255, 0.03) 0%, rgba(8, 9, 11, 0.94) 74%),
+        #07080a;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 40px 90px -60px #000;
+      overflow: hidden;
+}
+
+.tokkey-technical .bp-frame__stage {
+padding: 26px 24px 20px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+}
+
+.tokkey-technical .bp-svg {
+display: block; width: 100%; height: auto;
+}
+
+.tokkey-technical .bp-frame__cap {
+padding: 16px 26px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 13px;
+      color: #84848c;
+      letter-spacing: -0.01em;
+}
+
+.tokkey-technical .bp-node {
+transition: opacity 0.32s ease;
+}
+
+.tokkey-technical .bp-node .bp-shell {
+transition: stroke 0.32s ease, fill 0.32s ease, stroke-width 0.32s ease;
+}
+
+.tokkey-technical .bp-svg.has-focus .bp-node {
+opacity: 0.36;
+}
+
+.tokkey-technical .bp-svg.has-focus .bp-node.is-lit {
+opacity: 1;
+}
+
+.tokkey-technical .bp-node.is-lit .bp-shell {
+stroke: rgba(74, 190, 24, 0.78);
+      stroke-width: 1.5;
+      fill: rgba(74, 190, 24, 0.085);
+}
+
+.tokkey-technical .bp-trace {
+transition: opacity 0.32s ease, stroke-width 0.32s ease;
+}
+
+.tokkey-technical .bp-svg.has-focus .bp-trace {
+opacity: 0.2;
+}
+
+.tokkey-technical .bp-svg.has-focus .bp-trace.is-lit {
+opacity: 1; stroke-width: 2.1;
+}
+
+.tokkey-technical .bp-dash {
+stroke-dasharray: 4 5; animation: bpFlowAnim 1.8s linear infinite;
+}
+
+@keyframes bpFlowAnim {
+to { stroke-dashoffset: -18; }
+}
+
+.tokkey-technical .bp-rail {
+display: flex; flex-direction: column; gap: 16px;
+}
+
+.tokkey-technical .bp-card {
+position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 28px 24px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      background: linear-gradient(180deg, #131519 0%, #0b0c0f 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.tokkey-technical .bp-card:hover, .tokkey-technical .bp-card.is-lit {
+transform: translateY(-2px);
+      border-color: rgba(74, 190, 24, 0.52);
+      background:
+        radial-gradient(95% 85% at 100% 0%, rgba(74, 190, 24, 0.12) 0%, rgba(74, 190, 24, 0.02) 55%, rgba(255, 255, 255, 0.015) 100%),
+        #090b09;
+      box-shadow: inset 0 1px 0 rgba(156, 242, 122, 0.16), 0 18px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+.tokkey-technical .bp-card__head {
+display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+}
+
+.tokkey-technical .bp-card h3 {
+margin: 0;
+      font: 600 20px/1.2 var(--tf-sans);
+      letter-spacing: -0.022em;
+      color: #fff;
+}
+
+.tokkey-technical .bp-card__led {
+width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+      transition: background 0.25s ease, box-shadow 0.25s ease;
+      flex: none;
+}
+
+.tokkey-technical .bp-card:hover .bp-card__led, .tokkey-technical .bp-card.is-lit .bp-card__led {
+background: var(--tf-green);
+      box-shadow: 0 0 10px rgba(74, 190, 24, 0.9);
+}
+
+.tokkey-technical .bp-card p {
+margin: 0;
+      font-size: 14.5px;
+      line-height: 1.62;
+      letter-spacing: -0.008em;
+      color: #9e9ea7;
+}
+
+.tokkey-technical .tf-sec {
+position: relative;
+      padding: 20px 0 132px;
+      background: #000;
+}
+
+.tokkey-technical .tf-stage {
+margin-top: 48px;
+      border: 1px solid var(--tf-line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.055);
+      overflow: hidden;
+}
+
+.tokkey-technical .tf-tabs {
+display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--tf-line);
+      background: rgba(0, 0, 0, 0.45);
+}
+
+.tokkey-technical .tf-tab {
+position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 26px 34px;
+      border: 0;
+      border-right: 1px solid var(--tf-line);
+      background: transparent;
+      color: #84848c;
+      font-family: var(--tf-sans);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tokkey-technical .tf-tab:last-child {
+border-right: 0;
+}
+
+.tokkey-technical .tf-tab:hover {
+background: rgba(255, 255, 255, 0.02); color: #e2e2e8;
+}
+
+.tokkey-technical .tf-tab:focus-visible {
+outline: 2px solid var(--tf-green); outline-offset: -2px;
+}
+
+.tokkey-technical .tf-tab[aria-selected="true"] {
+background: rgba(74, 190, 24, 0.055);
+      color: #fff;
+}
+
+.tokkey-technical .tf-tab[aria-selected="true"]::after {
+content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--tf-green);
+      box-shadow: 0 0 12px rgba(74, 190, 24, 0.8);
+}
+
+.tokkey-technical .tf-tab__num {
+font: 500 14px/1 var(--tf-mono);
+      color: #5f5f67;
+      transition: color 0.2s ease;
+}
+
+.tokkey-technical .tf-tab[aria-selected="true"] .tf-tab__num {
+color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-tab__title {
+font-size: 19px; font-weight: 600; letter-spacing: -0.022em;
+}
+
+.tokkey-technical .tf-panel {
+display: none;
+      grid-template-columns: minmax(0, 1.42fr) minmax(0, 0.92fr);
+      min-height: 468px;
+}
+
+.tokkey-technical .tf-panel.is-active {
+display: grid; animation: tfFadeIn 0.26s ease;
+}
+
+@keyframes tfFadeIn {
+from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; }
+}
+
+.tokkey-technical .tf-vis {
+padding: 36px 42px;
+      border-right: 1px solid var(--tf-line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+      background: rgba(6, 7, 9, 0.5);
+}
+
+.tokkey-technical .tf-vis__bar {
+display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+}
+
+.tokkey-technical .tf-toggle {
+display: inline-flex;
+      padding: 4px;
+      border-radius: 999px;
+      border: 1px solid var(--tf-line-strong);
+      background: rgba(255, 255, 255, 0.035);
+      gap: 2px;
+}
+
+.tokkey-technical .tf-toggle__btn {
+border: 0;
+      border-radius: 999px;
+      padding: 9px 18px;
+      background: transparent;
+      color: var(--tf-muted);
+      font: 500 13.5px/1 var(--tf-sans);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+      white-space: nowrap;
+}
+
+.tokkey-technical .tf-toggle__btn:hover {
+color: #fff;
+}
+
+.tokkey-technical .tf-toggle__btn[aria-pressed="true"].is-green {
+background: var(--tf-green); color: #041200; font-weight: 600;
+}
+
+.tokkey-technical .tf-toggle__btn[aria-pressed="true"].is-warn {
+background: var(--tf-red); color: #1c0404; font-weight: 600;
+}
+
+.tokkey-technical .tf-vis__hint {
+font-size: 13.5px;
+      color: #90909a;
+}
+
+.tokkey-technical .tf-info {
+padding: 40px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 32px;
+}
+
+.tokkey-technical .tf-kpis {
+display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+}
+
+.tokkey-technical .tf-kpi {
+padding-left: 24px;
+      border-left: 1px solid var(--tf-line);
+}
+
+.tokkey-technical .tf-kpi:first-child {
+padding-left: 0; border-left: 0;
+}
+
+.tokkey-technical .tf-kpi__label {
+font-size: 14px;
+      color: #8f8f98;
+}
+
+.tokkey-technical .tf-kpi__val {
+margin-top: 10px;
+      font: 600 clamp(28px, 2.35vw, 40px)/1.06 var(--tf-sans);
+      letter-spacing: -0.035em;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-kpi--white .tf-kpi__val {
+color: #fff;
+}
+
+.tokkey-technical .tf-kpi--warn .tf-kpi__val {
+color: #ff9c9a;
+}
+
+.tokkey-technical .tf-kpi__sub {
+margin-top: 8px;
+      font: 400 13.5px/1.4 var(--tf-sans);
+      color: #8c8c96;
+      font-variant-numeric: tabular-nums;
+}
+
+.tokkey-technical .tf-bars {
+display: flex; flex-direction: column; gap: 18px;
+}
+
+.tokkey-technical .tf-bar-row {
+display: flex; flex-direction: column; gap: 8px;
+}
+
+.tokkey-technical .tf-bar-row__head {
+display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px;
+}
+
+.tokkey-technical .tf-bar-row__name {
+color: #dcdce2; font-weight: 500;
+}
+
+.tokkey-technical .tf-bar-row__num {
+font: 500 14px/1 var(--tf-mono); color: #fff; font-variant-numeric: tabular-nums;
+}
+
+.tokkey-technical .tf-bar-track {
+height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.08); overflow: hidden;
+}
+
+.tokkey-technical .tf-bar-fill {
+height: 100%; border-radius: 999px; background: linear-gradient(90deg, #35940f 0%, #4abe18 65%, #9cf27a 100%); transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tokkey-technical .tf-bar-fill--dim {
+background: linear-gradient(90deg, #42444a 0%, #6c6e78 100%);
+}
+
+.tokkey-technical .tf-copy h3 {
+margin: 0 0 12px;
+      font: 500 22px/1.28 var(--tf-sans);
+      letter-spacing: -0.02em;
+      color: #fff;
+}
+
+.tokkey-technical .tf-copy p {
+margin: 0;
+      font-size: 15.5px;
+      line-height: 1.66;
+      color: #a4a4ad;
+}
+
+.tokkey-technical .tf-subtle-note {
+padding-top: 20px;
+      border-top: 1px solid var(--tf-line);
+      font-size: 14px;
+      line-height: 1.62;
+      color: #909098;
+}
+
+.tokkey-technical .tf-subtle-note b {
+color: #e4e4ea; font-weight: 500;
+}
+
+.tokkey-technical .tf-matrix-wrap {
+flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+}
+
+.tokkey-technical .tf-matrix {
+display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px;
+}
+
+.tokkey-technical .tf-exp {
+padding: 20px 18px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(74, 190, 24, 0.36);
+      background: linear-gradient(180deg, rgba(74, 190, 24, 0.13) 0%, rgba(74, 190, 24, 0.03) 100%);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tokkey-technical .tf-exp.is-evicted {
+border-color: rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.02); opacity: 0.48;
+}
+
+.tokkey-technical .tf-exp__top {
+display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;
+}
+
+.tokkey-technical .tf-exp__id {
+font: 600 16px/1 var(--tf-mono); color: #fff;
+}
+
+.tokkey-technical .tf-exp.is-evicted .tf-exp__id {
+color: #96969f;
+}
+
+.tokkey-technical .tf-exp__loc {
+font: 500 11.5px/1 var(--tf-mono); letter-spacing: 0.06em; padding: 4px 8px; border-radius: 5px; background: rgba(74, 190, 24, 0.2); color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-exp.is-evicted .tf-exp__loc {
+background: rgba(255, 255, 255, 0.07); color: #94949d;
+}
+
+.tokkey-technical .tf-exp__meter {
+height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.09); overflow: hidden;
+}
+
+.tokkey-technical .tf-exp__meter i {
+display: block; height: 100%; border-radius: 999px; background: var(--tf-green); transition: background 0.35s ease;
+}
+
+.tokkey-technical .tf-exp.is-evicted .tf-exp__meter i {
+background: #62626c;
+}
+
+.tokkey-technical .tf-cutoff {
+display: flex; align-items: center; gap: 14px; height: 26px; opacity: 0.35; transition: opacity 0.35s ease;
+}
+
+.tokkey-technical .tf-cutoff.is-active {
+opacity: 1;
+}
+
+.tokkey-technical .tf-cutoff span {
+font: 500 13px/1 var(--tf-sans); color: var(--tf-green-2); white-space: nowrap;
+}
+
+.tokkey-technical .tf-cutoff::before, .tokkey-technical .tf-cutoff::after {
+content: ''; flex: 1; height: 1px; background: repeating-linear-gradient(90deg, var(--tf-green) 0 6px, transparent 6px 11px);
+}
+
+.tokkey-technical .tf-svg-box {
+flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 6px 0;
+}
+
+.tokkey-technical .tf-svg {
+display: block; width: 100%; height: auto;
+}
+
+.tokkey-technical .tf-flow-dash {
+stroke-dasharray: 5 5; animation: tfDash 1.4s linear infinite;
+}
+
+@keyframes tfDash {
+to { stroke-dashoffset: -20; }
+}
+
+.tokkey-technical .tf-bench-mini {
+display: flex; flex-direction: column; gap: 14px; padding-top: 22px; border-top: 1px solid var(--tf-line);
+}
+
+.tokkey-technical .tf-bench-mini__head {
+display: flex; justify-content: space-between; align-items: center; font-size: 13.5px; color: #90909a;
+}
+
+.tokkey-technical .tf-raw {
+border-top: 1px solid var(--tf-line); background: rgba(0, 0, 0, 0.38);
+}
+
+.tokkey-technical .tf-raw summary {
+display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 32px;
+      color: #a6a6ae;
+      font-size: 13px;
+      list-style: none;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+}
+
+.tokkey-technical .tf-raw summary::-webkit-details-marker {
+display: none;
+}
+
+.tokkey-technical .tf-raw summary:hover {
+background: rgba(255, 255, 255, 0.02); color: #fff;
+}
+
+.tokkey-technical .tf-raw summary:focus-visible {
+outline: 2px solid var(--tf-green); outline-offset: -2px;
+}
+
+.tokkey-technical .tf-raw__toggle {
+font: 500 11px/1 var(--tf-mono); letter-spacing: 0.08em; text-transform: uppercase; color: #7e7e86; display: inline-flex; align-items: center; gap: 6px;
+}
+
+.tokkey-technical .tf-raw[open] .tf-raw__toggle {
+color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-raw__toggle::after {
+content: '+'; font-size: 14px; line-height: 1;
+}
+
+.tokkey-technical .tf-raw[open] .tf-raw__toggle::after {
+content: '−';
+}
+
+.tokkey-technical .tf-raw[open] summary {
+border-bottom: 1px solid var(--tf-line); color: #fff;
+}
+
+.tokkey-technical .tf-raw__body {
+display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; padding: 26px 32px 28px; background: rgba(8, 9, 11, 0.72);
+}
+
+.tokkey-technical .tf-raw__body ul {
+margin: 0; padding: 0 0 0 16px; color: #93939b; font-size: 12.5px; line-height: 1.65;
+}
+
+.tokkey-technical .tf-raw__body li {
+margin-bottom: 7px;
+}
+
+.tokkey-technical .tf-raw__body li:last-child {
+margin-bottom: 0;
+}
+
+.tokkey-technical .tf-raw__body b {
+color: #dcdce2; font-weight: 500;
+}
+
+.tokkey-technical .tf-raw__table {
+width: 100%; align-self: start; border-collapse: collapse;
+}
+
+.tokkey-technical .tf-raw__table th, .tokkey-technical .tf-raw__table td {
+padding: 8px 10px; border-top: 1px solid var(--tf-line); text-align: left; font-size: 12px;
+}
+
+.tokkey-technical .tf-raw__table thead th {
+border-top: 0; padding-top: 0; color: #76767e; font: 500 9.5px/1 var(--tf-mono); letter-spacing: 0.1em; text-transform: uppercase;
+}
+
+.tokkey-technical .tf-raw__table td {
+color: #a8a8b0; font-variant-numeric: tabular-nums;
+}
+
+.tokkey-technical .tf-raw__table td:first-child {
+color: #e2e2e8;
+}
+
+.tokkey-technical .tf-raw__table tr.is-tk td {
+color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-keystrip {
+margin-top: 72px;
+      display: grid;
+      grid-template-columns: 350px minmax(0, 1fr);
+      border: 1px solid var(--tf-line);
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.032) 0%, rgba(255, 255, 255, 0.01) 100%);
+      overflow: hidden;
+}
+
+.tokkey-technical .tf-keystrip__media {
+display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 44px 36px;
+      border-right: 1px solid var(--tf-line);
+      background: radial-gradient(85% 75% at 50% 46%, #1c1e22 0%, #0f1013 56%, #070709 100%);
+}
+
+.tokkey-technical .tf-keystrip__media img {
+display: block;
+      width: 244px;
+      max-width: 100%;
+      height: auto;
+      filter: drop-shadow(0 28px 42px rgba(0, 0, 0, 0.88));
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tokkey-technical .tf-keystrip:hover .tf-keystrip__media img {
+transform: translateY(-4px) scale(1.025);
+}
+
+.tokkey-technical .tf-keystrip__body {
+padding: 48px 56px 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 36px;
+}
+
+.tokkey-technical .tf-keystrip__title {
+display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 0.24em;
+      margin: 0;
+      font: 300 clamp(26px, 2.35vw, 40px)/1.2 var(--tf-sans);
+      letter-spacing: -0.03em;
+      color: #808080;
+}
+
+.tokkey-technical .tf-keystrip__title b {
+font-weight: 600; color: #fff;
+}
+
+.tokkey-technical .tf-term-pill {
+display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      height: 1.54em;
+      padding: 0 0.65em;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      color: #d6d6dc;
+      font: 500 0.44em/1 var(--tf-mono);
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+      vertical-align: middle;
+}
+
+.tokkey-technical .tf-term-pill s {
+text-decoration: line-through;
+      text-decoration-color: rgba(255, 110, 110, 0.92);
+      text-decoration-thickness: 1.8px;
+      color: #cfcfd6;
+}
+
+.tokkey-technical .tf-term-pill i {
+flex: none;
+      display: inline-block;
+      width: 0.5em;
+      height: 1.05em;
+      border-radius: 1px;
+      background: var(--tf-green);
+      box-shadow: 0 0 10px rgba(74, 190, 24, 0.85);
+      animation: tfCaret 1.15s ease-in-out infinite;
+}
+
+@keyframes tfCaret {
+0%, 45%, 100% { opacity: 1; } 55%, 85% { opacity: 0.16; }
+}
+
+.tokkey-technical .tf-ollama-note {
+margin: 16px 0 0;
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: #9e9ea6;
+      max-width: 680px;
+}
+
+.tokkey-technical .tf-ollama-note b {
+color: #f5f5f7; font-weight: 500;
+}
+
+.tokkey-technical .tf-pillars {
+display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px;
+}
+
+.tokkey-technical .tf-pillar {
+position: relative; padding-left: 18px;
+}
+
+.tokkey-technical .tf-pillar::before {
+content: '';
+      position: absolute;
+      left: 0;
+      top: 4px;
+      bottom: 4px;
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(74, 190, 24, 0.7) 0%, rgba(255, 255, 255, 0.06) 100%);
+}
+
+.tokkey-technical .tf-pillar h4 {
+margin: 0 0 8px;
+      font: 500 15.5px/1.3 var(--tf-sans);
+      color: #f5f5f7;
+}
+
+.tokkey-technical .tf-pillar p {
+margin: 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: #94949c;
+}
+
+.tokkey-technical .tf-keystrip__foot {
+padding-top: 24px;
+      border-top: 1px solid var(--tf-line);
+}
+
+.tokkey-technical .tf-deepdive {
+display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.2s ease;
+}
+
+.tokkey-technical .tf-deepdive:hover {
+color: var(--tf-green-2);
+}
+
+.tokkey-technical .tf-deepdive svg {
+transition: transform 0.25s ease;
+}
+
+.tokkey-technical .tf-deepdive:hover svg {
+transform: translateX(4px);
+}
+
+@media (max-width: 1180px) {
+.tokkey-technical .bp-grid, .tokkey-technical .tf-panel, .tokkey-technical .tf-keystrip {
+grid-template-columns: 1fr;
+}
+
+.tokkey-technical .bp-rail {
+display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.tokkey-technical .tf-vis {
+border-right: 0; border-bottom: 1px solid var(--tf-line);
+}
+
+.tokkey-technical .tf-keystrip__media {
+border-right: 0; border-bottom: 1px solid var(--tf-line); padding: 36px 24px;
+}
+}
+
+@media (max-width: 1023px) {
+.tokkey-technical .tk-wrap {
+width: calc(100% - 32px);
+}
+
+.tokkey-technical .tk-divider {
+margin-bottom: 48px;
+}
+
+.tokkey-technical .bp-sec {
+padding: 20px 0 68px;
+}
+
+.tokkey-technical .bp-rail {
+grid-template-columns: 1fr;
+}
+
+.tokkey-technical .bp-frame__stage {
+overflow-x: auto; padding: 18px 14px;
+}
+
+.tokkey-technical .bp-svg {
+min-width: 620px;
+}
+
+.tokkey-technical .tf-sec {
+padding: 16px 0 88px;
+}
+
+.tokkey-technical .tf-tabs {
+grid-template-columns: 1fr;
+}
+
+.tokkey-technical .tf-tab {
+border-right: 0; border-bottom: 1px solid var(--tf-line); padding: 16px 20px;
+}
+
+.tokkey-technical .tf-tab:last-child {
+border-bottom: 0;
+}
+
+.tokkey-technical .tf-tab[aria-selected="true"]::after {
+left: 0; right: auto; top: 0; bottom: 0; width: 3px; height: auto;
+}
+
+.tokkey-technical .tf-vis, .tokkey-technical .tf-info {
+padding: 24px 20px;
+}
+
+.tokkey-technical .tf-matrix {
+grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.tokkey-technical .tf-raw summary {
+padding: 14px 20px;
+}
+
+.tokkey-technical .tf-raw__body {
+grid-template-columns: 1fr; padding: 20px; gap: 20px;
+}
+
+.tokkey-technical .tf-keystrip {
+margin-top: 48px;
+}
+
+.tokkey-technical .tf-keystrip__body {
+padding: 28px 22px; gap: 28px;
+}
+
+.tokkey-technical .tf-pillars {
+grid-template-columns: 1fr; gap: 22px;
+}
+}
+
+@media (max-width: 480px) {
+.tokkey-technical .tf-kpis {
+gap: 16px;
+}
+
+.tokkey-technical .tf-kpi {
+padding-left: 16px;
+}
+
+.tokkey-technical .tf-kpi__val {
+font-size: clamp(24px, 7vw, 32px);
+}
+}
+
+@media (prefers-reduced-motion: reduce) {
+.tokkey-technical *, .tokkey-technical *::before, .tokkey-technical *::after {
+animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+}
+}
+
+.tokkey-technical .tf-panel[hidden] { display: none; }
+.tokkey-technical .tf-panel:focus-visible, .tokkey-technical .tf-toggle__btn:focus-visible, .tokkey-technical .tf-deepdive:focus-visible { outline: 2px solid var(--tf-green); outline-offset: 3px; }
+.tokkey-technical .bp-grid > *, .tokkey-technical .tf-panel > *, .tokkey-technical .tf-raw__body > * { min-width: 0; }
+.tokkey-technical .tf-raw__table { table-layout: fixed; }
+.tokkey-technical .tf-raw__table th:first-child { width: 46%; }
+.tokkey-technical .tf-exp { transition-property: background, border-color, opacity; }
+.tokkey-technical .is-offscreen .bp-dash, .tokkey-technical .is-offscreen .tf-flow-dash, .tokkey-technical .is-offscreen .tf-term-pill i { animation-play-state: paused; }
+@media (max-width: 480px) {
+ .tokkey-technical .tf-toggle { flex-wrap: wrap; max-width: 100%; border-radius: 18px; }
+ .tokkey-technical .tf-toggle__btn { flex: 1 1 125px; white-space: normal; line-height: 1.3; min-height: 40px; }
+ .tokkey-technical .tf-cutoff { height: auto; min-height: 26px; }
+ .tokkey-technical .tf-cutoff span { white-space: normal; text-align: center; line-height: 1.4; }
+ .tokkey-technical .tf-bar-row__head { flex-wrap: wrap; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+ .tokkey-technical .bp-dash, .tokkey-technical .tf-flow-dash, .tokkey-technical .tf-term-pill i { animation: none; }
+ .tokkey-technical .tf-panel.is-active { animation: none; }
+ .tokkey-technical .tf-keystrip:hover .tf-keystrip__media img { transform: none; }
+}
+{% endstylesheet %}

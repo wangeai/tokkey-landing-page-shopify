@@ -1,5 +1,18 @@
 # Theme authoring guide
 
+## Tokkey redesign baseline
+
+For the current website redesign, use `origin/master` as the source baseline.
+On 2026-12-03 it was verified at `b306e2fc860dab7780087d97d56e0e9f35609e02`.
+The repository default `main` is older and omits four published hardware sections;
+do not infer the correct design baseline from the default branch alone.
+The design work started on `design/website-redesign`; the reviewed handoff branch is
+`design/homepage-redesign-2026-12-04`. For this handoff, incorporate the latest
+`origin/master` (`7321886c5ac937c692dade7e1b1554573b3ec630`) before opening the PR.
+Push design changes only to the handoff branch. Do not push or merge into `main` or `master`.
+Compare the rendered page with `https://tokkey.ai/`, including all sections,
+before claiming parity. `preview/` contains local-only tooling, not theme runtime.
+
 Use this guide when editing this theme. It describes the technical contracts for
 layouts, templates, sections, blocks, snippets, settings, styles, and components.
 Read every file involved in a change, and verify examples and APIs against current

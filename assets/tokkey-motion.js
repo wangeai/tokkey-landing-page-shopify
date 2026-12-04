@@ -1,6 +1,6 @@
 /**
  * Page-wide motion for the Tokkey homepage (snippets/tokkey-motion.liquid):
- * - inertial wheel scrolling on desktop, so the page glides and settles instead of stepping;
+ * - native browser scrolling, keeping wheel, trackpad, keyboard and touch input responsive;
  * - a thin scroll-progress line under the nav;
  * - headlines that rise in word by word, and cards that lift in, as they enter the viewport;
  * - numbers that count up ([data-tk-count]) the first time they are seen;
@@ -8,92 +8,6 @@
  * Everything is skipped or shown in its final state when the visitor prefers reduced motion.
  */
 const TK_REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-/**
- * Wheel input sets a target; the page eases toward it each frame. Native scroll stays the source of truth
- * (scrollbar, keys, anchors and touch keep working, and scroll-linked sections still read window.scrollY).
- */
-class TokkeyInertiaScroll {
-  /** Fraction of the remaining distance covered per 60 fps frame; lower is heavier */
-  static EASE = 0.085;
-
-  constructor() {
-    this.target = scrollY;
-    this.current = scrollY;
-    this.running = false;
-    this.last = 0;
-    addEventListener('wheel', (e) => this.onWheel(e), { passive: false });
-    addEventListener('scroll', () => this.onScroll(), { passive: true });
-    addEventListener('resize', () => this.sync());
-  }
-
-  get max() {
-    return document.documentElement.scrollHeight - innerHeight;
-  }
-
-  sync() {
-    this.target = this.current = scrollY;
-  }
-
-  /** True when the wheel should go to a nested scroller, a zoom gesture or a locked page instead */
-  passThrough(e) {
-    if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return true;
-    if (getComputedStyle(document.documentElement).overflowY === 'hidden') return true;
-    for (let el = e.target; el && el !== document.body; el = el.parentElement) {
-      if (el.closest?.('[data-tk-native-scroll]')) return true;
-      if (el.scrollHeight > el.clientHeight + 1) {
-        const oy = getComputedStyle(el).overflowY;
-        if (oy === 'auto' || oy === 'scroll') {
-          const down = e.deltaY > 0;
-          if ((down && el.scrollTop + el.clientHeight < el.scrollHeight - 1) || (!down && el.scrollTop > 0)) return true;
-        }
-      }
-    }
-    return false;
-  }
-
-  onWheel(e) {
-    if (this.passThrough(e)) return;
-    e.preventDefault();
-    const unit = e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1;
-    if (!this.running) this.sync();
-    this.target = Math.max(0, Math.min(this.max, this.target + e.deltaY * unit));
-    if (!this.running) {
-      this.running = true;
-      this.last = performance.now();
-      requestAnimationFrame((t) => this.tick(t));
-    }
-  }
-
-  /** Scrolling we did not cause (scrollbar drag, keys, anchor jump) takes over */
-  onScroll() {
-    if (!this.running) this.sync();
-  }
-
-  /** True when the page is no longer where the last frame left it */
-  moved() {
-    return Math.abs(scrollY - this.current) > 3;
-  }
-
-  tick(now) {
-    if (!this.running) return;
-    if (this.moved()) {
-      this.running = false;
-      return this.sync();
-    }
-    const dt = Math.min(64, now - this.last);
-    this.last = now;
-    const k = 1 - Math.pow(1 - TokkeyInertiaScroll.EASE, dt / 16.667);
-    this.current += (this.target - this.current) * k;
-    if (Math.abs(this.target - this.current) < 0.4) {
-      this.current = this.target;
-      this.running = false;
-    }
-    // Keep the fractional position; scrollY is rounded to device pixels and would stall tiny steps
-    window.scrollTo({ top: this.current, behavior: 'instant' });
-    if (this.running) requestAnimationFrame((t) => this.tick(t));
-  }
-}
 
 /** Splits a headline's plain words into masked spans so they can rise in one after another */
 function tkSplitWords(heading) {
@@ -160,7 +74,6 @@ class TokkeyMotion extends HTMLElement {
 
   connectedCallback() {
     document.documentElement.classList.add('tk-motion');
-    if (!TK_REDUCED && matchMedia('(hover: hover) and (pointer: fine)').matches) new TokkeyInertiaScroll();
     this.progress();
     this.reveal();
     this.spotlights();

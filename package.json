@@ -1,0 +1,22 @@
+{
+  "name": "tokkey-theme-workspace",
+  "private": true,
+  "description": "Local development tools for the Tokkey Shopify theme",
+  "scripts": {
+    "preview": "node preview/server.mjs",
+    "preview:sync": "node preview/sync-media.mjs",
+    "preview:check": "node preview/check.mjs",
+    "theme:dev": "shopify theme dev",
+    "theme:check": "shopify theme check",
+    "theme:info": "shopify theme info"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "packageManager": "pnpm@11.25.0",
+  "devDependencies": {
+    "@shopify/cli": "5.2.0",
+    "liquidjs": "10.31.0",
+    "playwright-core": "1.65.2"
+  }
+}

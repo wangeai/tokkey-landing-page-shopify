@@ -28,9 +28,7 @@
     <div class="lb-aura" aria-hidden="true"></div>
 
     <header class="lb-head">
-      <p class="lb-eye"><i></i>CASE 01 · CREATE &amp; BUILD</p>
       <h2 class="lb-h" id="lb-title" data-tk-words><span>One</span> <span>prompt.</span> <b>A</b> <b>whole</b> <b>game.</b><br><span>Written</span> <span>offline</span> <span>by</span> <span>a</span> <b>125B</b> <span>model</span><i>.</i></h2>
-      <p class="lb-sub">The kind of build you'd hand to Claude in the cloud. Here it runs on Tokkey, on a 48GB Mac, with Wi-Fi switched off.</p>
     </header>
 
     <dl class="lb-stats">
@@ -96,17 +94,16 @@
       </div>
     </div>
 
-    <div class="lb-vs" role="table" aria-label="Frontier cloud model compared with Tokkey">
+    <div class="lb-vs" role="table" aria-label="Cloud inference compared with Tokkey local inference">
       <div class="lb-vs-row lb-vs-head" role="row">
-        <span role="columnheader"></span>
-        <span role="columnheader">Frontier cloud model<small>Claude-class</small></span>
-        <span role="columnheader" class="lb-vs-tk">Tokkey · local 125B<small>on your Mac</small></span>
+        <span role="columnheader" aria-label="Comparison"></span>
+        <span role="columnheader">Cloud inference</span>
+        <span role="columnheader" class="lb-vs-tk">Tokkey · local 125B</span>
       </div>
-      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Complete, playable game from one prompt</span><span role="cell" class="lb-yes">Yes</span><span role="cell" class="lb-yes">Yes</span></div>
-      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">1,500+ lines in a single file, no libraries</span><span role="cell" class="lb-yes">Yes</span><span role="cell" class="lb-yes">Yes</span></div>
-      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Works with Wi-Fi off</span><span role="cell" class="lb-no">No</span><span role="cell" class="lb-yes">Yes</span></div>
-      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Your prompt and code leave your Mac</span><span role="cell" class="lb-no">Every request</span><span role="cell" class="lb-yes">Never</span></div>
-      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Cost of each build</span><span role="cell" class="lb-meh">Metered per token</span><span role="cell" class="lb-yes lb-big">$0</span></div>
+      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">1,500+ lines. One file. No libraries.</span><span role="cell" class="lb-yes">Yes</span><span role="cell" class="lb-yes">Yes</span></div>
+      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Where your code is processed</span><span role="cell" class="lb-meh">On remote servers</span><span role="cell" class="lb-yes">On your Mac</span></div>
+      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Keep building without internet</span><span role="cell" class="lb-no">Requires a connection</span><span role="cell" class="lb-yes">Works offline after setup</span></div>
+      <div class="lb-vs-row" role="row" data-tk-reveal><span role="rowheader">Generate, revise, repeat</span><span role="cell" class="lb-meh">Subject to service pricing</span><span role="cell" class="lb-yes">No per-token API fees</span></div>
     </div>
   </tokkey-local-build>
 </section>
@@ -151,22 +148,6 @@
     max-width: 1100px;
   }
 
-  .lb-eye {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin: 0 0 28px;
-    font: 500 13px/1 var(--lb-mono);
-    letter-spacing: 0.14em;
-    color: #8a8a8a;
-  }
-
-  .lb-eye i {
-    width: 28px;
-    height: 1px;
-    background: #555;
-  }
-
   .lb-h {
     margin: 0;
     font: 300 clamp(34px, 3.26vw, 62.638px)/1.14 Geist, Inter, sans-serif;
@@ -199,14 +180,6 @@
     to {
       background-position: 100% 0;
     }
-  }
-
-  .lb-sub {
-    max-width: 640px;
-    margin: 28px 0 0;
-    font-size: 18px;
-    line-height: 1.55;
-    color: #9a9a9a;
   }
 
   /* Stat strip */
@@ -818,21 +791,17 @@
     color: #fff;
   }
 
-  .lb-vs-head small {
-    display: block;
-    margin-top: 6px;
-    font: 500 11px/1 var(--lb-mono);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #666;
-  }
-
   .lb-vs-tk {
     color: var(--lb-g);
   }
 
   .lb-vs-row [role='rowheader'] {
     color: #e6e6e6;
+  }
+
+  .lb-vs-row > [role='cell'] {
+    min-width: 0;
+    line-height: 1.5;
   }
 
   .lb-yes,
@@ -867,12 +836,6 @@
     color: #fff;
   }
 
-  .lb-big {
-    font-size: 24px;
-    font-weight: 600;
-    color: var(--lb-g) !important;
-  }
-
   @media (max-width: 1023px) {
     .lb-sec {
       padding-block: 80px 72px;
@@ -881,10 +844,6 @@
     .lb-c {
       width: auto;
       padding: 0 16px;
-    }
-
-    .lb-sub {
-      font-size: 16px;
     }
 
     .lb-stats {
@@ -965,10 +924,6 @@
 
   .lb-h {
     font: 300 clamp(32px, 3.26vw, 62.638px)/1.22 Geist, Inter, sans-serif;
-  }
-
-  .lb-sub {
-    font-family: Inter, sans-serif;
   }
 
   .lb-btn {
@@ -1054,15 +1009,6 @@
   .lb-vs-head .lb-vs-tk {
     font-weight: 600;
     color: #fff;
-  }
-
-  .lb-vs-head small {
-    font-family: 'Geist Mono', 'Commit Mono', ui-monospace, monospace;
-    color: #5c5c58;
-  }
-
-  .lb-vs-head .lb-vs-tk small {
-    color: #8a8a86;
   }
 
   .lb-vs-row > [role='cell']:nth-child(2) {
