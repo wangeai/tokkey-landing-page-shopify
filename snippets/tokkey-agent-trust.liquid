@@ -1,8 +1,8 @@
 {% doc %}
   Renders "You decide what leaves.": the three privacy modes (Local only, Ask first, Cloud allowed) with
   what each allows, a phone approval card that can be sent or rejected, the three remote steps, and the
-  unplug band ("Pull the key. New sends stop."). Mode wording follows the PRD: Local only never falls
-  back to the cloud, and sending always needs approval. Render it before tokkey-cost-compare.
+  unplug band ("Pull the key. New sends stop."). In every mode sending needs approval, and Local only
+  never falls back to the cloud. Render it before tokkey-cost-compare.
   Styles live in assets/tokkey-agent.css; the mode switch and approval card in assets/tokkey-agent.js.
 
   @example

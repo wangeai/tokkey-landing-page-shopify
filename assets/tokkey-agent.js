@@ -28,8 +28,7 @@
     });
   });
 
-  /* Each mode's wording follows the PRD: Local only never falls back to the cloud,
-     and sending always needs an approval */
+  /* In every mode sending needs an approval, and Local only never falls back to the cloud */
   const MODES = {
     local: {
       say: 'Everything stays on this Mac. Cloud models and web tools are off for the task, even if it gets hard.',
