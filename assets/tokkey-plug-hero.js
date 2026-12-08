@@ -61,11 +61,10 @@ class TokkeyPlugHero extends HTMLElement {
       ml: el.parentElement.dataset.ml,
       dy: +(el.parentElement.dataset.dy || 0),
     }));
-    this.keys = ['far', 'laptop', 'front'].map((k) => ({
+    this.keys = ['laptop', 'front'].map((k) => ({
       k,
       level: 0,
       glow: [...this.querySelectorAll(`.x-kg[data-key="${k}"]`)],
-      dim: [...this.querySelectorAll(`.x-kd[data-key="${k}"]`)],
     }));
 
     this.scale = 1;
@@ -76,6 +75,8 @@ class TokkeyPlugHero extends HTMLElement {
     this.unfoldDone = false;
     this.visible = false;
     this.rafId = 0;
+    this.sceneSettled = false;
+    this.lastScroll = -Infinity;
 
     // Start fetching the flicker fonts now; browsers otherwise wait until a face is first used
     this.fontsReady = this.loadFlickerFonts();
@@ -84,6 +85,7 @@ class TokkeyPlugHero extends HTMLElement {
     this.unfold(0);
     this.fit();
     window.addEventListener('resize', () => this.fit(), { signal });
+    window.addEventListener('scroll', () => { this.lastScroll = performance.now(); }, { passive: true, signal });
 
     // Pointer parallax on desktop only
     if (matchMedia('(hover: hover)').matches && !this.reducedMotion) {
@@ -124,6 +126,7 @@ class TokkeyPlugHero extends HTMLElement {
       fx = this.shiftX * this.scale;
     }
     this.stage.style.transform = `translate(calc(-50% + ${fx}px), -50%) scale(${this.scale})`;
+    this.layoutDirty = true;
   }
 
   /** Runs the render loop only while on screen; the timeline is clock-based so it catches up on scroll-in */
@@ -189,6 +192,8 @@ class TokkeyPlugHero extends HTMLElement {
   drawDots(t, lit) {
     const ctx = this.dotsCtx;
     if (!ctx || (this.reducedMotion && this.lastDraw)) return;
+    // Ambient canvas work can wait while the browser is moving the page.
+    if (performance.now() - this.lastScroll < 120) return;
     if (t - this.lastDraw < 1 / 30) return; // 30 fps is plenty for ambient motion
     this.lastDraw = t;
 
@@ -227,26 +232,32 @@ class TokkeyPlugHero extends HTMLElement {
     const elapsed = now - this.t0;
     if (!this.phone) this.animateScene(now, elapsed);
 
-    // Headline: pulled in front of the devices and scaled back to its design size
-    const Z = TokkeyPlugHero.HEADLINE_Z;
-    const mag = P / (P - Z);
-    const centreY = this.headline.offsetTop + this.headline.offsetHeight / 2;
-    const hy = (centreY - oy) * (1 / mag - 1);
-    if (this.phone) {
-      // Phones are flat: the same projection reduces to a shift and scale about the vanishing point
-      const f = P / (P - Z * this.scale);
-      const ty = oy + (centreY + hy - oy) * f - centreY;
-      this.headline.style.transform = `translate(${-this.shiftX}px, ${ty}px) scale(${f / mag})`;
-    } else {
-      this.headline.style.transform = `translate3d(${-this.shiftX}px, ${hy}px, ${Z}px) scale(${1 / mag})`;
+    // Projection only changes on resize or a headline font change, not on every scroll frame.
+    if (this.layoutDirty) {
+      const Z = TokkeyPlugHero.HEADLINE_Z;
+      const mag = P / (P - Z);
+      const centreY = this.headline.offsetTop + this.headline.offsetHeight / 2;
+      const hy = (centreY - oy) * (1 / mag - 1);
+      if (this.phone) {
+        const f = P / (P - Z * this.scale);
+        const ty = oy + (centreY + hy - oy) * f - centreY;
+        this.headline.style.transform = `translate(${-this.shiftX}px, ${ty}px) scale(${f / mag})`;
+      } else {
+        this.headline.style.transform = `translate3d(${-this.shiftX}px, ${hy}px, ${Z}px) scale(${1 / mag})`;
+      }
+      this.layoutDirty = false;
+      this.ctaNeedsLayout = true;
     }
 
     // CTA sits under the headline's bottom edge and fades in after the words land
     if (this.cta) {
-      const pinRect = this.pin.getBoundingClientRect();
-      const hlRect = this.headline.getBoundingClientRect();
+      if (this.ctaNeedsLayout) {
+        const pinRect = this.pin.getBoundingClientRect();
+        const hlRect = this.headline.getBoundingClientRect();
+        this.cta.style.top = `${hlRect.bottom - pinRect.top + 28}px`;
+        this.ctaNeedsLayout = false;
+      }
       const o = this.reducedMotion ? 1 : clamp((elapsed - 1300) / 700, 0, 1);
-      this.cta.style.top = `${hlRect.bottom - pinRect.top + 28}px`;
       this.cta.style.opacity = o.toFixed(3);
       this.cta.style.pointerEvents = o > 0.5 ? 'auto' : 'none';
     }
@@ -275,47 +286,45 @@ class TokkeyPlugHero extends HTMLElement {
     }
 
     // Camera holds still; only a slight tilt with the pointer
-    this.mouse.x = lerp(this.mouse.x, this.mouse.tx, 0.06);
-    this.mouse.y = lerp(this.mouse.y, this.mouse.ty, 0.06);
-    this.cam.style.transform = `rotateY(${this.mouse.x * 2.2}deg) rotateX(${-this.mouse.y * 1.6}deg)`;
-
-    for (const { el, z, k } of this.layers) {
-      // Compensate scale so every layer matches the design frame at rest; near layers start further back
-      const comp = (P - z) / P;
-      const zi = z - (1 - introEased) * (z > 0 ? 520 : 180);
-      let x = 0;
-      let y = 0;
-      let opacity = 1;
-      let blur = 0;
-      if (k === 'front') {
-        x = -(1 - introEased) * 180;
-        y = (1 - introEased) * 120;
-      }
-      if (k === 'laptop') {
-        x = (1 - introEased) * 220;
-        y = -(1 - introEased) * 60;
-      }
-      if (k === 'far') {
-        opacity = clamp(intro * 1.6, 0, 1);
-        blur = 4;
-      }
-      if (k === 'bg' || k === 'dots') opacity = lerp(0.4, 1, introEased);
-      el.style.transform = `translate3d(${x}px, ${y}px, ${zi}px) scale(${comp})`;
-      el.style.opacity = opacity;
-      el.style.filter = blur ? `blur(${blur}px)` : 'none';
+    if (Math.abs(this.mouse.x - this.mouse.tx) > 0.001 || Math.abs(this.mouse.y - this.mouse.ty) > 0.001) {
+      this.mouse.x = lerp(this.mouse.x, this.mouse.tx, 0.06);
+      this.mouse.y = lerp(this.mouse.y, this.mouse.ty, 0.06);
+      this.cam.style.transform = `rotateY(${this.mouse.x * 2.2}deg) rotateX(${-this.mouse.y * 1.6}deg)`;
+      this.ctaNeedsLayout = true;
     }
 
-    // Key lights: the three Tokkeys power on one after another once the intro lands, smoothed over time
+    if (!this.sceneSettled) {
+      for (const { el, z, k } of this.layers) {
+        // Compensate scale so every layer matches the design frame at rest; near layers start further back
+        const comp = (P - z) / P;
+        const zi = z - (1 - introEased) * (z > 0 ? 520 : 180);
+        let x = 0;
+        let y = 0;
+        let opacity = 1;
+        if (k === 'front') {
+          x = -(1 - introEased) * 180;
+          y = (1 - introEased) * 120;
+        }
+        if (k === 'laptop') {
+          x = (1 - introEased) * 220;
+          y = -(1 - introEased) * 60;
+        }
+        if (k === 'bg' || k === 'dots') opacity = lerp(0.4, 1, introEased);
+        el.style.transform = `translate3d(${x}px, ${y}px, ${zi}px) scale(${comp})`;
+        el.style.opacity = opacity;
+      }
+    }
+    if (intro >= 1) this.sceneSettled = true;
+
+    // Key lights: the two Tokkeys power on one after another once the intro lands, smoothed over time
     const dt = this.lastT ? Math.min(0.1, (now - this.lastT) / 1000) : 0.016;
     this.lastT = now;
     this.keys.forEach((key, i) => {
       const on = this.reducedMotion || elapsed >= TokkeyPlugHero.KEYS_ON + i * TokkeyPlugHero.KEYS_STAGGER;
       const target = on ? 1 : 0;
       key.level += (target - key.level) * (1 - Math.exp(-dt * 5));
-      const glow = (key.level * (key.k === 'far' ? 0.6 : 1)).toFixed(3);
-      const dim = (1 - key.level).toFixed(3);
+      const glow = key.level.toFixed(3);
       for (const e of key.glow) e.style.opacity = glow;
-      for (const e of key.dim) e.style.opacity = dim;
     });
     this.drawDots(now / 1000, Math.max(...this.keys.map((key) => key.level)));
   }
@@ -337,6 +346,7 @@ class TokkeyPlugHero extends HTMLElement {
       const style = this.ai.style;
       if (i >= faces.length) {
         style.fontFamily = style.fontStyle = style.fontWeight = style.letterSpacing = '';
+        this.layoutDirty = true;
         return;
       }
       const [family, fontStyle, weight, spacing] = faces[i];
@@ -344,6 +354,7 @@ class TokkeyPlugHero extends HTMLElement {
       style.fontStyle = fontStyle;
       style.fontWeight = weight;
       style.letterSpacing = spacing;
+      this.layoutDirty = true;
       this.flickerTimer = setTimeout(step, TokkeyPlugHero.FLICKER_DURATIONS[i++]);
     };
     this.flickerTimer = setTimeout(step, 1700);

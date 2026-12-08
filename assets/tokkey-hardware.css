@@ -1,7 +1,7 @@
 /*
  * Hardware blocks on the Tokkey homepage. Each block continues the homepage section it sits under:
  *   snippets/tokkey-hw-footage.liquid  after "Meet Tokkey"            (footage slots)
- *   snippets/tokkey-hw-inside.liquid   after "Run bigger AI models"   (anatomy, scheduling die, memory budget)
+ *   snippets/tokkey-hw-inside.liquid   after "Run bigger AI models"   (scheduling die, memory budget)
  *   snippets/tokkey-hw-why.liquid      after "Local AI. Just plug in." (why not just software, measured runs)
  *   snippets/tokkey-hw-specs.liquid    at the end of the page        (specification sheet, memory matrix)
  * Loaded once by sections/tokkey-landing.liquid. Behaviour lives in assets/tokkey-hardware.js.
@@ -361,7 +361,7 @@
   grid-template-columns: 1.45fr 0.55fr;
   gap: 20px;
   align-items: start;
-  margin-top: 96px;
+  margin-top: 0;
 }
 
 .hw-sched__head {
@@ -952,7 +952,6 @@
   .hw-h { font-size: clamp(27px, 7.4vw, 36px); }
   .hw-h--lg { font-size: clamp(29px, 8vw, 40px); }
   .hw-lede { font-size: 15px; }
-  .hw-sched { margin-top: 64px; }
   .hw-steps { grid-template-columns: 1fr; }
   .hw-budget__head { flex-direction: column; align-items: flex-start; }
   .hw-budget__nums { grid-template-columns: 1fr; gap: 14px; }

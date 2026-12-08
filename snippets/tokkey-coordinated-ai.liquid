@@ -37,7 +37,7 @@
     <svg class="c6-dots" viewBox="0 0 429 125" aria-hidden="true"><circle cx="2.5" cy="2.5" r="2.5" fill="#CEE6F5"/><circle cx="122.5" cy="49.5" r="2.5" fill="#CEE6F5"/><circle cx="426.5" cy="122.5" r="2.5" fill="#CEE6F5"/></svg>
     {%- comment -%} Columns only lay out the stacked mobile view; on desktop they are display: contents {%- endcomment -%}
     <div class="c6-col">
-      <div class="c6-co c6-c1"><div class="t"><em><span class="c6-dt">TK</span><span class="c6-mb">01</span></em><b>Tokkey</b></div><p>Decides what runs where <br>on your Mac.</p></div>
+      <div class="c6-co c6-c1"><div class="t"><em><span class="c6-dt">TK</span><span class="c6-mb">01</span></em><b>Tokkey</b></div><p>Delivers the TokenFlow engine <br>&amp; Metal kernels.</p></div>
       <div class="c6-co c6-c4"><div class="t"><em>03</em><b>Local storage</b></div><p>Stores the whole model.</p></div>
       <div class="c6-seg c6-ls" aria-hidden="true"><div><s style="--d:0.00s"></s><s style="--d:0.02s"></s><s style="--d:0.04s"></s><s style="--d:0.06s"></s><s style="--d:0.08s"></s><s style="--d:0.10s"></s><s style="--d:0.12s"></s><s style="--d:0.14s"></s></div><div><s style="--d:0.16s"></s><s class="g" style="--d:0.18s"></s><s class="g" style="--d:0.20s"></s><s class="g" style="--d:0.22s"></s><s class="g" style="--d:0.24s"></s><s class="g" style="--d:0.26s"></s><s class="g" style="--d:0.28s"></s><s style="--d:0.30s"></s></div><div><s style="--d:0.32s"></s><s style="--d:0.34s"></s><s style="--d:0.36s"></s><s style="--d:0.38s"></s><s style="--d:0.40s"></s><s style="--d:0.42s"></s><s style="--d:0.44s"></s><s style="--d:0.46s"></s></div><div><s style="--d:0.48s"></s><s style="--d:0.50s"></s><s style="--d:0.52s"></s><s style="--d:0.54s"></s><s style="--d:0.56s"></s><s style="--d:0.58s"></s><s style="--d:0.60s"></s><s style="--d:0.62s"></s></div></div>
     </div>
@@ -68,6 +68,7 @@
 
   .c6-sec {
     --z: 1;
+    scroll-margin-top: calc(var(--tk-topnav-h, 76px) + 12px);
     position: relative;
     height: calc(1100px * var(--z));
     background: #000;
@@ -101,7 +102,7 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 0 14.616px;
-    font: 300 62.638px/76.21px 'Geist','Inter',sans-serif;
+    font: 300 62.638px/76.21px 'Inter',sans-serif;
     letter-spacing: -1.8792px;
     color: #808080;
   }

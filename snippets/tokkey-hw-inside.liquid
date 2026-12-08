@@ -1,8 +1,6 @@
 {% doc %}
-  Renders the part of the homepage that opens the key after "Run bigger AI models on the memory you
-  already have": the anatomy photo with its parts, the scheduling-die block diagram with its three jobs,
-  and the measured memory-budget switch (RGE 1.0 / 0.5). Render it right after tokkey-coordinated-ai;
-  it carries no section headline of its own above that one, only the inside-the-key line.
+  Renders the scheduling-die block diagram, its three jobs, and the measured memory-budget
+  switch (RGE 1.0 / 0.5). Render it right after tokkey-coordinated-ai.
   Styles live in assets/tokkey-hardware.css; behaviour in assets/tokkey-hardware.js.
 
   @example
@@ -11,40 +9,9 @@
 
 <section class="hw hw-inside" aria-labelledby="hw-inside-title">
   <div class="hw-c">
-    <h2 class="hw-h" id="hw-inside-title" data-tk-words>
-      <span>The</span> <span>key</span>
-      <span class="hw-obj hw-obj--chip" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><g fill="#8a8a90"><rect x="7" y="2" width="1.6" height="3" rx=".5"/><rect x="11.2" y="2" width="1.6" height="3" rx=".5"/><rect x="15.4" y="2" width="1.6" height="3" rx=".5"/><rect x="7" y="19" width="1.6" height="3" rx=".5"/><rect x="11.2" y="19" width="1.6" height="3" rx=".5"/><rect x="15.4" y="19" width="1.6" height="3" rx=".5"/><rect x="2" y="7" width="3" height="1.6" rx=".5"/><rect x="2" y="11.2" width="3" height="1.6" rx=".5"/><rect x="2" y="15.4" width="3" height="1.6" rx=".5"/><rect x="19" y="7" width="3" height="1.6" rx=".5"/><rect x="19" y="11.2" width="3" height="1.6" rx=".5"/><rect x="19" y="15.4" width="3" height="1.6" rx=".5"/></g><rect x="5" y="5" width="14" height="14" rx="2.4" fill="#26272b" stroke="rgba(255,255,255,.35)"/><rect x="8.5" y="8.5" width="7" height="7" rx="1.2" fill="#4abe18"/></svg>DIE</span>
-      <span>is</span> <b>the</b> <b>scheduler</b><i class="hw-dot">.</i>
-    </h2>
-    <p class="hw-lede" data-tk-reveal>Your Mac's chip still does the math. The die inside Tokkey decides which experts sit in memory, which wait on the SSD, and what has to arrive before the next layer runs.</p>
-
-    <div class="hw-anatomy">
-      <figure class="hw-shot" data-tk-reveal data-tk-spot>
-        <div class="hw-shot__stage">
-          <picture><source media="(max-width: 767px)" srcset="{{ 'tk-dp-key-m.webp' | asset_url }}"><img src="{{ 'tk-dp-key.webp' | asset_url }}" width="900" height="795" alt="Tokkey AI Key: an aluminum USB-C key with a transparent window over the scheduling die" loading="lazy" decoding="async"></picture>
-          <span class="hw-call hw-call--die" aria-hidden="true"><i></i>Scheduling die</span>
-          <span class="hw-call hw-call--shell" aria-hidden="true"><i></i>Aluminum shell</span>
-          <span class="hw-call hw-call--usb" aria-hidden="true"><i></i>USB-C · 1 W</span>
-        </div>
-        <figcaption><span>Tokkey AI Key</span><span class="hw-mono">17.5 × 13 × 13 mm · 4.8 g · fanless</span></figcaption>
-      </figure>
-
-      <div class="hw-parts" data-tk-reveal>
-        <h3 class="hw-parts__title">What's in the key. <span>No battery, no model storage, no added GPU.</span></h3>
-        <ul class="hw-partlist">
-          <li><h4>Scheduling die</h4><span class="hw-mono">Scheduler · prefetch · router</span><p>Predicts the next expert set, budgets what stays in memory, and starts the next prefetch.</p></li>
-          <li><h4>Operator library</h4><span class="hw-mono">Metal · 4-bit · affine</span><p>Kernels picked per phase: prefill or decode, bit-width, and whether the weights are already resident.</p></li>
-          <li><h4>USB-C</h4><span class="hw-mono">Bus power · 1 W</span><p>Works in Thunderbolt ports. No cable, no dock, no second power brick.</p></li>
-          <li><h4>Aluminum shell</h4><span class="hw-mono">CNC · 4.8 g</span><p>Fanless, because there is nothing on the key that needs cooling.</p></li>
-          <li><h4>Status light</h4><span class="hw-mono">No buttons</span><p>Power, ready and running. Everything else is set in the app.</p></li>
-        </ul>
-        <p class="hw-note"><b>Not inside:</b> model weights, a battery, a GPU, an NPU or extra RAM. The weights stay on your Mac's SSD.</p>
-      </div>
-    </div>
-
     <div class="hw-sched">
       <div class="hw-sched__head" data-tk-reveal>
-        <h3 class="hw-h3">What the die does on every token <span class="hw-tag hw-tag--green">Route → prefetch → reside</span></h3>
+        <h2 class="hw-h3" id="hw-inside-title">What the die does on every token <span class="hw-tag hw-tag--green">Route → prefetch → reside</span></h2>
       </div>
 
       <figure class="hw-die hw-card" data-tk-reveal aria-labelledby="hw-die-cap">
