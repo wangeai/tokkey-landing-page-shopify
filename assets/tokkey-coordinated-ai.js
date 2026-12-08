@@ -95,7 +95,7 @@ class TokkeyCoordinatedAi extends HTMLElement {
 
   /** Scale the 1920px canvas to the viewport */
   fit() {
-    this.section.style.setProperty('--z', String(Math.min(1, document.documentElement.clientWidth / 1920)));
+    this.section.style.setProperty('--z', String(Math.min(1, this.section.clientWidth / 1920)));
   }
 }
 

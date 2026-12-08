@@ -147,7 +147,8 @@ class TokkeyCostCompare extends HTMLElement {
 
   /** Scale the 1920px canvas to the viewport */
   fit() {
-    this.section.style.setProperty('--z', String(Math.min(1, document.documentElement.clientWidth / 1920)));
+    const width = this.clientWidth || document.documentElement.clientWidth;
+    this.section.style.setProperty('--z', String(Math.min(1, width / 1920)));
   }
 }
 

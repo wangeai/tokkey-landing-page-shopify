@@ -1,29 +1,30 @@
 {% doc %}
-  Renders Chapter III of the Tokkey About page (Arthur): the sword hero, the "A future of your own" principles
-  mask, and the sovereignty board with quote and FAQ. Behaviour: TokkeySceneFx (sword) and TokkeyBoardMocks in
+  Renders Chapter III of the Tokkey About page (Arthur): the sword hero, the hardware sheet (exploded view with
+  selectable parts, then the "Local AI. Just plug in." comparison), and the board of three real-world scenarios with
+  the FAQ. Each scenario's .scn-media frame is 16:10; swap its mock for a <video autoplay muted loop playsinline> or a
+  GIF when the footage is ready. Behaviour: TokkeySceneFx (sword), initHardware and lazy chapters in
   assets/tokkey-about.js.
 
   @example
   {% render 'tokkey-about-arthur' %}
 {% enddoc %}
-<div class="chapter" id="ch3" style="--img: url({{ 'tk-about-king-sketch.jpg' | asset_url }})">
+<div class="chapter" id="ch3" data-img="{{ 'tk-about-king-sketch.webp' | asset_url }}">
   <section class="scene" data-fx="sword">
-    <img class="color" src="{{ 'tk-about-king.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
-    <img class="charcoal" src="{{ 'tk-about-king-sketch.jpg' | asset_url }}" alt="" draggable="false" loading="lazy" />
+    <img class="color" data-src="{{ 'tk-about-king.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
+    <img class="charcoal" data-src="{{ 'tk-about-king-sketch.webp' | asset_url }}" alt="" draggable="false" decoding="async" />
     <div class="veil"></div>
     <canvas class="fx-canvas"></canvas>
     <div class="spot"></div>
-    {% render 'tokkey-about-focus-box', up: true, label: 'Drawn for one hand', px: 0.318, py: 0.892, pw: 0.036, ph: 0.036 %}
+    {% render 'tokkey-about-focus-box', up: true, label: 'Made for one owner', px: 0.318, py: 0.892, pw: 0.036, ph: 0.036 %}
   </section>
   <div class="copy">
     <div class="headline">
-      <div class="eyebrow">The Arthur Edition</div>
+      <div class="eyebrow">Your agent</div>
       <h1>The sword that <em>answers</em> to one hand<span class="p">.</span></h1>
       <p class="lede">
-        The cloud offers power to anyone who pays the rent. A sword in the stone answers only to the one it was drawn for.
-        Your model should do the same.
+        A cloud assistant works for whoever pays the subscription, under the provider's rules. Tokkey gives you an
+        agent that lives on your Mac, keeps its memory on a key you own, and does only what you allow.
       </p>
-      <p class="own">Sovereignty, kept on the device.</p>
     </div>
     <div class="foot"><span>Move to tilt the scene.</span><span><em>Scroll</em></span></div>
   </div>
@@ -32,132 +33,157 @@
   <section class="mask">
     {% render 'tokkey-about-tear' %}
     <div class="inner">
-      <div class="kicker">The vision</div>
+      <div class="kicker">The hardware</div>
       <h2>A future of <em>your own</em><span class="p">.</span></h2>
-      <p class="sub">
-        Five principles we build against. Intelligence should follow the work, stay on the device you own, and never cross
-        a boundary you did not choose.
-      </p>
-      <div class="principles">
-        <article class="pr">
-          <div class="num">01</div>
-          <h3>Flow</h3>
-          <span class="zh">流动</span>
-          <p>Intelligence follows the work. A useful system carries the right context to the right capability, and the path stays understandable to the person using it.</p>
-        </article>
-        <article class="pr">
-          <div class="num">02</div>
-          <h3>Ownership</h3>
-          <span class="zh">拥有</span>
-          <p>A foundation of your own. Keep useful capability on your device. Change a model without starting your relationship with intelligence from zero.</p>
-        </article>
-        <article class="pr">
-          <div class="num">03</div>
-          <h3>Possibility</h3>
-          <span class="zh">衍生</span>
-          <p>One foundation, many ways to work. Inference becomes valuable when it supports an application, a decision, or a finished piece of work.</p>
-        </article>
-        <article class="pr">
-          <div class="num">04</div>
-          <h3>Together</h3>
-          <span class="zh">共生</span>
-          <p>Local and cloud, by choice. Let routine and private work stay close. Ask for additional capability only within the boundaries you choose.</p>
-        </article>
-        <article class="pr">
-          <div class="num">05</div>
-          <h3>Privacy</h3>
-          <span class="zh">隐私</span>
-          <p>A boundary you can understand. Inspect the source, select what may be shared, and keep the ability to stop. Privacy is a set of controls, not a promise.</p>
-        </article>
+
+      <div class="xv-sheet">
+        <section class="xv" data-xv aria-label="Inside Tokkey">
+          <div class="xv-stage">
+            <img
+              class="xv-img"
+              src="{{ 'tk-arthur-exploded.webp' | asset_url }}"
+              width="1440"
+              height="728"
+              loading="lazy"
+              decoding="async"
+              alt="Exploded view of Tokkey: USB-C connector and shell, controller board with the scheduling chip, memory storage module, frame, and front cap with the status light">
+            <button type="button" class="xv-hot is-main" data-xv-part="scheduler" style="--x:50%;--y:41%" aria-pressed="true">
+              <i aria-hidden="true">01</i><span>Scheduling chip</span>
+            </button>
+            <button type="button" class="xv-hot is-main" data-xv-part="memory" style="--x:55.5%;--y:60%" aria-pressed="false">
+              <i aria-hidden="true">02</i><span>Personal Memory</span>
+            </button>
+            <button type="button" class="xv-hot" data-xv-part="usb" style="--x:6%;--y:31%" aria-pressed="false">
+              <i aria-hidden="true">03</i><span>USB-C</span>
+            </button>
+            <button type="button" class="xv-hot is-left" data-xv-part="light" style="--x:91%;--y:64%" aria-pressed="false">
+              <i aria-hidden="true">04</i><span>Status light</span>
+            </button>
+          </div>
+          <div class="xv-tabs" role="group" aria-label="Parts of Tokkey">
+            <button type="button" data-xv-part="scheduler" aria-pressed="true">Scheduling chip</button>
+            <button type="button" data-xv-part="memory" aria-pressed="false">Personal Memory</button>
+            <button type="button" data-xv-part="usb" aria-pressed="false">USB-C</button>
+            <button type="button" data-xv-part="light" aria-pressed="false">Status light</button>
+          </div>
+
+          <div class="xv-body">
+            <div class="xv-detail" aria-live="polite">
+              <article data-xv-panel="scheduler">
+                <small>01 / Scheduling chip</small>
+                <h3>Keeps your agent organized.</h3>
+                <p>It decides which parts of a large model your Mac loads next, queues your agent's tasks, and asks your permission before anything leaves the Mac. The model itself runs on your Mac's own chip, so Tokkey needs no fan and no battery.</p>
+              </article>
+              <article data-xv-panel="memory" hidden>
+                <small>02 / Personal Memory</small>
+                <h3>What your agent knows about you, kept on the key.</h3>
+                <p>Preferences, people and project summaries are stored encrypted on Tokkey. Move to a new Mac or a different agent and unlock it to continue where you left off. You can see and delete every item.</p>
+              </article>
+              <article data-xv-panel="usb" hidden>
+                <small>03 / USB-C</small>
+                <h3>Plugs straight into your Mac.</h3>
+                <p>No cable, no charger, no account to create. Tokkey draws its power from the Mac and sets up the agent the first time you plug it in.</p>
+              </article>
+              <article data-xv-panel="light" hidden>
+                <small>04 / Status light</small>
+                <h3>See what your agent is doing.</h3>
+                <p>The light shows when the agent is ready, when it is working, and when it is waiting for your approval.</p>
+              </article>
+            </div>
+            <dl class="xv-specs">
+              <div><dt>Connector</dt><dd>USB-C, plugs in directly</dd></div>
+              <div><dt>Onboard storage</dt><dd>4 GB</dd></div>
+              <div><dt>Personal Memory</dt><dd>Encrypted on the key</dd></div>
+              <div><dt>Power</dt><dd>From your Mac, no battery</dd></div>
+              <div><dt>Wireless radios</dt><dd>None</dd></div>
+              <div><dt>Works with</dt><dd>Apple Silicon Macs, 16 GB+ recommended</dd></div>
+            </dl>
+          </div>
+        </section>
+
+        <div class="xv-plug">
+          {% render 'tokkey-plug-in', lead: 'Local AI.', title: 'Just plug in' %}
+        </div>
       </div>
     </div>
   </section>
 
   <div class="run" aria-hidden="true"></div>
   <div class="row">
-    <section class="board">
-      <div class="kicker">What sovereignty looks like</div>
-      <h2>A model that <em>answers to you</em><span class="p">.</span></h2>
-      <p class="intro">Ownership is a set of things you can see, change, and take with you. Try each control.</p>
-      <div class="tiles">
-        <article class="tile">
-          <div class="art" style="--tint:#8e3a4f;--pos:50% 40%">
-            <div class="slot" data-ui="swap">
-              <div class="mk">
-                <div class="c-title">Model</div>
-                <div class="seg" data-swap>
-                  <button class="on">Qwen 3.5 9B</button><button>Llama 3.1 8B</button><button>Gemma 3</button>
-                </div>
-                <div class="kv"><span>Memory</span><b>Kept · 1,284 notes</b></div>
-                <div class="kv"><span>Preferences</span><b>Kept</b></div>
-                <div class="w-foot" data-swapnote>Switched without starting over.</div>
+    <section class="board scn-board">
+      <div class="kicker">Real situations</div>
+      <h2>Three moments where cloud AI <em>lets you down</em><span class="p">.</span></h2>
+      <p class="intro">Each one is a common reason people stop short of using AI for the work that matters most. Here is what a personal agent on your own Mac does instead.</p>
+
+      <div class="scn-list">
+        <article class="scn scn-offline">
+          <figure class="scn-media" aria-hidden="true">
+            <div class="scn-win">
+              <div class="scn-bar"><span class="scn-wifi">Wi-Fi off</span><span>Personal agent · on this Mac</span></div>
+              <div class="scn-doc">
+                <small>Confidential · Board materials</small>
+                <b>Acquisition term sheet, draft 3</b>
+                <p><i></i><i class="r"></i><i></i><i class="r s"></i><i></i></p>
+                <div class="scn-ask">“Redact the names and summarize the risks.”</div>
+                <div class="scn-done"><span class="led"></span>Done on this Mac · 0 bytes uploaded</div>
               </div>
             </div>
+          </figure>
+          <div class="scn-copy">
+            <small class="scn-n">01 / Confidential work</small>
+            <p class="scn-pain">“This file can't go into a chatbot.”</p>
+            <h3>Turn off Wi-Fi. Your agent still does the work.</h3>
+            <p>Contracts, board decks, medical and legal files often can't be pasted into a cloud AI. Tokkey's agent runs on your Mac, so it can read, redact and draft with the network off. Nothing is uploaded.</p>
           </div>
-          <span class="meta-line">The model</span>
-          <h3>Yours to keep</h3>
-          <p>Swap the weights without resetting your relationship with intelligence. Memory and preferences stay when the model changes.</p>
-          <a class="chip-link" href="#">Learn more <span>↗</span></a>
         </article>
 
-        <article class="tile">
-          <div class="art" style="--tint:#b38a45;--pos:30% 70%">
-            <div class="slot" data-ui="choose">
-              <div class="mk route">
-                <div class="c-title">Route for this task</div>
-                <div class="seg" data-choose><button class="on">Local</button><button>Cloud</button></div>
-                <div class="kv"><span>Model</span><b data-chmodel>Qwen 3.5 9B · on device</b></div>
-                <div class="kv"><span>Recorded in log</span><b>Yes</b></div>
-              </div>
+        <article class="scn scn-remote">
+          <figure class="scn-media" aria-hidden="true">
+            <div class="scn-phone">
+              <div class="scn-msg me">Send Maya the launch brief and book a review for tomorrow.</div>
+              <div class="scn-msg ag">Draft is ready. Send it?</div>
+              <div class="scn-approve"><span>Approve</span><span>Edit</span></div>
             </div>
+            <div class="scn-mac">
+              <div class="scn-bar"><span class="led"></span><span>Working on your Mac</span></div>
+              <ol>
+                <li>Found “Launch brief v4” in Documents</li>
+                <li>Drafted the email</li>
+                <li>Waiting for your approval</li>
+                <li>Sent. Review booked for 10:30</li>
+              </ol>
+            </div>
+          </figure>
+          <div class="scn-copy">
+            <small class="scn-n">02 / Away from your desk</small>
+            <p class="scn-pain">“The files are on my Mac, and I'm not.”</p>
+            <h3>Send the task from your phone. It runs on your Mac.</h3>
+            <p>Message your agent from your iPhone. It works with the files and apps on your Mac, asks you before it sends anything, and reports back when it is done. Your Mac just needs to stay on.</p>
           </div>
-          <span class="meta-line">The route</span>
-          <h3>Yours to choose</h3>
-          <p>Local by default. A task reaches the cloud only when you say so, to a model you named.</p>
-          <a class="chip-link" href="#">Learn more <span>↗</span></a>
         </article>
 
-        <article class="tile">
-          <div class="art" style="--tint:#5b6fa8;--pos:80% 30%">
-            <div class="slot" data-ui="boundary">
-              <div class="mk mem">
-                <div class="c-title">May leave this device</div>
-                <label><input type="checkbox" /> Documents</label>
-                <label><input type="checkbox" /> Photos</label>
-                <label><input type="checkbox" checked /> Public web pages</label>
-                <button class="stop" data-stop>Stop all sharing</button>
-              </div>
+        <article class="scn scn-memory">
+          <figure class="scn-media" aria-hidden="true">
+            <div class="scn-macs">
+              <div class="scn-screen old"><small>Old Mac</small><span>Claude Code</span></div>
+              <div class="scn-key"><b>Tokkey</b><small>Personal Memory</small></div>
+              <div class="scn-screen new"><small>New Mac</small><span class="scn-swap"><em>Codex</em><em>OpenClaw</em></span></div>
             </div>
+            <ul class="scn-chips">
+              <li>Writes in short bullet points</li>
+              <li>Maya leads design</li>
+              <li>Q1 launch: March 12</li>
+            </ul>
+          </figure>
+          <div class="scn-copy">
+            <small class="scn-n">03 / New agent, new Mac</small>
+            <p class="scn-pain">“Every new tool makes me explain myself again.”</p>
+            <h3>Switch agents or computers. Tokkey remembers you.</h3>
+            <p>Your preferences, the people you work with and your project context are backed up, encrypted, in Tokkey's Personal Memory. Change agents or move to a new Mac and pick up where you left off. You choose what is saved.</p>
           </div>
-          <span class="meta-line">The boundary</span>
-          <h3>Yours to draw</h3>
-          <p>Inspect what may leave, select it, and keep the ability to stop. Privacy as controls you operate.</p>
-          <a class="chip-link" href="#">Learn more <span>↗</span></a>
-        </article>
-
-        <article class="tile wide">
-          <div class="art" style="--tint:#7f9466;--pos:60% 85%">
-            <div class="slot" data-ui="remember">
-              <div class="mk remember">
-                <div class="c-title">What Tokkey remembers about you</div>
-                <ul data-memlist>
-                  <li><span>Prefers short summaries with action items</span><button>Forget</button></li>
-                  <li><span>Works in Pacific time</span><button>Forget</button></li>
-                  <li><span>Current project: Winter '26 launch</span><button>Forget</button></li>
-                </ul>
-                <div class="w-foot" data-memnote>Visible, editable, and deletable.</div>
-              </div>
-            </div>
-          </div>
-          <span class="meta-line">The memory</span>
-          <h3>Yours to correct</h3>
-          <p>
-            What the system remembers is visible and deletable. Continuity across devices never becomes hidden authority over
-            your data.
-          </p>
-          <a class="chip-link" href="#">Learn more <span>↗</span></a>
         </article>
       </div>
+
       <div class="quote">
         <q>Whoso pulleth out this sword of this stone and anvil, is rightwise king born of all England.</q><span
           >Inscription on the stone, Le Morte d'Arthur</span
@@ -166,20 +192,24 @@
       <div class="faq">
         <h4>Questions we hear</h4>
         <details>
-          <summary>Does Tokkey ever send my data to the cloud?</summary>
-          <p>Not by default. Everything runs on the device. If you choose to route a task to a cloud model, you name the model, you see what is sent, and the choice is recorded where you can read it back.</p>
+          <summary>Does Tokkey send my data to the cloud?</summary>
+          <p>Only if you choose to. Local tasks stay on your Mac. If you send a task to a cloud model, Tokkey shows which model will get it and what will be sent, and keeps a record you can read later.</p>
         </details>
         <details>
-          <summary>What happens if I switch models?</summary>
-          <p>Your memory, preferences, and history stay with you. The model is a part you can replace; your relationship with it does not reset.</p>
+          <summary>What happens when I switch models or agents?</summary>
+          <p>Your Personal Memory stays on Tokkey, so your preferences and context carry over. Only the model or agent changes.</p>
         </details>
         <details>
-          <summary>Do I need to know how to set up a model?</summary>
-          <p>No. Plug the cube in and the runtime picks a model that fits your hardware and starts a local endpoint your tools already know how to use.</p>
+          <summary>Do I need to set anything up?</summary>
+          <p>No. Plug Tokkey into your Mac. It checks how much memory the Mac has, picks a model that fits, and connects it to the apps you already use.</p>
         </details>
         <details>
-          <summary>Can I stop it?</summary>
-          <p>Always. Turn off the cloud route and nothing is sent anywhere. Unplug the cube and the local runtime stops.</p>
+          <summary>Which Macs does it work with?</summary>
+          <p>Apple Silicon Macs, such as a MacBook Air, MacBook Pro or Mac mini. We recommend 16 GB of memory or more. Larger models need more memory.</p>
+        </details>
+        <details>
+          <summary>Can I keep everything offline?</summary>
+          <p>Yes. Turn off the cloud route and every task runs on your Mac.</p>
         </details>
       </div>
     </section>

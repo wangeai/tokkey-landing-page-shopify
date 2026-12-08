@@ -48,8 +48,10 @@
 
 {% stylesheet %}
   /* Ported from the prototype homepage v3; a 1920px design canvas scaled by --z below 1920px */
+  /* Layout follows the component's own width, so it also stacks inside narrower columns such as the About page */
   tokkey-cost-compare {
     display: block;
+    container: tkcc / inline-size;
     line-height: normal;
   }
 
@@ -498,7 +500,7 @@
     align-items: center;
   }
 
-  @media (max-width:1023px) {
+  @container tkcc (max-width:1199px) {
     .s3-sec {
       height: auto;
     }
@@ -667,7 +669,7 @@
     margin-top: 16px;
   }
 
-  @media (max-width:1023px) {
+  @container tkcc (max-width:1199px) {
     .s3-in {
       padding: 40px 24px!important;
     }
@@ -727,7 +729,7 @@
     background: #4ABE18;
   }
 
-  @media (min-width:1024px) {
+  @container tkcc (min-width:1200px) {
     .s3-in {
       right: 216px;
     }
@@ -737,7 +739,7 @@
     white-space: nowrap;
   }
 
-  @media (max-width:1023px) {
+  @container tkcc (max-width:1199px) {
     .s3-bc {
       display: none;
     }
@@ -745,6 +747,27 @@
 
   .s3-sec {
     background: transparent!important;
+  }
+
+  /* Medium widths: the two price cards and the two photos sit side by side */
+  @container tkcc (min-width:700px) and (max-width:1199px) {
+    .s3-c {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 16px;
+    }
+
+    .s3-h,
+    .s3-bar,
+    .s3-sch,
+    .s3-sc,
+    .s3-foot {
+      grid-column: 1 / -1;
+    }
+
+    .s3-sc {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
 
   @keyframes s3blink {

@@ -1,17 +1,17 @@
 {% doc %}
   Renders Chapter I of the Tokkey About page (Prometheus): the fire-and-smoke hero with the intro, the "Three
-  gifts" mask, and the "How the fire travels" board of live mocks. Behaviour: TokkeyPrometheusHero, TokkeyAboutIntro
+  gifts" mask, and the personal agent board of live mocks. Behaviour: TokkeyPrometheusHero, TokkeyAboutIntro
   and TokkeyBoardMocks in assets/tokkey-about.js.
 
   @example
   {% render 'tokkey-about-prometheus' %}
 {% enddoc %}
-<div class="chapter" id="ch1" style="--img: url({{ 'tk-about-sketch.jpg' | asset_url }})">
+<div class="chapter" id="ch1" style="--img: url({{ 'tk-about-sketch.webp' | asset_url }})">
   <section class="scene hero" id="hero">
     <div class="stage" data-ref="stage">
-      <img class="color" id="bg" src="{{ 'tk-about-bg.jpg' | asset_url }}" alt="" draggable="false" />
+      <img class="color" id="bg" src="{{ 'tk-about-bg.webp' | asset_url }}" alt="" draggable="false" />
       <canvas id="fog"></canvas>
-      <picture><source media="(max-width: 768px)" srcset="{{ 'tk-about-figure-m.webp' | asset_url }}"><img id="fig" src="{{ 'tk-about-figure.webp' | asset_url }}" alt="Prometheus reaching for the Tokkey cube" draggable="false" /></picture>
+      <picture><source media="(max-width: 768px)" srcset="{{ 'tk-about-figure-m.webp' | asset_url }}"><img id="fig" src="{{ 'tk-about-figure.webp' | asset_url }}" alt="Prometheus reaching for Tokkey" draggable="false" /></picture>
       <canvas id="fire"></canvas>
       <i id="anchor"></i>
       <div class="hero-dark" data-ref="dark"></div>
@@ -28,7 +28,7 @@
         ></path></svg
       >
     </div>
-    <img class="charcoal" src="{{ 'tk-about-sketch.jpg' | asset_url }}" alt="" draggable="false" />
+    <img class="charcoal" src="{{ 'tk-about-sketch.webp' | asset_url }}" alt="" draggable="false" decoding="async" fetchpriority="low" />
     <div class="veil"></div>
     {% render 'tokkey-about-focus-box', first: true, label: 'Local AI, in your hand' %}
     <div class="vignette"></div>
@@ -36,13 +36,13 @@
   </section>
   <div class="copy">
     <div class="headline fadein">
-      <div class="eyebrow">The Prometheus Edition</div>
+      <div class="eyebrow">Local AI for your Mac</div>
       <h1>Fire, brought <em>down</em> to your desk<span class="p">.</span></h1>
       <p class="lede">
-        The gods kept intelligence in the cloud. Tokkey carries it home: a small cube that runs your AI on your own
-        machine, with your data staying where it belongs.
+        The gods kept intelligence in the cloud. Tokkey brings it home: plug a small key into your Mac and get a
+        private AI agent that works on your own files, without sending them anywhere.
       </p>
-      <p class="own">Your model. Your keys. Your fire.</p>
+      <p class="own">Your model. Your data. Your Mac.</p>
     </div>
     <div class="foot fadein"><span>Move to tilt. Hover the light to pull the flame.</span><span><em>Scroll</em></span></div>
   </div>
@@ -50,13 +50,15 @@
 
   <section class="mask">
     {% render 'tokkey-about-tear' %}
+    {% render 'tokkey-about-compute' %}
     <div class="inner">
-      <div class="kicker">What's new this edition</div>
+      <div class="kicker">What you get</div>
       <h2>Three gifts from <em>the fire</em><span class="p">.</span></h2>
       <p class="sub">
-        Everything the cloud kept for itself, brought down to a cube that plugs into the machine you already own.
-        Nothing here asks you to rent back what was yours.
+        Private AI that runs on the Mac you already own, set up for you in minutes, and available in the apps you
+        already use. Local work has no monthly bill and no per-token fee.
       </p>
+      {% render 'tokkey-gift-demo' %}
       <div class="cards">
         <article class="card c1">
           <span class="n">01 / Ownership</span>
@@ -117,7 +119,7 @@
           </div>
           <div>
             <h3>Plug in. <em>Light up.</em></h3>
-            <p>Tokkey pairs with your Mac in seconds and sets up the runtime for you. No terminal needed.</p>
+            <p>Plug Tokkey into your Mac and it installs and starts a local model for you. No terminal, no settings.</p>
           </div>
         </article>
         <article class="card c3">
@@ -149,25 +151,35 @@
           </div>
           <div>
             <h3>One key, <em>every app</em></h3>
-            <p>A single local endpoint your tools already speak, so the fire reaches every workflow.</p>
+            <p>Your editor, notes and chat apps connect to the same local model, so private AI is there in every app.</p>
           </div>
         </article>
       </div>
+      <div class="about-cost">{% render 'tokkey-cost-compare' %}</div>
     </div>
   </section>
 
   <div class="run" aria-hidden="true"></div>
   <div class="row">
-    <section class="board">
-      <div class="kicker">How the fire travels</div>
-      <h2>From the cloud, <em>down to the desk</em><span class="p">.</span></h2>
+    <section class="board" id="personal-agent">
+      <div class="kicker">From the cloud, down to the desk</div>
+      <h2>Your first local personal agent <em>that you can actually trust</em><span class="p">.</span></h2>
       <p class="intro">
-        Each move is a decision the cloud used to make for you, handed back. The interfaces below are working previews.
+        Give it the tasks you would hesitate to paste into a cloud chat. Pick one of five everyday jobs below and watch it run on your Mac, with your files kept local.
       </p>
       <div class="tiles">
-        <article class="tile wide">
-          <div class="art night" style="--pos:70% 30%">
-            <div class="slot" data-ui="ai-mac">
+        <article class="tile wide agent-desk">
+          <fieldset class="desk-switch">
+            <legend class="visually-hidden">{{ 'tokkey_desk.choose' | t }}</legend>
+            {% assign tasks = 'notes,contract,email,sensitive,calendar' | split: ',' %}
+            {% for task in tasks %}
+              <label><input type="radio" name="desk-task-{{ section.id }}" value="{{ task }}" {% if forloop.first %}checked{% endif %}>
+                <span>{{ 'tokkey_desk.' | append: task | t }}</span></label>
+            {% endfor %}
+          </fieldset>
+          <div class="desk-stage">
+            <div class="desk-scene desk-notes">
+              <h3>“Catch me up on the launch meeting.”</h3>
               <div class="mac">
                 <div class="mac-screen">
                   <div class="menubar">
@@ -178,15 +190,17 @@
                   <div class="assistant glass">
                     <div class="as-head">
                       <span class="as-orb"></span>
-                      <div><b>Assistant</b><small>on-device via Tokkey</small></div>
+                      <div><b>Personal agent</b><small>On this Mac</small></div>
                     </div>
-                    <p class="as-q" data-q></p>
-                    <div class="as-a" hidden><p data-a></p><ul data-list></ul></div>
+                    <p class="as-q">“What did we leave open at the launch meeting?”</p>
+                    <div class="as-a"><p>Three actions from your notes</p><ul>
+                      <li>Confirm the retail launch date</li><li>Send Finance the pricing draft</li><li>Book the booth walkthrough</li>
+                    </ul></div>
                   </div>
                   <div class="tkpanel glass">
                     <div class="tk-head"><i class="tk-logo"></i><b>Tokkey</b></div>
-                    <div class="seg" role="tablist">
-                      <button class="on" data-tab="status">Status</button><button data-tab="models">Models</button><button
+                    <div class="seg" role="group" aria-label="Tokkey details">
+                      <button type="button" aria-pressed="true" class="on" data-tab="status">Status</button><button type="button" aria-pressed="false" data-tab="models">Models</button><button type="button" aria-pressed="false"
                         data-tab="logs">Logs</button
                       >
                     </div>
@@ -206,17 +220,13 @@
                       <div class="kv"><span>Sent to cloud today</span><b>0</b></div>
                     </div>
                   </div>
-                  <div class="mac-cap" data-cap>Own your <b>intelligence</b></div>
                 </div>
               </div>
             </div>
+            {% render 'tokkey-about-task-scenes' %}
+            <div class="desk-receipt"><span><i class="led"></i>On this Mac</span><span>$0 in cloud tokens</span></div>
           </div>
-          <h3>Turn your Mac into an AI Mac</h3>
-          <p>
-            Plug in the cube and an assistant answers on your own machine. The menu bar shows what is running, which
-            model, and whether anything left.
-          </p>
-          <a class="chip-link" href="/pages/software">See it working <span>↗</span></a>
+          <a class="chip-link" href="/pages/software">Explore Tokkey software <span>↗</span></a>
         </article>
 
         <article class="tile">
@@ -234,9 +244,8 @@
               </div>
             </div>
           </div>
-          <h3>The weights come home</h3>
-          <p>A model that lived in a data center now lives on the disk you own. It loads once and stays.</p>
-          <a class="chip-link" href="#">How loading works <span>↗</span></a>
+          <h3>A model you keep</h3>
+          <p>The model is saved on your Mac's own disk, so it never expires and never changes without you. Ask as many follow-ups as you like at no extra cost.</p>
         </article>
 
         <article class="tile">
@@ -253,9 +262,8 @@
               </div>
             </div>
           </div>
-          <h3>The runtime lights itself</h3>
-          <p>No terminal, no account. The runtime finds the hardware, picks a model that fits, and starts a local endpoint.</p>
-          <a class="chip-link" href="#">Setup guide <span>↗</span></a>
+          <h3>Set up in minutes</h3>
+          <p>Tokkey checks your Mac’s memory, picks a model that fits, and starts it for you.</p>
         </article>
 
         <article class="tile">
@@ -274,10 +282,8 @@
           </div>
           <h3>Your tools already speak it</h3>
           <p>
-            One local endpoint that your editor, your notes, and your terminal can call. The fire reaches the workflow you
-            already have.
+            Point your editor or notes app at the local model and work on a private draft right where you wrote it.
           </p>
-          <a class="chip-link" href="#">Connect an app <span>↗</span></a>
         </article>
 
         <article class="tile">
@@ -301,46 +307,11 @@
           </div>
           <h3>Nothing leaves unless you send it</h3>
           <p>
-            Prompts, files, and memory stay on the machine. When a task needs more, the route out is visible, named, and
-            reversible.
+            Local tasks keep prompts, files, and memory on your Mac. If you choose a cloud model, you decide which task it gets.
           </p>
           <a class="chip-link" href="/policies/privacy-policy">Privacy controls <span>↗</span></a>
         </article>
 
-        <article class="tile wide">
-          <div class="art" style="--tint:#5b6fa8;--pos:40% 15%">
-            <div class="slot" data-ui="compare">
-              <div class="mk cmp">
-                <div class="seg">
-                  <button class="on" data-side="cloud">In the cloud</button><button data-side="local">On Tokkey</button>
-                </div>
-                <div class="cmp-rows" data-cmp>
-                  <div class="kv">
-                    <span>Where the model runs</span><b data-c="A data center you never see" data-l="The machine on your desk"
-                    ></b>
-                  </div>
-                  <div class="kv">
-                    <span>Who handles the prompt</span><b
-                      data-c="The provider, under its policy"
-                      data-l="It stays on your machine"></b>
-                  </div>
-                  <div class="kv">
-                    <span>Cost over time</span><b data-c="A bill that grows with every token" data-l="No per-token bill"></b>
-                  </div>
-                  <div class="kv">
-                    <span>When the provider changes</span><b
-                      data-c="Models retire, prices and terms move"
-                      data-l="Nothing changes unless you change it"></b>
-                  </div>
-                  <div class="kv"><span>Getting started</span><b data-c="An account, a key, a usage plan" data-l="Plug it in"></b></div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <h3>The same task, two places to run it</h3>
-          <p>Switch between the two columns to see what changes when the model lives with you.</p>
-          <a class="chip-link" href="#">Compare in detail <span>↗</span></a>
-        </article>
       </div>
     </section>
   </div>

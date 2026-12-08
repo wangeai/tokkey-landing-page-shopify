@@ -5,15 +5,21 @@
   the comparison image (tk-plug-compare.webp) with its steps, checks and cable lit in sequence.
   Below 1024px the panels stack. Behaviour lives in assets/tokkey-plug-in.js.
 
+  @param {string} [lead] - Grey first half of the heading. Defaults to "Skip the setup."
+  @param {string} [title] - White second half of the heading, before the green full stop. Defaults to "Keep the afternoon"
+
   @example
   {% render 'tokkey-plug-in' %}
 {% enddoc %}
 
 {%- assign compare_url = 'tk-plug-compare.webp' | asset_url -%}
 
-<section class="nx-sec" id="plsec" aria-label="Skip the setup">
+{%- assign pi_lead = lead | default: 'Skip the setup.' -%}
+{%- assign pi_title = title | default: 'Keep the afternoon' -%}
+
+<section class="nx-sec" id="plsec" aria-label="{{ pi_lead }} {{ pi_title }}">
   <div class="nx-c">
-    <h2 class="nx-h" data-tk-words><span>Skip the setup.</span> <b>Keep the afternoon<i>.</i></b></h2>
+    <h2 class="nx-h" data-tk-words><span>{{ pi_lead }}</span> <b>{{ pi_title }}<i>.</i></b></h2>
     <tokkey-plug-in class="pi-grid">
       <div class="pi-wo" data-tk-reveal>
         <canvas class="pi-jam" aria-hidden="true"></canvas>

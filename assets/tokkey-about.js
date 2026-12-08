@@ -1173,6 +1173,8 @@ class TokkeyBoardMocks {
       { threshold: 0.25 }
     );
     root.querySelectorAll('.slot[data-ui]').forEach((s) => io.observe(s));
+    const notes = root.querySelector('.desk-notes');
+    if (notes) this.meetingNotes(notes);
     signal.addEventListener('abort', () => io.disconnect(), { once: true });
   }
 
@@ -1198,58 +1200,38 @@ class TokkeyBoardMocks {
     buttons.forEach((x) => x.classList.toggle('on', x === on));
   }
 
-  /** Assistant types a question and answers on device; caption alternates; menu-bar panel tabs */
-  'ai-mac'(el) {
-    const q = el.querySelector('[data-q]');
-    const a = el.querySelector('[data-a]');
-    const list = el.querySelector('[data-list]');
-    const cap = el.querySelector('[data-cap]');
-    const SCRIPT = [
-      {
-        q: '“Summarize this week’s meeting notes and list the open actions.”',
-        a: 'Three actions are still open:',
-        items: ['Confirm launch date with retail', 'Send pricing draft to finance', 'Book the CES booth walkthrough'],
-      },
-      {
-        q: '“Draft a reply to Lena about the Q1 roadmap.”',
-        a: 'Draft ready, kept on this Mac:',
-        items: ['Thanks for the notes on Q1', 'Router ships in February', 'Happy to walk through it Thursday'],
-      },
-    ];
-    const CAPS = ['Own your <b>intelligence</b>', 'Turn your Mac into an <b>AI Mac</b>'];
-    this.loop(async (k) => {
-      const s = SCRIPT[k % SCRIPT.length];
-      cap.style.opacity = '0';
-      await this.wait(400);
-      cap.innerHTML = CAPS[k % CAPS.length];
-      cap.style.opacity = '1';
-      q.textContent = '';
-      a.textContent = '';
-      list.innerHTML = '';
-      a.parentElement.hidden = true;
-      for (const ch of s.q) {
-        q.textContent += ch;
-        await this.wait(TokkeyAboutMath.reducedMotion ? 0 : 22);
+  /** Type the meeting prompt on entry or reselection. Liquid keeps the complete prompt available without JS. */
+  meetingNotes(el) {
+    const prompt = el.querySelector('.as-q');
+    const text = prompt.textContent;
+    let frame;
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frame);
+      el.classList.toggle('desk-playing', entry.isIntersecting);
+      if (!entry.isIntersecting || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        prompt.textContent = text;
+        return;
       }
-      await this.wait(500);
-      a.parentElement.hidden = false;
-      a.textContent = s.a;
-      for (const it of s.items) {
-        const li = document.createElement('li');
-        li.textContent = it;
-        list.appendChild(li);
-        await this.wait(60);
-        li.classList.add('in');
-        await this.wait(380);
-      }
-      await this.wait(3200);
-    });
+      const start = performance.now();
+      const type = (now) => {
+        const count = Math.max(1, Math.floor((now - start) / 20));
+        prompt.textContent = text.slice(0, count);
+        if (count < text.length) frame = requestAnimationFrame(type);
+      };
+      frame = requestAnimationFrame(type);
+    }, { threshold: 0.3 });
+    observer.observe(el);
+    this.signal.addEventListener('abort', () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+    }, { once: true });
     const tabs = [...el.querySelectorAll('[data-tab]')];
     tabs.forEach((b) =>
       b.addEventListener('click', () => {
         TokkeyBoardMocks.select(tabs, b);
+        tabs.forEach((tab) => tab.setAttribute('aria-pressed', String(tab === b)));
         el.querySelectorAll('[data-pane]').forEach((p) => (p.hidden = p.dataset.pane !== b.dataset.tab));
-      })
+      }, { signal: this.signal })
     );
   }
 
@@ -1463,7 +1445,7 @@ class TokkeyBoardMocks {
 
 /**
  * <tokkey-about>: page controller. Builds every scene and drives them from one animation frame loop. Below 768px
- * the Prometheus painting shifts so the cube stays in frame; pointer effects simply idle on touch.
+ * the Prometheus painting shifts so the key stays in frame; pointer effects simply idle on touch.
  */
 class TokkeyAbout extends HTMLElement {
   /** Viewport width (px) below which the mobile layout applies; matches the stylesheet's 767px breakpoint */
@@ -1481,6 +1463,8 @@ class TokkeyAbout extends HTMLElement {
     this.handoff = new TokkeyChapterHandoff(this, q('[data-ref=index]'));
     this.embers = new TokkeyEmberField(q('#cta'), q('#embers'), signal);
     new TokkeyBoardMocks(this, signal);
+    this.lazyChapters(signal);
+    this.initHardware(signal);
 
     const mobile = matchMedia(`(max-width: ${TokkeyAbout.MOBILE_MAX_WIDTH}px)`);
     const setMobile = () => {
@@ -1500,6 +1484,46 @@ class TokkeyAbout extends HTMLElement {
   disconnectedCallback() {
     cancelAnimationFrame(this.raf);
     this.abort?.abort();
+  }
+
+  /** Chapters II and III carry their images as data-src / data-img; load them when the chapter nears the viewport */
+  lazyChapters(signal) {
+    const load = (chapter) => {
+      if (chapter.dataset.img) chapter.style.setProperty('--img', `url("${chapter.dataset.img}")`);
+      chapter.querySelectorAll('img[data-src]').forEach((img) => {
+        img.src = img.dataset.src;
+        img.removeAttribute('data-src');
+      });
+      delete chapter.dataset.img;
+    };
+    const chapters = [...this.querySelectorAll('.chapter[data-img], .chapter:has(img[data-src])')];
+    if (!('IntersectionObserver' in window)) return chapters.forEach(load);
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.unobserve(entry.target);
+          load(entry.target);
+        }),
+      { rootMargin: '150% 0px' }
+    );
+    chapters.forEach((c) => io.observe(c));
+    signal.addEventListener('abort', () => io.disconnect());
+  }
+
+  /** Exploded view: each hotspot selects its part and shows the matching detail panel */
+  initHardware(signal) {
+    this.querySelectorAll('[data-xv]').forEach((root) => {
+      const hots = [...root.querySelectorAll('[data-xv-part]')];
+      const panels = [...root.querySelectorAll('[data-xv-panel]')];
+      const select = (part) => {
+        root.dataset.part = part;
+        hots.forEach((h) => h.setAttribute('aria-pressed', String(h.dataset.xvPart === part)));
+        panels.forEach((p) => (p.hidden = p.dataset.xvPanel !== part));
+      };
+      hots.forEach((h) => h.addEventListener('click', () => select(h.dataset.xvPart), { signal }));
+      select(hots[0]?.dataset.xvPart);
+    });
   }
 
   /** @param {number} time */
