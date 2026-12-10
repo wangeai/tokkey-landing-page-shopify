@@ -1,5 +1,5 @@
 {% doc %}
-  Renders the "Plug in. Run bigger AI." hero ported from the prototype homepage (Hero 10).
+  Renders the "Plug in. Say hi." hero ported from the prototype homepage (Hero 10).
   A full-viewport 1920×1080 stage, cover-scaled, holds layered device renders at different depths.
   As soon as the hero images load the sequence plays on a timer: layers fly in, the fanned device
   copies unfold, the headline rises, "AI" flicks through ten typefaces and the Tokkey keys light one
@@ -28,7 +28,7 @@
 
 {%- comment -%} Phones fetch nothing for the layers; a 1×1 blank stands in for their renders {%- endcomment -%}
 {%- assign blank_src = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7' -%}
-<section id="plug-hero" aria-label="Plug in. Run bigger AI.">
+<section id="plug-hero" aria-label="Plug in. Say hi.">
 <tokkey-plug-hero class="x10">
   <div class="x-pin">
     <div class="x-view">
@@ -57,9 +57,9 @@
             key_rect: '425.0,325.0,136.0,171.0'
           %}
           <div class="x-ly" data-z="0" data-k="shade"><div class="x-shade x-sh-top"></div></div>
-          <h2 class="x-hl" aria-label="Plug in. Run bigger AI.">
+          <h2 class="x-hl" aria-label="Plug in. Say hi.">
             <span class="x-l1"><span class="x-w" style="--i:0">Plug</span> <span class="x-w" style="--i:1">in.</span></span><br class="x-mb">
-            <span class="x-l2"><span class="x-w" style="--i:2">Run</span> <span class="x-w" style="--i:3">bigger</span> <span class="x-w" style="--i:4"><span class="x-ai">AI</span><i>.</i></span></span>
+            <span class="x-l2"><span class="x-w" style="--i:2">Say</span> <span class="x-w" style="--i:3"><span class="x-ai">hi</span><i>.</i></span></span>
           </h2>
           {% render 'tokkey-plug-hero-device',
             blank_src: blank_src,
