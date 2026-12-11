@@ -385,6 +385,7 @@
 }
 
 .hw-die__svg { display: block; width: 100%; height: auto; margin: 14px 0 4px; }
+.hw-die__tall { display: none; }
 
 .hw-die__cap {
   padding: 12px 0 16px;
@@ -977,9 +978,11 @@
   .hw-film__grid { grid-template-columns: 1fr; }
   .hw-call { display: none; }
 
-  /* Die diagram keeps readable labels; it scrolls sideways inside its card instead of shrinking */
-  .hw-die { overflow-x: auto; }
-  .hw-die__svg { min-width: 640px; }
+  /* Die diagram reads top to bottom on phones instead of scrolling sideways */
+  .hw-die { overflow-x: visible; }
+  .hw-die__svg { min-width: 0; max-width: 420px; margin-inline: auto; }
+  .hw-die__wide { display: none; }
+  .hw-die__tall { display: inline; }
 
   /* Part label goes under the name instead of competing with it */
   .hw-partlist li { grid-template-columns: 1fr; }

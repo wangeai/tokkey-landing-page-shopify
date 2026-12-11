@@ -18,8 +18,15 @@ class TokkeyPlugIn extends HTMLElement {
     this.qn = this.wo.querySelector('.pi-qn');
     this.clock = this.wo.querySelector('.pi-clock b');
     this.bar = this.wo.querySelector('.pi-bar');
-    this.steps = [...this.wi.querySelectorAll('.pi-step')];
-    this.checks = [...this.wi.querySelectorAll('.pi-check')];
+    // Each step and check exists twice: an overlay on the desktop image and an item in the phone panel (.pi-m).
+    // Index i of the desktop list pairs with index i of the phone list; both get the same classes.
+    const pair = (sel) => {
+      const img = [...this.wi.querySelectorAll(`:scope > ${sel}`)];
+      const m = [...this.wi.querySelectorAll(`.pi-m ${sel}`)];
+      return img.map((el, i) => (m[i] ? new Pair(el, m[i]) : el));
+    };
+    this.steps = pair('.pi-step');
+    this.checks = pair('.pi-check');
     this.reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.dots = [];
     this.visible = false;
@@ -347,6 +354,15 @@ class TokkeyPlugIn extends HTMLElement {
       this.wi.classList.add('is-live');
     });
   }
+}
+
+/** Two elements driven as one: classList calls go to both */
+function Pair(a, b) {
+  this.classList = {
+    add: (...c) => (a.classList.add(...c), b.classList.add(...c)),
+    remove: (...c) => (a.classList.remove(...c), b.classList.remove(...c)),
+    replace: (x, y) => (a.classList.replace(x, y), b.classList.replace(x, y)),
+  };
 }
 
 if (!customElements.get('tokkey-plug-in')) customElements.define('tokkey-plug-in', TokkeyPlugIn);

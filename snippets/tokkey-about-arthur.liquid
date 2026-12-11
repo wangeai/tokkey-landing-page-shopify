@@ -1,8 +1,8 @@
 {% doc %}
   Renders Chapter III of the Tokkey About page (Arthur): the sword hero, the hardware sheet (exploded view with
   selectable parts, then the "Local AI. Just plug in." comparison), and the board of three real-world scenarios with
-  the FAQ. Each scenario's .scn-media frame is 16:10; swap its mock for a <video autoplay muted loop playsinline> or a
-  GIF when the footage is ready. Behaviour: TokkeySceneFx (sword), initHardware and lazy chapters in
+  the FAQ. Clips render through tokkey-about-clip (MP4s in Shopify Files); scenarios 02 and 03 still use CSS mocks
+  in their 16:10 .scn-media frames until footage exists. Behaviour: TokkeySceneFx (sword), initHardware and lazy chapters in
   assets/tokkey-about.js.
 
   @example
@@ -101,8 +101,19 @@
           </div>
         </section>
 
+        <div class="clip-row clip-2">
+          {% render 'tokkey-about-clip', name: 'tk-ab-key-product', alt: 'Tokkey resting on a dark desk as light moves across it', caption: '<b>The key.</b> About the size of a thumbnail, with a window onto the board inside.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-key-hand', alt: 'Tokkey held between two fingers in front of the Tokkey app on a Mac', caption: '<b>Actual size.</b> It fits between two fingers.' %}
+        </div>
+
         <div class="xv-plug">
           {% render 'tokkey-plug-in', lead: 'Local AI.', title: 'Just plug in' %}
+        </div>
+
+        <div class="clip-row clip-3">
+          {% render 'tokkey-about-clip', name: 'tk-ab-plug-macbook', alt: 'Tokkey plugged into the USB-C port of a MacBook Air', caption: '<b>MacBook.</b> Into any USB-C port.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-plug-macmini', alt: 'Tokkey plugged into the front USB-C port of a Mac mini while the Tokkey app shows Key connected', caption: '<b>Mac mini.</b> The app shows it connected.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-desk', alt: 'A desk with a monitor showing the Tokkey app and a Mac mini with Tokkey plugged in', caption: '<b>Then leave it in.</b> It stays plugged in like any other accessory.' %}
         </div>
       </div>
     </div>
@@ -117,18 +128,7 @@
 
       <div class="scn-list">
         <article class="scn scn-offline">
-          <figure class="scn-media" aria-hidden="true">
-            <div class="scn-win">
-              <div class="scn-bar"><span class="scn-wifi">Wi-Fi off</span><span>Personal agent · on this Mac</span></div>
-              <div class="scn-doc">
-                <small>Confidential · Board materials</small>
-                <b>Acquisition term sheet, draft 3</b>
-                <p><i></i><i class="r"></i><i></i><i class="r s"></i><i></i></p>
-                <div class="scn-ask">“Redact the names and summarize the risks.”</div>
-                <div class="scn-done"><span class="led"></span>Done on this Mac · 0 bytes uploaded</div>
-              </div>
-            </div>
-          </figure>
+          {% render 'tokkey-about-clip', name: 'tk-ab-confidential', class: 'scn-media scn-clip', alt: 'Tokkey held up in front of a supply agreement marked Confidential on a Mac screen' %}
           <div class="scn-copy">
             <small class="scn-n">01 / Confidential work</small>
             <p class="scn-pain">“This file can't go into a chatbot.”</p>
@@ -182,6 +182,16 @@
             <p>Your preferences, the people you work with and your project context are backed up, encrypted, in Tokkey's Personal Memory. Change agents or move to a new Mac and pick up where you left off. You choose what is saved.</p>
           </div>
         </article>
+      </div>
+
+      <div class="see-work">
+        <div class="kicker">Recorded on a Mac</div>
+        <h3>See it work, with nothing sent to the cloud.</h3>
+        <div class="clip-row clip-3">
+          {% render 'tokkey-about-clip', name: 'tk-ab-invoices', alt: 'The Tokkey app extracting fields from 100 PDF invoices into an Excel workbook, one invoice at a time', caption: '<b>100 invoices, one spreadsheet.</b> It reads each PDF and fills in the workbook.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-meeting-notes', alt: 'The Tokkey app taking live meeting notes with a transcript during a beta launch review', caption: '<b>Meeting notes.</b> A live transcript, then decisions and follow-ups.' %}
+          {% render 'tokkey-about-clip', name: 'tk-ab-private-files', alt: 'A person at a monitor asking the Tokkey local agent about a folder of confidential documents', caption: '<b>Private files.</b> Ask questions about documents that never leave the Mac.' %}
+        </div>
       </div>
 
       <div class="quote">

@@ -73,6 +73,24 @@
         <div class="pi-crop">
           <img src="{{ compare_url }}" width="1702" height="747" loading="lazy" decoding="async" alt="With Tokkey: plug in, automatic detection, recommended setup, ready to run. Model, runtime and tools are ready.">
         </div>
+        {%- comment -%} Below 1024px the baked image text is too small to read: the same panel is rebuilt as text over the photo alone {%- endcomment -%}
+        <div class="pi-m">
+          <h3 class="pi-t">With Tokkey</h3>
+          <p class="pi-s">Plug in. Get to work.</p>
+          <ol class="pi-ms">
+            <li class="pi-step"><em>01</em>Plug in Tokkey</li>
+            <li class="pi-step"><em>02</em>Automatic detection</li>
+            <li class="pi-step"><em>03</em>Recommended setup</li>
+            <li class="pi-step"><em>04</em>Ready to run</li>
+          </ol>
+          <div class="pi-mr">
+            <b>Ready to run</b>
+            <span>Model<i class="pi-check"></i></span>
+            <span>Runtime<i class="pi-check"></i></span>
+            <span>Tools<i class="pi-check"></i></span>
+          </div>
+          <div class="pi-mp"><img src="{{ 'tk-plug-with-m.webp' | asset_url }}" width="988" height="872" loading="lazy" decoding="async" alt="A hand plugging Tokkey into the front port of a Mac mini."></div>
+        </div>
         {%- comment -%} Overlays sit on the 977 × 747 crop; positions are percentages of it {%- endcomment -%}
         <i class="pi-step" style="--i:0;left:6.5%;top:25%;width:13.8%;height:12%"></i>
         <i class="pi-step" style="--i:1;left:26.5%;top:25%;width:17%;height:12%"></i>
@@ -431,6 +449,10 @@
     overflow: hidden;
   }
 
+  .pi-m {
+    display: none;
+  }
+
   .pi-crop img {
     position: absolute;
     top: 0;
@@ -583,6 +605,133 @@
 
     .pi-time {
       font-size: 11px;
+    }
+
+    /* With: the text panel replaces the baked image crop and its overlays */
+    .pi-wi {
+      aspect-ratio: auto;
+    }
+
+    .pi-crop,
+    .pi-wi > .pi-step,
+    .pi-wi > .pi-check,
+    .pi-wire,
+    .pi-glow {
+      display: none;
+    }
+
+    .pi-m {
+      display: block;
+      padding: 22px 18px 0;
+    }
+
+    .pi-m .pi-t {
+      font-size: 24px;
+    }
+
+    .pi-m .pi-s {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .pi-ms {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 18px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pi-m .pi-step {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 0.04);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+      font: 500 14px/1.25 'Inter', sans-serif;
+      color: #e8e6e1;
+      opacity: 1;
+      scale: 1;
+      transition: box-shadow 0.35s ease, background-color 0.35s ease;
+    }
+
+    .pi-m .pi-step em {
+      font: 400 11px/1 'Geist Mono', ui-monospace, monospace;
+      font-style: normal;
+      color: #8e8e8a;
+    }
+
+    .pi-m .pi-step.is-on {
+      background: rgb(74 190 24 / 0.12);
+      box-shadow: inset 0 0 0 1px rgb(74 190 24 / 0.7);
+    }
+
+    .pi-m .pi-step.is-past em {
+      color: #4abe18;
+    }
+
+    .pi-mr {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 14px 14px 12px;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 0.04);
+      box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+      font: 400 14px/1 'Inter', sans-serif;
+      color: #cfcfcf;
+    }
+
+    .pi-mr b {
+      font-size: 17px;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .pi-mr span {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .pi-m .pi-check {
+      position: relative;
+      width: 18px;
+      margin: 0;
+      border: 1.5px solid rgb(255 255 255 / 0.2);
+      opacity: 1;
+    }
+
+    .pi-m .pi-check.is-on {
+      border-color: #4abe18;
+    }
+
+    .pi-m .pi-check.is-on::after {
+      content: '';
+      position: absolute;
+      left: 5px;
+      top: 2px;
+      width: 4px;
+      height: 8px;
+      border: solid #4abe18;
+      border-width: 0 1.5px 1.5px 0;
+      rotate: 45deg;
+    }
+
+    .pi-mp {
+      margin: 14px -18px 0;
+    }
+
+    .pi-mp img {
+      display: block;
+      width: 100%;
+      height: auto;
+      -webkit-mask-image: linear-gradient(180deg, transparent, #000 22%);
+      mask-image: linear-gradient(180deg, transparent, #000 22%);
     }
   }
 
